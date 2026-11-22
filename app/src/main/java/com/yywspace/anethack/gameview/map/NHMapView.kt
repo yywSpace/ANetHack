@@ -112,7 +112,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         NHMapTileActionPopup(
             context = context,
             onLook = { point ->
-                nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.LOOK))
+                nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
             },
             onRun = { x, y ->
                 val tileBorder = getTileBorder(world.curse.x, world.curse.y)
@@ -154,11 +154,26 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         if (indicatorController.onIndicatorLongPress(e))
             return
         lastTouchTile = getTileLocation(e.x, e.y).also { point ->
-            if (abs(world.curse.x - point.x) < 1 && abs(world.curse.y - point.y) < 1) {
-                nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.TRAVEL))
-            } else {
-                val border = getTileBorder(point.x, point.y)
-                showPopupWindow(border.centerX(), border.centerY())
+            val dx = abs(world.curse.x - point.x)
+            val dy = abs(world.curse.y - point.y)
+            val isSelf = dx == 0 && dy == 0
+            val isAdjacent = dx <= 1 && dy <= 1 && !isSelf
+
+            when {
+                isSelf ->
+                    // 自己：核心 here 动作菜单
+                    nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_1))
+                !isAdjacent -> {
+                    // 远处：Look / Run / Travel
+                    val border = getTileBorder(point.x, point.y)
+                    showPopupWindow(border.centerX(), border.centerY())
+                }
+                world.getTile(point.x, point.y).isLookTarget ->
+                    // 相邻普通怪物/物品：直接 Look
+                    nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
+                else ->
+                    // 相邻其它：核心 there 动作菜单
+                    nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_1))
             }
         }
         requestRedraw()
@@ -403,7 +418,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
     private fun travelTo(point: Point) {
         if (!playerOnScreen())
             centerPlayerInScreen()
-        nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.TRAVEL))
+        nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_1))
         if (point.x in 1 until world.width && point.y in 1 until world.height)
             lastTravelTile = Pair(nh.status.dungeonLevel.realVal, point)
         travelArmed = false

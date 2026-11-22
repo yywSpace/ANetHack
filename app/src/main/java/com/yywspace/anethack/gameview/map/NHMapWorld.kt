@@ -1,6 +1,7 @@
 package com.yywspace.anethack.gameview.map
 
 import android.graphics.Point
+import com.yywspace.anethack.NHTileSet
 import com.yywspace.anethack.entity.NHColor
 
 /**
@@ -117,5 +118,9 @@ class NHMapWorld(
         var overlay: Int = 0
         var ch: Char = '0'
         var color: NHColor = NHColor.NO_COLOR
+
+        /** 普通敌对怪物或普通物品：长按直接 Look。 */
+        val isLookTarget: Boolean
+            get() = overlay and NHTileSet.LOOK_TARGET != 0
     }
 }

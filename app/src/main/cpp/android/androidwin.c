@@ -21,6 +21,9 @@
 #define LOGD(...) ((void) 0)
 #endif
 
+/* 怪物/物品标记位；必须与 NHTileSet.LOOK_TARGET 保持一致。 */
+#define AND_LOOK_TARGET 0x10000000
+
 
 struct window_procs and_procs = {
         "and",
@@ -400,6 +403,14 @@ void and_print_glyph(winid wid, coordxy x, coordxy y, const glyph_info * glyphin
         special &= ~MG_OBJPILE;
     if(!iflags.use_inverse)
         special &= ~MG_DETECT;
+    /* 只判断两件事：敌对怪物、物品；其余都走系统动作菜单。 */
+    if (glyph_is_monster(glyphinfo->glyph)) {
+        struct monst *mtmp = m_at(x, y);
+        if (mtmp && !mtmp->mpeaceful && !mtmp->mtame)
+            special |= AND_LOOK_TARGET;
+    } else if (glyph_is_object(glyphinfo->glyph)) {
+        special |= AND_LOOK_TARGET;
+    }
     JNICallV(jPrintTile, wid, x, y, tile, ch, color, special)
 }
 

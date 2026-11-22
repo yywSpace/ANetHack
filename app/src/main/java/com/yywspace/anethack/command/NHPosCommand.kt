@@ -7,6 +7,6 @@ class NHPosCommand(key:Char, val x:Int, val y:Int, mod:PosMod) :NHCommand(key) {
     constructor(x:Int, y:Int, mod:PosMod) : this(0.toChar(), x, y, mod)
 
     enum class PosMod {
-        NONE, TRAVEL, LOOK
+        NONE, CLICK_1, CLICK_2
     }
 }

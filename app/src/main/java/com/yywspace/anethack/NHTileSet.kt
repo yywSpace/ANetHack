@@ -196,6 +196,9 @@ class NHTileSet(val nh: NetHack) {
         const val MG_PET = 0x00010
         const val MG_OBJPILE = 0x00080
 
+        /** 怪物或物品：长按直接 Look，不弹动作菜单。 */
+        const val LOOK_TARGET = 0x10000000
+
         /** 只用于绘制 overlay 的标志位；MG_UNEXPL 等变体标记不算 overlay。 */
         const val SUPPORTED_OVERLAY_MASK = MG_INVIS or MG_DETECT or MG_PET or MG_OBJPILE
 

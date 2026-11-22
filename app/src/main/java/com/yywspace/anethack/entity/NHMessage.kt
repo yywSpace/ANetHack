@@ -15,7 +15,7 @@ data class NHMessage(
 
     /** 只有 look 指令产生的消息才解析怪物/物品名。 */
     val fromInspect: Boolean
-        get() = (source as? NHPosCommand)?.mod == NHPosCommand.PosMod.LOOK.ordinal
+        get() = (source as? NHPosCommand)?.mod == NHPosCommand.PosMod.CLICK_2.ordinal
 
     override fun toString(): String {
         return value.toString()
