@@ -83,17 +83,17 @@ class NHTileSet(val nh: NetHack) {
         when (nh.prefs.tileSet) {
             // default
             "default" -> {
-                tileSprite = "tiles/default_tiles_16.png"
+                tileSprite = "tiles/default_tiles_16x16.png"
                 tileHeight = 16
                 tileWidth = 16
             }
             "nevanda" -> {
-                tileSprite = "tiles/nevanda_32.png"
+                tileSprite = "tiles/nevanda_32x32.png"
                 tileHeight = 32
                 tileWidth = 32
             }
             "pixelhack" -> {
-                tileSprite = "tiles/PixelHack.png"
+                tileSprite = "tiles/pixelhack_32x32.png"
                 tileHeight = 32
                 tileWidth = 32
             }
@@ -111,7 +111,7 @@ class NHTileSet(val nh: NetHack) {
                 }
                 // 自定义 tileset 不可用，提示后使用默认贴图
                 notifyCustomTileSetError(R.string.custom_tileset_invalid_image)
-                tileSprite = "tiles/default_tiles_16.png"
+                tileSprite = "tiles/default_tiles_16x16.png"
                 tileHeight = 16
                 tileWidth = 16
             }
