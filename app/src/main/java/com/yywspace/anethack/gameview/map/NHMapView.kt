@@ -314,7 +314,9 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         camera.zoomBy(scaleFactor)
         coordinates.updateFromCamera(camera)
         val screen = coordinates.worldToScreen(anchor.x, anchor.y)
-        camera.panByScreen(screen.x - centerX, screen.y - centerY)
+        // 把缩放中心保持在这个屏幕点：地图需要移动 (center - screen)，
+        // 而不是 (screen - center)，否则会朝反方向偏移。
+        camera.panByScreen(centerX - screen.x, centerY - screen.y)
         coordinates.updateFromCamera(camera)
     }
 
