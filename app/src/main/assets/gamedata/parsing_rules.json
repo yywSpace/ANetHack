@@ -9,6 +9,10 @@
     "Spellbook": "\\bspellbook",
     "Ring": "(?<!meat )\\bring(?!\\s+mail)",
     "Wand": "\\bwand",
-    "Amulet": "\\bamulet"
+    "Amulet": "\\bamulet",
+    "Cloak": "\\b(?:cloak|cape|mantelet|pall|cope|cloth)",
+    "Helm": "\\bhelmet",
+    "Gloves": "\\bgloves",
+    "Boots": "\\bboots"
   }
 }
