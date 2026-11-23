@@ -83,6 +83,10 @@ class NHWMessage(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindo
                 val dialogTextView = View.inflate(context, R.layout.dialog_message, null)
                     .apply {
                         findViewById<RecyclerView>(R.id.dialog_message_list).apply {
+                            // 历史弹窗的 TextView 需要保持选择状态；复用 ViewHolder
+                            // 会让 selection editor 指向旧文本，直接禁用复用。
+                            setItemViewCacheSize(0)
+                            recycledViewPool.setMaxRecycledViews(0, 0)
                             val messageAdapter = NHWMessageAdapter(
                                 messageList.toList(),
                                 20,
