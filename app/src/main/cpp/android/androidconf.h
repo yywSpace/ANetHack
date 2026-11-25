@@ -6,6 +6,9 @@
 #ifndef ANDROIDCONF_H
 #define ANDROIDCONF_H
 
+/* Port identification used in version/help output. */
+#define PORT_ID "Android"
+
 /* If no hard links */
 #define NO_FILE_LINKS
 /* Allow the game itself to recover an aborted game */
