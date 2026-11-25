@@ -1,5 +1,6 @@
 package com.yywspace.anethack.window
 
+import android.text.InputFilter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -133,6 +134,16 @@ class NHPlayerChoose(val nh: NetHack) {
     ): View {
         val view = View.inflate(context, R.layout.dialog_player_choose_input, null)
         val input = view.findViewById<EditText>(R.id.player_input)
+        // 首字符是数字时替换成 '_'，避免存档名里 UID 和名字粘连。
+        input.filters = arrayOf(InputFilter { source, start, end, _, dstart, _ ->
+            buildString {
+                for (i in start until end) {
+                    val c = source[i]
+                    val position = dstart + (i - start)
+                    append(if (position == 0 && c.isDigit()) '_' else c)
+                }
+            }
+        })
         val playModG = view.findViewById<RadioGroup>(R.id.play_mod_radio_group)
 
         playModG.setOnCheckedChangeListener { _, checkedId ->
