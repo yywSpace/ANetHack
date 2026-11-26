@@ -368,11 +368,16 @@ class NHWMenu(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindow(w
         val amountPicker = dialogView.findViewById<NumberPicker>(R.id.item_amount_picker).apply {
             minValue = 1
             maxValue = parentItem.count
+            value = parentItem.selectedCount
+                .takeIf { it > 0 }
+                ?.coerceAtMost(parentItem.count.toLong())
+                ?.toInt()
+                ?: 1
         }
-        val itemName = parentItem.title.toString().run {
-            substring(indexOf(' '), length)
-        }
-        val title = context.resources.getString(R.string.item_amount_select, itemName)
+        val title = context.resources.getString(
+            R.string.item_amount_select,
+            parentItem.title.toString()
+        )
         val dialog = NHDialog(
             context = context,
             content = dialogView,
@@ -391,7 +396,8 @@ class NHWMenu(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindow(w
             ),
             immersive = nh.prefs.immersiveMode
         )
-        dialog.setCancelable(false)
+        dialog.setCancelable(true)
+        dialog.setCanceledOnTouchOutside(false)
         dialog.show()
     }
 
