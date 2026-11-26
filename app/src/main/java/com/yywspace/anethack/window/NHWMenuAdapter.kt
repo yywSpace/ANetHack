@@ -24,6 +24,8 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
 
     var onItemClick:((view:View, index:Int, menuItem: NHMenuItem)->Unit)? = null
     var onItemLongClick:((view:View, index:Int, menuItem: NHMenuItem)->Unit)? = null
+    /** 多选模式下长按 CheckBox：只打开数量选择器。 */
+    var onItemAmountLongClick:((view:View, index:Int, menuItem: NHMenuItem)->Unit)? = null
     /** 点击菜单项的大括号价格文本（如 "sell 67"）回调，传入菜单项和点击的价格段 */
     var onPriceQuoteClick:((menuItem: NHMenuItem, quote: String)->Unit)? = null
 
@@ -43,8 +45,22 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
                 itemTile.visibility = View.VISIBLE
             } else
                 itemTile.visibility = View.GONE
-            if (nhwMenu.selectMode == NHWMenu.SelectMode.PickOne) {
-                itemCheckBox.visibility = View.GONE
+            itemCheckBox.visibility =
+                if (nhwMenu.selectMode == NHWMenu.SelectMode.PickMany)
+                    View.VISIBLE
+                else
+                    View.GONE
+            itemCheckBox.setOnClickListener {
+                if (nhwMenu.selectMode == NHWMenu.SelectMode.PickMany) {
+                    menuItem.isSelected = !menuItem.isSelected
+                    itemCheckBox.isChecked = menuItem.isSelected
+                    notifyItemChanged(getHeaderPosition(position))
+                }
+            }
+            itemCheckBox.setOnLongClickListener {
+                if (menuItem.count >= 0)
+                    onItemAmountLongClick?.invoke(it, position, menuItem)
+                true
             }
             itemView.setOnLongClickListener {
                 // 只有可计数/物品菜单项才需要长按操作；普通选项不弹操作列表。
@@ -66,17 +82,22 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
             }
 
             if (menuItem.hasSubtitle()) {
-                itemSubtitle.visibility = View.VISIBLE
                 itemSubtitle.text = menuItem.subtitle
-            } else
+                itemSubtitle.visibility = View.VISIBLE
+            } else {
+                itemSubtitle.text = ""
                 itemSubtitle.visibility = View.GONE
+            }
 
-            if(menuItem.selectedCount > 0) {
-                val selected = "[${menuItem.selectedCount}]"
-                itemSelectAmount.text = selected
+            val hasCount = menuItem.selectedCount > 0
+            itemSelectAmount.setOnClickListener(null)
+            itemSelectAmount.isClickable = false
+            if (hasCount) {
+                itemSelectAmount.text = "×${menuItem.selectedCount}"
                 itemSelectAmount.visibility = View.VISIBLE
-            } else
+            } else {
                 itemSelectAmount.visibility = View.GONE
+            }
             itemAcc.text = menuItem.accelerator.toString()
             itemTitle.text = buildTitle(menuItem)
             itemCheckBox.isChecked = menuItem.isSelected

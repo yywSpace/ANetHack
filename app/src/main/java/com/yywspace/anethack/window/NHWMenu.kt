@@ -122,6 +122,9 @@ class NHWMenu(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindow(w
                 onItemLongClick = { _, position, item ->
                     showItemActions(context, item, position, this)
                 }
+                onItemAmountLongClick = { _, position, item ->
+                    showAmountPickerDialog(context, item, position, this)
+                }
                 // 点击大括号价格文本（如 "sell 67"）→ 打开价格鉴定弹窗并预填
                 onPriceQuoteClick = { menuItem, quote ->
                     nh.priceIDialog?.showFromQuote(menuItem, quote)
@@ -208,12 +211,13 @@ class NHWMenu(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindow(w
                     visibility = View.VISIBLE
                     setText(R.string.dialog_confirm)
                     setOnClickListener {
-                        val count = nhMenuItems.count { item -> item.isSelected }
-                        if (count == 0)
+                        val selectedItems = nhMenuItems.filter {
+                            it.isSelected && !it.isHeader() && !it.isHint()
+                        }
+                        if (selectedItems.isEmpty())
                             return@setOnClickListener
                         val selectList = mutableListOf<Long>()
-                        nhMenuItems.filter { item -> item.isSelected and !item.isHeader() and !item.isHint()
-                        }.forEach { item ->
+                        selectedItems.forEach { item ->
                             selectList.add(item.identifier)
                             selectList.add(item.selectedCount)
                         }
