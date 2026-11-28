@@ -60,18 +60,6 @@ class NHWMessage(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindo
         )
 
 
-    fun getRecentMessageList(size: Int):List<NHMessage> {
-        val snapshot = messageList.toList()
-        if (snapshot.isEmpty())
-            return emptyList()
-        val lastMsg = snapshot.lastOrNull { !it.history }
-        val msgSize = snapshot.size.coerceAtMost(size)
-        val newColor = NHColor.fromInt(nh.prefs.messageNewColor)
-        return snapshot.asReversed().take(msgSize).map { nhMessage ->
-            nhMessage.attach(lastMsg?.source, newColor = newColor)
-        }
-    }
-
     override fun curs(x: Int, y: Int) {
 
     }

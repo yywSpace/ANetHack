@@ -15,7 +15,7 @@ import com.yywspace.anethack.window.NHWMessage
 
 /**
  * 消息区：一个 RecyclerView 同时负责收起和展开。
- * 收起时高度是三行，展开时展开到最多 25% 屏幕。
+ * 收起时高度固定，展开时展开到最多 25% 屏幕。
  */
 class NHMessageView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
@@ -193,7 +193,7 @@ class NHMessageView @JvmOverloads constructor(
 
     private fun collapsedHeight(): Int {
         val lineHeight = resources.getDimensionPixelSize(R.dimen.message_text_size)
-        return lineHeight * 3 + paddingTop + paddingBottom +
+        return lineHeight * COLLAPSED_LINES + paddingTop + paddingBottom +
             resources.getDimensionPixelSize(R.dimen.message_text_size)
     }
 
@@ -228,4 +228,9 @@ class NHMessageView @JvmOverloads constructor(
         }
     }
 
+
+    private companion object {
+        /** 收起时显示的行数。 */
+        const val COLLAPSED_LINES = 4
+    }
 }

@@ -126,7 +126,7 @@ class NHPriceIDialog(val context: Context, val nh: NetHack) {
     }
 
     fun showFromMessages() {
-        val messageList = nh.messages.getRecentMessageList(5)
+        val messageList = nh.messages.messageList.takeLast(5).asReversed()
         for (message in messageList) {
             val info = priceID.tradeInfoOf(message.toString()) ?: continue
             pending = PricePrefill(
