@@ -24,13 +24,19 @@ static int choose_player_field(int field)
             add_menu(win, &nul_glyphinfo, &any, '*', 0, ATR_NONE, 0,
                      "Random", MENU_ITEMFLAGS_SELECTED);
             for (i = 0; roles[i].name.m; i++) {
+                glyph_info role_glyph = nul_glyphinfo;
                 if (!ok_role(i, flags.initrace, flags.initgend, flags.initalign))
                     continue;
                 any.a_int = i + 1;
                 thisch = lowc(roles[i].name.m[0]);
                 if (thisch == lastch)
                     thisch = highc(thisch);
-                add_menu(win, &nul_glyphinfo, &any, thisch, 0, ATR_NONE, 0,
+                /* roles[i].mnum is the role's PM index; let the core's
+                   glyph map turn it into the actual tileset tile index. */
+                map_glyphinfo(0, 0, roles[i].mnum + GLYPH_MON_MALE_OFF,
+                              0, &role_glyph);
+                role_glyph.gm.glyphflags = 0;
+                add_menu(win, &role_glyph, &any, thisch, 0, ATR_NONE, 0,
                          roles[i].name.m, MENU_ITEMFLAGS_NONE);
                 lastch = thisch;
             }
