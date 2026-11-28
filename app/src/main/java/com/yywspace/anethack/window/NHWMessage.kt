@@ -17,9 +17,8 @@ import com.yywspace.anethack.entity.NHColor
 import com.yywspace.anethack.entity.NHMessage
 import com.yywspace.anethack.entity.NHString
 import com.yywspace.anethack.gameview.NHMessageView
-import com.yywspace.anethack.gamedata.ItemLink
 import com.yywspace.anethack.gamedata.ItemMatch
-import com.yywspace.anethack.gamedata.MonsterLink
+import com.yywspace.anethack.gamedata.MessageNameResolver
 import com.yywspace.anethack.gamedata.MonsterMatch
 import java.lang.Integer.min
 import java.util.concurrent.CopyOnWriteArrayList
@@ -188,12 +187,11 @@ class NHWMessage(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindo
                 )
                 // 只解析 look 指令产生的消息（格式可预期），其它消息保持原样
                 if (message.fromInspect) {
-                    MonsterLink.highlight(itemContext, messageText, lineStart, messageText.length) { match ->
-                        onMonsterClick(match)
-                    }
-                    ItemLink.highlight(itemContext, messageText, lineStart, messageText.length) { item ->
-                        onItemClick(item)
-                    }
+                    MessageNameResolver.highlight(
+                        itemContext, messageText, lineStart, messageText.length,
+                        onMonster = { match -> onMonsterClick(match) },
+                        onItem = { item -> onItemClick(item) }
+                    )
                 }
             }
             (holder as MessageViewHolder).apply {
@@ -215,23 +213,13 @@ class NHWMessage(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindo
                 itemMessage.setOnTouchListener { view, event ->
                     if (event.actionMasked == MotionEvent.ACTION_UP) {
                         // 消息栏只响应文字本身；历史 dialog 允许点整行
-                        val itemSpan = if (inMessageBar) {
-                            ItemLink.spanAtTouch(itemMessage, event)
+                        val span = if (inMessageBar) {
+                            MessageNameResolver.spanAtTouch(itemMessage, event)
                         } else {
-                            ItemLink.spanAtLine(itemMessage, event)
+                            MessageNameResolver.spanAtLine(itemMessage, event)
                         }
-                        if (itemSpan != null) {
-                            itemSpan.onClick(view)
-                            return@setOnTouchListener true
-                        }
-
-                        val monsterSpan = if (inMessageBar) {
-                            MonsterLink.spanAtTouch(itemMessage, event)
-                        } else {
-                            MonsterLink.spanAtLine(itemMessage, event)
-                        }
-                        if (monsterSpan != null) {
-                            monsterSpan.onClick(view)
+                        if (span != null) {
+                            span.onClick(view)
                             return@setOnTouchListener true
                         }
                     }
