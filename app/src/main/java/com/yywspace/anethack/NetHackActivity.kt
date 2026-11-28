@@ -185,8 +185,6 @@ class NetHackActivity : AppCompatActivity() {
             else -> {
                 if(nethack.isRunning) {
                     NHCommandParser.parseNHCommand(cmd).forEach {
-                        if (it is NHExtendCommand)
-                            nethack.command.sendCommand(NHKeyCommand('#'))
                         nethack.command.sendCommand(it)
                     }
                 }

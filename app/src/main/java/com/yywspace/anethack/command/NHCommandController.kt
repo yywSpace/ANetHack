@@ -28,6 +28,9 @@ class NHCommandController {
     }
 
     fun sendCommand(command: NHCommand) {
+        // 通过名字发送的扩展命令要先给核心一个 '#'，idx 形式不需要
+        if (command is NHExtendCommand && command.isRequest)
+            cmdQueue.put(NHKeyCommand('#'))
         cmdQueue.put(command)
     }
 
