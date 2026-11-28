@@ -42,6 +42,13 @@ OPTIONS=rest_on_space,runmode:walk
 OPTIONS=lit_corridor,showexp,time,toptenwin
 OPTIONS=pile_limit:2,hilite_pile,hilite_pet
 
+# therecmdmenu is the default mouse1 binding. It opens a menu of possible
+# actions for the clicked spot.
+#BINDINGS=mouse1:therecmdmenu
+# mouseaction performs the most likely action for the clicked spot directly:
+# walk, attack, open, pick up, use stairs, or rest.
+#BINDINGS=mouse1:mouseaction
+
 # *** Menu Color ***
 #
 # Colorize individual rows on a menu based on what
