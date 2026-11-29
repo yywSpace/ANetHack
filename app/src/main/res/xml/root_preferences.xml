@@ -33,27 +33,14 @@
             app:defaultValue="true"
             app:summary="@string/pref_ui_text_reflow_desc"/>
 
-        <CheckBoxPreference
-            app:key="priceId"
-            app:title="@string/pref_price_id_enable"
-            app:iconSpaceReserved="false"
-            app:defaultValue="false"
-            app:summary="@string/pref_price_id_enable_desc"/>
 
-        <CheckBoxPreference
-            app:key="monsterInfo"
-            app:title="@string/pref_monster_info_enable"
-            app:iconSpaceReserved="false"
-            app:defaultValue="false"
-            app:summary="@string/pref_monster_info_enable_desc"/>
-
-        <CheckBoxPreference
-            app:key="itemInfo"
-            app:title="@string/pref_item_info_enable"
-            app:iconSpaceReserved="false"
-            app:defaultValue="false"
-            app:summary="@string/pref_item_info_enable_desc"/>
     </PreferenceCategory>
+
+    <Preference
+        app:key="infoLookups"
+        app:title="@string/pref_info_lookups"
+        app:iconSpaceReserved="false"
+        app:summary="@string/pref_info_lookups_desc" />
 
     <PreferenceCategory
         app:title="@string/pref_map_header"

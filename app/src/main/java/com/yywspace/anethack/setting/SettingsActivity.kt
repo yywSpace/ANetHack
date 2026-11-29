@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
@@ -40,9 +41,25 @@ class SettingsActivity : AppCompatActivity() {
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         initStatusBar()
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (supportFragmentManager.backStackEntryCount > 0)
+                    supportFragmentManager.popBackStack()
+                else
+                    finish()
+            }
+        })
     }
 
 
+
+    override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
+        if (item.itemId == android.R.id.home && supportFragmentManager.backStackEntryCount > 0) {
+            supportFragmentManager.popBackStack()
+            return true
+        }
+        return super.onOptionsItemSelected(item)
+    }
 
     private fun initStatusBar() = AppTheme.applyNormalSystemBars(this)
 
@@ -51,6 +68,7 @@ class SettingsActivity : AppCompatActivity() {
 
         override fun onResume() {
             super.onResume()
+            (activity as? AppCompatActivity)?.supportActionBar?.title = getString(R.string.settings_title)
             // without the permission the sound files of the player cannot be
             // read at all, so the switch is forced off in that case
             if (!XXPermissions.isGranted(requireContext(), Permission.READ_MEDIA_AUDIO))
@@ -59,6 +77,13 @@ class SettingsActivity : AppCompatActivity() {
 
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.root_preferences, rootKey)
+            findPreference<Preference>("infoLookups")?.setOnPreferenceClickListener {
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.settings, InfoLookupsFragment())
+                    .addToBackStack("infoLookups")
+                    .commit()
+                true
+            }
             findPreference<Preference>("dumpLog")?.setOnPreferenceClickListener {
                 context?.let { ctx ->
                     DumpLogDialog.show(ctx) { name ->
