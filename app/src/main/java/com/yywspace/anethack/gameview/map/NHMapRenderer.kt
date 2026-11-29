@@ -26,7 +26,7 @@ class NHMapRenderer(
 
     val paint = Paint().apply { isFilterBitmap = false }
     val asciiPaint = TextPaint().apply {
-        isAntiAlias = true
+        isAntiAlias = false
         typeface = Typeface.createFromAsset(nh.context.assets, "fonts/monobold.ttf")
         textAlign = Align.LEFT
     }

@@ -38,7 +38,7 @@ class NHMapMinimapView @JvmOverloads constructor(
     private var lastRawY = 0f
 
     private val textPaint = TextPaint().apply {
-        isAntiAlias = true
+        isAntiAlias = false
         typeface = Typeface.createFromAsset(context.assets, "fonts/monobold.ttf")
         textAlign = Paint.Align.LEFT
     }
@@ -162,7 +162,7 @@ class NHMapMinimapView @JvmOverloads constructor(
                     continue
                 val ch = tile.ch
                 val color = tile.color.toColor()
-                textPaint.color = (color and 0x00FFFFFF) or 0xFF000000.toInt()
+                textPaint.color = color
                 canvas.drawText(
                     ch.toString(),
                     (x - startX) * cellW,
