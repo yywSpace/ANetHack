@@ -98,17 +98,23 @@ class NetHack(
         if (gameThread?.isAlive == true) return
         val thread = Thread({
             AppLog.i(TAG, "start native process")
-            try {
+            val status = try {
                 runNetHack(netHackDir)
             } catch (t: Throwable) {
                 AppLog.e(TAG, "native process failed", t)
+                -1
+            }
+            AppLog.i(TAG, "native main returned, status=$status")
+            handler.post {
+                AppLog.i(TAG, "native main returned on main thread, status=$status")
+                if (!context.isFinishing) context.finish()
             }
         }, "NetHackMain")
         gameThread = thread
         thread.start()
     }
 
-    private external fun runNetHack(path: String)
+    private external fun runNetHack(path: String): Int
 
     private fun createWindow(type: Int): Int {
         AppLog.d(TAG, "createWindow(type:$type)")

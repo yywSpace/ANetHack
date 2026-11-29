@@ -2,6 +2,7 @@
 #include <string.h>
 #include <errno.h>
 #include <ctype.h>
+#include <setjmp.h>
 
 #include "hack.h"
 #include "func_tab.h"   /* for extended commands */
@@ -51,7 +52,18 @@ int NetHackMain(int argc, char** argv);
 void initNetHackSound();
 void initNetHackWin();
 
-JNIEXPORT void JNICALL
+static jmp_buf exit_jmp;
+static int exit_status;
+
+/* 拦截 core 的 exit()，让 native 主循环返回 JNI，而不是结束整个进程。
+ * 名字由链接器 --wrap=exit 固定，不能改名，也没有直接调用者。 */
+// NOLINTNEXTLINE(bugprone-reserved-identifier, clang-diagnostic-unused-function, misc-unused-functions)
+__attribute__((used)) void __wrap_exit(int status) {
+    exit_status = status;
+    longjmp(exit_jmp, 1);
+}
+
+JNIEXPORT jint JNICALL
 Java_com_yywspace_anethack_NetHack_runNetHack(JNIEnv *env, jobject thiz, jstring path) {
     char* params[10];
     char *path_c = jstring2Char(env, path);
@@ -62,8 +74,14 @@ Java_com_yywspace_anethack_NetHack_runNetHack(JNIEnv *env, jobject thiz, jstring
     jApp = (*jEnv)->GetObjectClass(jEnv, jAppInstance);
     initNetHackWin();
     initNetHackSound();
-    NetHackMain(2, params);
+    jint result = 0;
+    if (setjmp(exit_jmp) == 0) {
+        result = NetHackMain(2, params);
+    } else {
+        result = exit_status;
+    }
     free(path_c);
+    return result;
 }
 
 void initNetHackWin() {
