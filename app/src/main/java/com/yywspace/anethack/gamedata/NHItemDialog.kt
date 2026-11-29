@@ -161,8 +161,8 @@ class NHItemDialog(
             )
             rows.add(listOf(
                 R.string.item_label_skill to (w.skillType ?: "—"),
-                R.string.item_label_strike to w.strikeName,
-                R.string.item_label_handed to (w.handedness ?: "One-handed")
+                R.string.item_label_handed to (w.handedness ?: "One-handed"),
+                R.string.item_label_strike to w.strikeName
             ))
             sectionGrid(card, R.string.item_section_weapon, rows)
         }
