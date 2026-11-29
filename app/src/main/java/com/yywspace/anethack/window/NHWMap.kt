@@ -11,7 +11,8 @@ class NHWMap (wid: Int, type:NHWindowType, val nh: NetHack) : NHWindow(wid, type
     val world = NHMapWorld()
 
     init {
-        mapView.initMap(nh,this)
+        mapView.initMap(nh, this)
+        nh.binding.minimapView.bind(world)
     }
 
 
@@ -32,7 +33,9 @@ class NHWMap (wid: Int, type:NHWindowType, val nh: NetHack) : NHWindow(wid, type
 
     override fun clearWindow(isRogueLevel: Int) {
         world.clear()
+        world.clearTiles()
         mapView.enqueueClear()
+        nh.binding.minimapView.refresh()
     }
 
     override fun destroyWindow() {

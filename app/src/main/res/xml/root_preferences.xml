@@ -70,6 +70,13 @@
             app:summary="@string/pref_map_smooth_camera_desc"/>
 
         <CheckBoxPreference
+            app:key="showMinimap"
+            app:title="@string/pref_map_minimap"
+            app:iconSpaceReserved="false"
+            app:defaultValue="true"
+            app:summary="@string/pref_map_minimap_desc"/>
+
+        <CheckBoxPreference
             app:key="showIndicator"
             app:title="@string/pref_map_indicator"
             app:iconSpaceReserved="false"

@@ -126,6 +126,11 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         )
     }
 
+    /** 供小地图等浮层把点击透传给主地图；坐标是 NHMapView 本地坐标。 */
+    fun tapAtScreen(x: Float, y: Float) {
+        handleMapTap(PointF(x, y))
+    }
+
     private fun handleMapTap(e: PointF) {
         if (indicatorController.onIndicatorClick(e))
             return
@@ -245,15 +250,8 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         indicatorController = NHMapIndicatorController(this, nh, world)
         indicatorController.setOnIndicatorClickListener(object :NHMapIndicatorController.OnIndicatorClickListener{
             override fun onIndicatorClick(e: PointF, tile: NHMapWorld.Tile) {
-                // 点指示符，下一次点地图要强制TRAVEL
-                travelArmed = true
-                // 视口被移动到别处，这也是"地图平移过"
-                mapTranslated = true
-                enqueueOperation(NHMapCenter(tile.x, tile.y))
-                // 清除上一次点击留下的灰色定位框，避免居中后它出现在错误位置
-                lastTouchTile = null
-                // 立即把状态栏切到 TRAVEL，不等绘制线程下一帧
-                updateRunMode()
+                // 点指示符：和整图弹窗选格共用同一套聚焦逻辑。
+                focusTile(tile.x, tile.y)
             }
 
             override fun onIndicatorLongPress(e: PointF, tile: NHMapWorld.Tile) {
@@ -292,6 +290,25 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
             // runMode 显示在状态栏条件里，变化时刷新状态栏，
             nh.binding.statusView.requestRedraw()
         }
+    }
+
+    /**
+     * 把视口居中到指定格，并让下一次地图点击按 TRAVEL 处理。
+     *
+     * 只移动镜头，不向核心发送移动命令，也不改变人物位置。
+     * 指示符点击、整图弹窗选格共用此逻辑。
+     */
+    fun focusTile(x: Int, y: Int) {
+        if (!mapInit) return
+        // 下一次点地图要强制 TRAVEL
+        travelArmed = true
+        // 视口被移动到别处，记录为“地图平移过”
+        mapTranslated = true
+        enqueueOperation(NHMapCenter(x, y))
+        // 清除上一次点击留下的灰色定位框
+        lastTouchTile = null
+        // 立即把状态栏切到 TRAVEL，不等绘制线程下一帧
+        updateRunMode()
     }
 
     fun showPopupWindow(x: Float, y: Float) {

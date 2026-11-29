@@ -10,6 +10,8 @@
     <string name="ext_cmd_select">Extended command.</string>
     <string name="message_history">Message history.</string>
     <string name="item_amount_select">Select the amount of %s</string>
+    <string name="minimap_desc">Minimap</string>
+    <string name="map_title">Map</string>
     <string name="number_select">Please input the quantity.</string>
     <string name="menu_long_press_amount">Select amount</string>
     <string name="menu_long_press_info">View item info</string>
@@ -181,6 +183,8 @@
     <string name="map_popup_run">Run</string>
     <string name="map_popup_travel">Travel</string>
     <string name="pref_map_smooth_camera">Smooth camera</string>
+    <string name="pref_map_minimap">Show minimap</string>
+    <string name="pref_map_minimap_desc">Display a small map above the keyboard.</string>
     <string name="pref_map_smooth_camera_desc">Smoothly move the camera when following the player.</string>
     <string name="pref_map_dead_zone">Follow buffer</string>
     <string name="pref_map_dead_zone_desc">When the player moves outside this buffer (%), the camera follows.</string>

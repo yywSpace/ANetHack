@@ -66,6 +66,8 @@ class NHMapRenderer(
         frame: MapFrame
     ) {
         world.applyFrame(frame)
+        // 数据应用后再刷新小地图，避免读到半帧/旧帧造成闪烁。
+        nh.binding.minimapView.refresh()
 
         if (contentDirty) {
             drawAllToOffscreen(world, coordinates)

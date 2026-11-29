@@ -9,13 +9,12 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.yywspace.anethack.command.NHCommandParser
-import com.yywspace.anethack.command.NHExtendCommand
-import com.yywspace.anethack.command.NHKeyCommand
 import com.yywspace.anethack.databinding.ActivityNethackBinding
 import com.yywspace.anethack.gamedata.GameData
-import com.yywspace.anethack.gamedata.NHMonsterDialog
 import com.yywspace.anethack.gamedata.NHItemDialog
+import com.yywspace.anethack.gamedata.NHMonsterDialog
 import com.yywspace.anethack.gamedata.NHPriceIDialog
+import com.yywspace.anethack.gameview.map.NHMapDialog
 import com.yywspace.anethack.keybord.KeyboardVibrate
 import com.yywspace.anethack.log.AppLog
 import com.yywspace.anethack.setting.SettingsActivity
@@ -72,6 +71,8 @@ class NetHackActivity : AppCompatActivity() {
             ) {
                 binding.mapView.setTopSafeInset(binding.statusMessageBar.height)
             }
+            // 小地图在右上角，始终位于状态/消息栏下方
+            binding.minimapView.translationY = binding.statusMessageBar.height.toFloat()
         }
         binding.bottomControls.addOnLayoutChangeListener {
             _, _, top, _, bottom, _, oldTop, _, oldBottom ->
@@ -79,6 +80,32 @@ class NetHackActivity : AppCompatActivity() {
                 binding.mapView.setBottomSafeInset(binding.bottomControls.height)
             }
         }
+        binding.minimapView.minimapEnabled = nethack.prefs.showMinimap
+        binding.minimapView.setOnLongClickListener {
+            showFullMapDialog()
+            true
+        }
+        // 小地图拦截长按用于打开整图；普通点击则把屏幕坐标转成主地图本地坐标，再复用主地图的点击逻辑，实现“点击穿透”
+        binding.minimapView.onTapThrough = { rawX, rawY ->
+            val location = IntArray(2)
+            binding.mapView.getLocationOnScreen(location)
+            binding.mapView.tapAtScreen(
+                rawX - location[0],
+                rawY - location[1]
+            )
+        }
+    }
+
+    /** 长按小地图：按小地图相同的字符比例显示整张地图。 */
+    private fun showFullMapDialog() {
+        val world = nethack.mapWorld ?: return
+        NHMapDialog(
+            context = this,
+            world = world,
+            immersive = nethack.prefs.immersiveMode
+        ) { x, y ->
+            nethack.binding.mapView.focusTile(x, y)
+        }.show()
     }
 
     override fun onDestroy() {
@@ -93,6 +120,9 @@ class NetHackActivity : AppCompatActivity() {
         KeyboardVibrate.enabled = nethack.prefs.keyboardVibrate
         // 设置里可能刚改过自定义键盘布局
         binding.keyboardView.reloadCustomLayout()
+        binding.minimapView.minimapEnabled = nethack.prefs.showMinimap
+        binding.minimapView.visibility =
+            if (nethack.prefs.showMinimap) View.VISIBLE else View.GONE
         initControlPanel()
         // 从设置返回：贴图/视口可能已变化，主动重绘一次
         binding.mapView.requestRedraw()

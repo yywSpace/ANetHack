@@ -75,6 +75,17 @@
             android:background="@color/app_background" />
     </LinearLayout>
 
+    <!-- 角色选择/游戏中小地图：独立浮层，位于键盘上方左侧 -->
+    <com.yywspace.anethack.gameview.map.NHMapMinimapView
+        android:id="@+id/minimap_view"
+        android:layout_width="wrap_content"
+        android:layout_height="80dp"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="4dp"
+        android:contentDescription="@string/minimap_desc"
+        android:visibility="gone" />
+
     <!-- 菜单容器：全屏覆盖地图和键盘，透明边缘也拦截点击 -->
     <FrameLayout
         android:id="@+id/dialog_container"

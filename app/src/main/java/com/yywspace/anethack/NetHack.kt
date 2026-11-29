@@ -14,6 +14,7 @@ import com.yywspace.anethack.entity.NHString
 import com.yywspace.anethack.gamedata.NHItemDialog
 import com.yywspace.anethack.gamedata.NHMonsterDialog
 import com.yywspace.anethack.gamedata.NHPriceIDialog
+import com.yywspace.anethack.gameview.map.NHMapWorld
 import com.yywspace.anethack.sound.NHSound
 import com.yywspace.anethack.window.NHEmbeddedDialog
 import com.yywspace.anethack.window.NHExtendChoose
@@ -71,6 +72,10 @@ class NetHack(
             if (hasWindow(NHWindowType.NHW_MESSAGE))
                 getWMessage()
             else NHWMessage(-1, NHWindowType.NHW_MESSAGE,this)
+
+    /** 当前地图世界状态；没有地图窗口时返回 null。 */
+    val mapWorld: NHMapWorld?
+        get() = windows.filterIsInstance<NHWMap>().lastOrNull()?.world
 
     companion object {
         private const val TAG = "NetHack"
