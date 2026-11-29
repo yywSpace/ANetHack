@@ -108,6 +108,8 @@ class NetHack(
             handler.post {
                 AppLog.i(TAG, "native main returned on main thread, status=$status")
                 if (!context.isFinishing) context.finish()
+                AppLog.i(TAG, "killing app process after native exit")
+                android.os.Process.killProcess(android.os.Process.myPid())
             }
         }, "NetHackMain")
         gameThread = thread
