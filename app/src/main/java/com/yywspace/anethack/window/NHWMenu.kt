@@ -256,6 +256,7 @@ class NHWMenu(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindow(w
         adapter: NHWMenuAdapter
     ) {
         val actions = mutableListOf<MenuAction>()
+        val enabledActions = nh.prefs.menuActions
 
         if (menuItem.count >= 0) {
             actions += MenuAction(context.getString(R.string.menu_long_press_amount)) {
@@ -267,22 +268,16 @@ class NHWMenu(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindow(w
             GameData.lookupItemsForTitle(menuItem.title.value)
         else
             null
-        if (lookup != null) {
-            if (lookup.specific.isNotEmpty()) {
+        if (lookup != null && NHMenuItem.MenuActionKey.ITEM.key in enabledActions) {
+            val items = lookup.specific.ifEmpty { lookup.category }
+            if (items.isNotEmpty()) {
                 actions += MenuAction(context.getString(R.string.menu_long_press_info)) {
-                    showItemGroup(lookup.specific)
-                }
-            }
-            if (lookup.category.isNotEmpty()) {
-                actions += MenuAction(
-                    context.getString(R.string.menu_long_press_category, lookup.type.lowercase())
-                ) {
-                    showItemGroup(lookup.category)
+                    showItemGroup(items)
                 }
             }
         }
 
-        if (nh.prefs.priceId) {
+        if (nh.prefs.priceId && NHMenuItem.MenuActionKey.PRICE.key in enabledActions) {
             MenuLink.priceQuotes(context, menuItem.priceQuote).forEach { quote ->
                 actions += MenuAction(priceActionLabel(context, quote)) {
                     nh.priceIDialog?.showFromQuote(menuItem, quote)

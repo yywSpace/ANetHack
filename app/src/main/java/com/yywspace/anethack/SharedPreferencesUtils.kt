@@ -7,6 +7,8 @@ import androidx.preference.PreferenceManager
 import java.time.Instant
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
+import com.yywspace.anethack.entity.NHMenuItem.MenuActionKey
+
 
 class SharedPreferencesUtils(val context: Context) {
 
@@ -32,6 +34,9 @@ class SharedPreferencesUtils(val context: Context) {
     var priceId by SharedPreferenceDelegates.boolean(false)
     var monsterInfo by SharedPreferenceDelegates.boolean(false)
     var itemInfo by SharedPreferenceDelegates.boolean(false)
+    var menuActions by SharedPreferenceDelegates.stringSet(
+        setOf(MenuActionKey.AMOUNT.key, MenuActionKey.ITEM.key, MenuActionKey.PRICE.key)
+    )
     var messageNewColor by SharedPreferenceDelegates.string2int(2)
     var userSound by SharedPreferenceDelegates.boolean(false)
     var internalSound by SharedPreferenceDelegates.boolean(true)

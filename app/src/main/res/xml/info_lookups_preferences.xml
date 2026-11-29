@@ -18,4 +18,10 @@
         app:iconSpaceReserved="false"
         app:defaultValue="false"
         app:summary="@string/pref_item_info_enable_desc" />
+
+    <Preference
+        app:key="menuActions"
+        app:title="@string/pref_menu_actions"
+        app:summary="@string/pref_menu_actions_desc"
+        app:iconSpaceReserved="false" />
 </PreferenceScreen>
