@@ -42,6 +42,12 @@ OPTIONS=rest_on_space,runmode:walk
 OPTIONS=lit_corridor,showexp,time,toptenwin
 OPTIONS=pile_limit:2,hilite_pile,hilite_pet
 
+# *** Bindings ***
+#
+# Change the key bindings of some special keys, menu accelerators,
+# extended commands, or mouse buttons. You can specify multiple bindings.
+# Format is key followed by the command, separated by a colon.
+#
 # therecmdmenu is the default mouse1 binding. It opens a menu of possible
 # actions for the clicked spot.
 #BINDINGS=mouse1:therecmdmenu
