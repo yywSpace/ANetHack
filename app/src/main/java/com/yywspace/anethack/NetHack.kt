@@ -1,33 +1,31 @@
 package com.yywspace.anethack
 
-import com.yywspace.anethack.log.AppLog
 import android.app.Activity
 import android.os.Handler
 import android.widget.Toast
 import com.yywspace.anethack.command.NHCommandController
 import com.yywspace.anethack.command.NHPosCommand
 import com.yywspace.anethack.databinding.ActivityNethackBinding
-import com.yywspace.anethack.entity.NHColor
-import com.yywspace.anethack.entity.NHMessage
 import com.yywspace.anethack.entity.NHStatus
-import com.yywspace.anethack.entity.NHString
+import com.yywspace.anethack.gameapi.NHWindowManager
+import com.yywspace.anethack.window.NHWMessage
 import com.yywspace.anethack.gamedata.NHItemDialog
 import com.yywspace.anethack.gamedata.NHMonsterDialog
 import com.yywspace.anethack.gamedata.NHPriceIDialog
 import com.yywspace.anethack.gameview.map.NHMapWorld
+import com.yywspace.anethack.log.AppLog
 import com.yywspace.anethack.sound.NHSound
 import com.yywspace.anethack.window.NHEmbeddedDialog
 import com.yywspace.anethack.window.NHExtendChoose
 import com.yywspace.anethack.window.NHPlayerChoose
 import com.yywspace.anethack.window.NHQuestion
+import com.yywspace.anethack.window.NHSpellMenu
 import com.yywspace.anethack.window.NHWMap
 import com.yywspace.anethack.window.NHWMenu
-import com.yywspace.anethack.window.NHWMessage
 import com.yywspace.anethack.window.NHWStatus
 import com.yywspace.anethack.window.NHWText
 import com.yywspace.anethack.window.NHWindow
 import com.yywspace.anethack.window.NHWindowType
-import com.yywspace.anethack.window.NHSpellMenu
 import java.util.concurrent.CopyOnWriteArrayList
 
 
@@ -37,6 +35,7 @@ class NetHack(
     val handler: Handler, val context: Activity,
     val binding: ActivityNethackBinding, private val netHackDir:String) {
     private val windows = CopyOnWriteArrayList<NHWindow>()
+    val gameWindows = NHWindowManager()
     private var question: NHQuestion = NHQuestion(this)
     private var sound: NHSound = NHSound(this)
     private var playerChoose: NHPlayerChoose = NHPlayerChoose(this)
@@ -67,12 +66,6 @@ class NetHack(
             if (hasWindow(NHWindowType.NHW_STATUS))
                 getWStatus().status
             else NHStatus(context)
-    val messages:NHWMessage
-        get() =
-            if (hasWindow(NHWindowType.NHW_MESSAGE))
-                getWMessage()
-            else NHWMessage(-1, NHWindowType.NHW_MESSAGE,this)
-
     /** 当前地图世界状态；没有地图窗口时返回 null。 */
     val mapWorld: NHMapWorld?
         get() = windows.filterIsInstance<NHWMap>().lastOrNull()?.world
@@ -122,11 +115,9 @@ class NetHack(
         AppLog.d(TAG, "createWindow(type:$type)")
         val winType = NHWindowType.fromInt(type)
         val wid: Int = nextWinId++
-
         when (winType) {
-            NHWindowType.NHW_MESSAGE -> {
-                windows.add(NHWMessage(wid, winType,this))
-            }
+            NHWindowType.NHW_MESSAGE ->
+                gameWindows.create(wid, winType)
             NHWindowType.NHW_STATUS -> {
                 windows.add(NHWStatus(wid,winType, this))
             }
@@ -145,22 +136,39 @@ class NetHack(
         }
         return wid
     }
+    private fun isNHWMessage(wid: Int): Boolean =
+        gameWindows.get(wid) is NHWMessage
+
     private fun displayWindow(wid: Int, blocking: Boolean) {
+        if (isNHWMessage(wid)) {
+            gameWindows.display(wid, blocking)
+            return
+        }
         getWindow(wid).displayWindow(blocking)
     }
 
     private fun clearWindow(wid: Int) {
         AppLog.d(TAG, "clearWindow(wid:$wid)")
+        if (isNHWMessage(wid)) {
+            gameWindows.clear(wid)
+            return
+        }
         getWindow(wid).clearWindow()
     }
 
     private fun destroyWindow(wid: Int) {
         AppLog.d(TAG, "destroyWindow(wid:$wid)")
+        if (isNHWMessage(wid)) {
+            gameWindows.destroy(wid)
+            return
+        }
         val window = getWindow(wid)
         window.destroyWindow()
         windows.remove(window)
     }
     fun curs(wid:Int, x:Int, y:Int) {
+        if (isNHWMessage(wid))
+            return
         getWindow(wid).curs(x, y)
     }
 
@@ -169,6 +177,13 @@ class NetHack(
     }
     fun putString(wid: Int, attr: Int, msg: String, color: Int) {
         try {
+            if (isNHWMessage(wid)) {
+                gameWindows.appendLine(
+                    wid, msg, attr, color,
+                    command.lastConsumedCommand
+                )
+                return
+            }
             getWindow(wid).putString(attr, msg, color)
         }catch (e:Exception) {
             runOnUi { _, context ->
@@ -186,7 +201,9 @@ class NetHack(
     }
     private fun rawPrint(attr: Int, msg: String) {
         try {
-            getWMessage().putString(attr, msg, NHColor.NO_COLOR.ordinal)
+            val window = gameWindows.messageWindow
+                ?: throw RuntimeException("no message window found")
+            window.appendSystemMessage(attr, msg)
         }catch (e:Exception) {
             runOnUi { _, context ->
                 Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
@@ -195,18 +212,12 @@ class NetHack(
     }
 
     fun getMessageHistory(idx:Int):String? {
-        return getWMessage().messageList.getOrNull(idx)?.toString()
+        return gameWindows.messageWindow?.messageAt(idx)
     }
 
     fun putMessageHistory(msg:String, restoring:Boolean) {
-        if (restoring) {
-            getWMessage().apply {
-                // set historical messages to the earliest
-                messageList.add(
-                    NHMessage(NHString(msg.trim()), history = true)
-                )
-            }
-        }
+        if (restoring)
+            gameWindows.messageWindow?.restoreMessage(msg)
     }
 
     fun askName(nameSize: Int, saves: Array<String>):Array<String> {
@@ -354,13 +365,7 @@ class NetHack(
         }
          throw RuntimeException("no map window found")
     }
-     private fun getWMessage(): NHWMessage {
-        for (window in windows) {
-            if(window is NHWMessage)
-                return window
-        }
-        throw RuntimeException("no message window found")
-    }
+
 
     private fun hasWindow(type: NHWindowType):Boolean {
         for (window in windows) {

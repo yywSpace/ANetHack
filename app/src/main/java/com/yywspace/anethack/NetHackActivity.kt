@@ -10,6 +10,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.yywspace.anethack.command.NHCommandParser
 import com.yywspace.anethack.databinding.ActivityNethackBinding
+import com.yywspace.anethack.entity.NHColor
+import com.yywspace.anethack.window.NHWMessage
+import com.yywspace.anethack.command.NHKeyCommand
+import com.yywspace.anethack.window.NHMessageHistory
 import com.yywspace.anethack.gamedata.GameData
 import com.yywspace.anethack.gamedata.NHItemDialog
 import com.yywspace.anethack.gamedata.NHMonsterDialog
@@ -42,6 +46,7 @@ class NetHackActivity : AppCompatActivity() {
         setContentView(binding.root)
         handler = Handler(Looper.getMainLooper())
         nethack = NetHack(handler, this, binding,"${filesDir.path}/nethackdir")
+        initNHWMessage()
         AppTheme.applyGameBars(this, nethack.prefs.immersiveMode)
         priceIDialog = NHPriceIDialog(this, nethack)
         nethack.priceIDialog = priceIDialog
@@ -60,6 +65,70 @@ class NetHackActivity : AppCompatActivity() {
         ) {
             nethack.run()
         }.start()
+    }
+
+    private fun initNHWMessage() {
+        nethack.gameWindows.onNHWMessageCreated = { window ->
+            runOnUiThread {
+                binding.messageView.apply {
+                    onMonsterClick = { match ->
+                        if (match.monsters.size == 1)
+                            monsterDialog.showMonster(match.monsters.first())
+                        else
+                            monsterDialog.showMonsters(match.monsters)
+                    }
+                    onItemClick = { match ->
+                        if (match.items.size == 1)
+                            itemDialog.showItem(
+                                match.items.first().name,
+                                match.items.first().itemClass
+                            )
+                        else
+                            itemDialog.showItems(match.items)
+                    }
+                    onMessageLongClick = { showMessageHistory(window) }
+                    initMessage(
+                        window.store,
+                        NHColor.fromInt(nethack.prefs.messageNewColor)
+                    )
+                }
+                window.store.onMessage = {
+                    binding.messageView.onNewMessage()
+                }
+            }
+        }
+        nethack.gameWindows.onNHWMessageDisplayed = { window, blocking ->
+            if (blocking)
+                runOnUiThread { showMessageHistory(window) }
+        }
+    }
+
+    private fun showMessageHistory(window: NHWMessage) {
+        if (isFinishing) return
+        NHMessageHistory.show(
+            this,
+            window.store,
+            nethack.prefs.immersiveMode,
+            NHColor.fromInt(nethack.prefs.messageNewColor),
+            onMonsterClick = { match ->
+                if (match.monsters.size == 1)
+                    monsterDialog.showMonster(match.monsters.first())
+                else
+                    monsterDialog.showMonsters(match.monsters)
+            },
+            onItemClick = { match ->
+                if (match.items.size == 1)
+                    itemDialog.showItem(
+                        match.items.first().name,
+                        match.items.first().itemClass
+                    )
+                else
+                    itemDialog.showItems(match.items)
+            },
+            onDismiss = {
+                nethack.command.sendCommand(NHKeyCommand(27.toChar()))
+            }
+        )
     }
 
     /** 地图固定铺满，顶部/底部覆盖层的高度决定镜头和指示符的安全区 */

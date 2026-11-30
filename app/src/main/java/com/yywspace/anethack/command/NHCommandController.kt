@@ -11,7 +11,7 @@ class NHCommandController {
      * 最近一次被游戏取走（正在处理）的指令。
      *
      * 游戏线程取指令 → 处理 → 期间产生的消息都归到这条指令名下，
-     * 消息窗口据此给每条消息标记来源（见 NHWMessage.putString）。
+     * 消息窗口据此给每条消息标记来源（见 NetHack.putString）。
      */
     @Volatile
     var lastConsumedCommand: NHCommand? = null
