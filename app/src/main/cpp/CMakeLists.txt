@@ -10,15 +10,9 @@ message(WARNING "Building NetHack version: ${NetHack_VERSION}.")
 
 add_compile_definitions(
         ANDROID
-        ANDROID_GRAPHICS
         NOCRASHREPORT
         SND_LIB_ANDSOUND
-        SND_SOUNDEFFECTS_AUTOMAP
-        SND_SPEECH
-        DLB
         NOTTYGRAPHICS
-        EDIT_GETLIN
-        TILES_IN_GLYPHMAP
         ZLIB_COMP
         DEFAULT_WINDOW_SYS="and")
 
