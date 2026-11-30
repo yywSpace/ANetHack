@@ -10,26 +10,22 @@ connects to the NetHack C core through JNI.
 
 ## Features
 
-- NetHack game core with a native Android UI
-- Status and message bars with a customizable bottom command bar
-- ASCII and tile-based map rendering
-- Map dragging, pinch zoom, tap to move and long-press to inspect
-- Cursor/player following, dead-zone following and optional smooth camera
-- Position indicators for stairs, items and the last travel target
-- Travel, Run and Look map actions
-- In-game message history with item and monster information
-- Soft keyboard, command editing and shortcuts
-- Sound effects, themes, map and UI preferences
+**Main screen:** The main screen centers on a full-screen map and integrates the status display, message bar, command bar, and on-screen keyboard into one game interface.  
+**Themes and display:** The interface supports light, dark, and system themes, immersive mode, customizable message colors, and text reflow.  
+**Map rendering:** The map can be rendered as ASCII or with multiple tilesets, including custom tilesets, and can play simple map animations.  
+**Map controls:** Players can drag and pinch-zoom the map, tap to move, long-press to inspect, and use Travel, Run, and Look.  
+**Camera and map aids:** Camera and map aids include player following, dead-zone following, a smooth camera, map indicators, a minimap, and a full-map dialog.  
+**Status and messages:** The status display shows the current game state, while the message bar can expand into a full message dialog.  
+**Keyboard and commands:** The on-screen keyboard offers a standard layout with customizable keyboard layouts and user-editable command panels.  
+**Information lookups:** Information lookups cover items, monsters, price identification, highlighted names in messages, and configurable menu actions.  
+**Config editor:** A built-in config editor lets players edit `.nethackrc` and the wizard kit.  
+**Logs:** The log interface lets players view, export, and clear dump logs, app logs, and crash logs.
 
 ## Screenshots
 
 | ASCII map | Tile map |
 | --- | --- |
 | <img src="docs/screenshots/main-ascii.webp" width="260" alt="ASCII map"> | <img src="docs/screenshots/main-tiles.webp" width="260" alt="Tile map"> |
-
-| Keyboard | Extra command panel | Edit commands |
-| --- | --- | --- |
-| <img src="docs/screenshots/keyboard.webp" width="260" alt="On-screen keyboard"> | <img src="docs/screenshots/extra-command-panel.webp" width="260" alt="Extra command panel"> | <img src="docs/screenshots/edit-commands.webp" width="260" alt="Edit commands"> |
 
 ## Runtime
 
