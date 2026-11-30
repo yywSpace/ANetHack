@@ -198,7 +198,7 @@ winid and_create_nhwindow(int type)
 
 void and_clear_nhwindow(winid wid)
 {
-    JNICallV(jClearWindow, wid, Is_rogue_level(&u.uz))
+    JNICallV(jClearWindow, wid)
 }
 
 /*

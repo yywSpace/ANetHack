@@ -31,7 +31,7 @@ class NHWMap (wid: Int, type:NHWindowType, val nh: NetHack) : NHWindow(wid, type
             mapView.enqueueFrame(frame)
     }
 
-    override fun clearWindow(isRogueLevel: Int) {
+    override fun clearWindow() {
         world.clear()
         world.clearTiles()
         mapView.enqueueClear()

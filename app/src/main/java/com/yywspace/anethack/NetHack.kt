@@ -149,9 +149,9 @@ class NetHack(
         getWindow(wid).displayWindow(blocking)
     }
 
-    private fun clearWindow(wid: Int, isRogueLevel: Int) {
-        AppLog.d(TAG, "clearWindow(wid:$wid, rogue:$isRogueLevel)")
-        getWindow(wid).clearWindow(isRogueLevel)
+    private fun clearWindow(wid: Int) {
+        AppLog.d(TAG, "clearWindow(wid:$wid)")
+        getWindow(wid).clearWindow()
     }
 
     private fun destroyWindow(wid: Int) {

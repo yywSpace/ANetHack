@@ -20,7 +20,7 @@ class NHWStatus(wid: Int, type:NHWindowType, nh: NetHack) : NHWindow(wid, type) 
         statusView.requestRedraw()
     }
 
-    override fun clearWindow(isRogueLevel: Int) {
+    override fun clearWindow() {
 
     }
 

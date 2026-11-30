@@ -419,7 +419,7 @@ class NHWMenu(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindow(w
         )
     }
 
-    override fun clearWindow(isRogueLevel: Int) {
+    override fun clearWindow() {
     }
 
     override fun destroyWindow() {

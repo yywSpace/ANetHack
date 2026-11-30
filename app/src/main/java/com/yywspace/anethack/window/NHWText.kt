@@ -17,7 +17,7 @@ class NHWText(wid: Int, type:NHWindowType, private val nh: NetHack) : NHWindow(w
         showDialog(nh, buildContent(textList.map { it.toString() }, nh.prefs.textReflow), blocking)
     }
 
-    override fun clearWindow(isRogueLevel: Int) {
+    override fun clearWindow() {
 
     }
 
