@@ -174,7 +174,7 @@ class NHMapMinimapView @JvmOverloads constructor(
     }
 
     private companion object {
-        const val VIEW_COLS = 13
-        const val VIEW_ROWS = 9
+        const val VIEW_COLS = 15
+        const val VIEW_ROWS = 7
     }
 }
