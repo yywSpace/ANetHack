@@ -1,4 +1,4 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameview.message
 
 import android.content.Context
 import android.view.View
@@ -8,10 +8,12 @@ import com.yywspace.anethack.R
 import com.yywspace.anethack.entity.NHColor
 import com.yywspace.anethack.gamedata.ItemMatch
 import com.yywspace.anethack.gamedata.MonsterMatch
-import com.yywspace.anethack.window.NHMessageStore
+import com.yywspace.anethack.gameapi.message.NHMessageStore
+import com.yywspace.anethack.window.NHDialog
+import com.yywspace.anethack.window.NHDialogButton
 
-/** 新 API 的消息历史弹窗，行为对齐旧 NHWMessage.displayWindow。 */
-object NHMessageHistory {
+/** 新 API 的消息历史弹窗，行为对齐旧 NHMessageWindow.displayWindow。 */
+object NHMessageHistoryDialog {
     fun show(
         context: Context,
         store: NHMessageStore,

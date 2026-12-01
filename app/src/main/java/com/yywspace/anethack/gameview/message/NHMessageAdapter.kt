@@ -1,4 +1,4 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameview.message
 
 import android.annotation.SuppressLint
 import android.text.SpannableStringBuilder
@@ -17,7 +17,7 @@ import com.yywspace.anethack.gamedata.ItemMatch
 import com.yywspace.anethack.gamedata.MessageNameResolver
 import com.yywspace.anethack.gamedata.MonsterMatch
 import com.yywspace.anethack.entity.NHMessage
-import com.yywspace.anethack.window.NHMessageStore
+import com.yywspace.anethack.gameapi.message.NHMessageStore
 import java.lang.Integer.min
 import kotlin.math.ceil
 

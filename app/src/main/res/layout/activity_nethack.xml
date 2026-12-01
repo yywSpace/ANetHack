@@ -27,12 +27,12 @@
             android:focusable="true"
             android:clickable="true">
 
-            <com.yywspace.anethack.gameview.NHStatusView
+            <com.yywspace.anethack.gameview.status.NHStatusView
                 android:id="@+id/status_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
-            <com.yywspace.anethack.gameview.NHMessageView
+            <com.yywspace.anethack.gameview.message.NHMessageView
                 android:id="@+id/message_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

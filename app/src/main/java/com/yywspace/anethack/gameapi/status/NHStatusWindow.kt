@@ -1,9 +1,10 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameapi.status
 
 import com.yywspace.anethack.gameapi.GameWindow
+import com.yywspace.anethack.window.NHWindowType
 
 /** 新 API 的状态窗口。 */
-class NHWStatus(wid: Int) : GameWindow(wid, NHWindowType.NHW_STATUS) {
+class NHStatusWindow(wid: Int) : GameWindow(wid, NHWindowType.NHW_STATUS) {
     val store = NHStatusStore()
 
     override fun destroy() {

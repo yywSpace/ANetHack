@@ -1,4 +1,4 @@
-package com.yywspace.anethack.gameview
+package com.yywspace.anethack.gameview.status
 
 import android.content.Context
 import android.graphics.Color
@@ -16,7 +16,8 @@ import com.yywspace.anethack.gameapi.NHMovementMode
 import com.yywspace.anethack.entity.NHStatus
 import com.yywspace.anethack.entity.NHColor
 import com.yywspace.anethack.entity.NHString
-import com.yywspace.anethack.window.NHStatusStore
+import com.yywspace.anethack.gameapi.status.NHStatusStore
+import com.yywspace.anethack.gameview.RefreshCoalescer
 import com.yywspace.anethack.entity.NHStatusField
 
 

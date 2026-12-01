@@ -1,7 +1,7 @@
 package com.yywspace.anethack.gameapi
 
-import com.yywspace.anethack.window.NHStatusStore
-import com.yywspace.anethack.window.NHMessageStore
+import com.yywspace.anethack.gameapi.status.NHStatusStore
+import com.yywspace.anethack.gameapi.message.NHMessageStore
 
 /**
  * 一局游戏会话。

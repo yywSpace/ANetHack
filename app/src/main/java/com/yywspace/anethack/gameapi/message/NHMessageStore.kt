@@ -1,11 +1,11 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameapi.message
 
 import com.yywspace.anethack.command.NHCommand
 import com.yywspace.anethack.entity.NHColor
 import com.yywspace.anethack.entity.NHMessage
 
 /**
- * 新 API 的消息存储，独立于旧的 NHWMessage。
+ * 新 API 的消息存储，独立于旧的 NHMessageWindow。
  *
  * 修改方法只供适配层调用，UI 只注册监听并读取快照。
  */

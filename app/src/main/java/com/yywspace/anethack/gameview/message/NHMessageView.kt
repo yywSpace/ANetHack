@@ -1,4 +1,4 @@
-package com.yywspace.anethack.gameview
+package com.yywspace.anethack.gameview.message
 
 import android.content.Context
 import android.util.AttributeSet
@@ -9,11 +9,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.yywspace.anethack.R
 import com.yywspace.anethack.entity.NHColor
+import com.yywspace.anethack.entity.NHMessage
+import com.yywspace.anethack.gameapi.message.NHMessageStore
 import com.yywspace.anethack.gamedata.ItemMatch
 import com.yywspace.anethack.gamedata.MonsterMatch
-import com.yywspace.anethack.entity.NHMessage
-import com.yywspace.anethack.window.NHMessageStore
-import com.yywspace.anethack.window.NHMessageAdapter
 
 /**
  * 消息区：一个 RecyclerView 同时负责收起和展开。

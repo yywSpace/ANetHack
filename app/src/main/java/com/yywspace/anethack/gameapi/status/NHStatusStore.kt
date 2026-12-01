@@ -1,4 +1,4 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameapi.status
 
 import com.yywspace.anethack.entity.NHStatusField
 import com.yywspace.anethack.entity.NHStatus

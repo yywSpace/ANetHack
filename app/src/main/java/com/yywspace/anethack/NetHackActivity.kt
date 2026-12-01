@@ -23,8 +23,9 @@ import com.yywspace.anethack.keybord.KeyboardVibrate
 import com.yywspace.anethack.log.AppLog
 import com.yywspace.anethack.setting.SettingsActivity
 import com.yywspace.anethack.theme.AppTheme
-import com.yywspace.anethack.window.NHMessageHistory
-import com.yywspace.anethack.window.NHWMessage
+import com.yywspace.anethack.gameview.message.NHMessageHistoryDialog
+import com.yywspace.anethack.gameview.message.NHMessageView
+import com.yywspace.anethack.gameapi.message.NHMessageWindow
 import com.yywspace.anethack.window.NHWText
 
 
@@ -49,7 +50,7 @@ class NetHackActivity : AppCompatActivity() {
         setContentView(binding.root)
         handler = Handler(Looper.getMainLooper())
         nethack = NetHack(handler, this, binding,"${filesDir.path}/nethackdir")
-        initNHWMessage()
+        initNHMessageWindow()
         initStatusWindow()
         initMenuWindow()
         AppTheme.applyGameBars(this, nethack.prefs.immersiveMode)
@@ -105,7 +106,7 @@ class NetHackActivity : AppCompatActivity() {
         }
     }
 
-    private fun initNHWMessage() {
+    private fun initNHMessageWindow() {
         nethack.session.windows.onMessageWindowCreated = { window ->
             runOnUiThread {
                 binding.messageView.apply {
@@ -141,9 +142,9 @@ class NetHackActivity : AppCompatActivity() {
         }
     }
 
-    private fun showMessageHistory(window: NHWMessage) {
+    private fun showMessageHistory(window: NHMessageWindow) {
         if (isFinishing) return
-        NHMessageHistory.show(
+        NHMessageHistoryDialog.show(
             this,
             window.store,
             nethack.prefs.immersiveMode,
