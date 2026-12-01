@@ -1,4 +1,5 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameview.menu
+
 
 import android.annotation.SuppressLint
 import android.text.SpannableStringBuilder
@@ -15,19 +16,23 @@ import androidx.recyclerview.widget.RecyclerView
 import com.yywspace.anethack.NHTileSet
 import com.yywspace.anethack.R
 import com.yywspace.anethack.entity.NHColor
-import com.yywspace.anethack.entity.NHMenuItem
+import com.yywspace.anethack.gameapi.menu.NHMenuSelectMode
 import com.yywspace.anethack.gamedata.MenuLink
 
 
-class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet) :
-    RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class NHWMenuAdapter(
+    private val rows: List<NHMenuRow>,
+    private val selectMode: NHMenuSelectMode,
+    private val tileSet: NHTileSet,
+    private val priceIdEnabled: Boolean
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
-    var onItemClick:((view:View, index:Int, menuItem: NHMenuItem)->Unit)? = null
-    var onItemLongClick:((view:View, index:Int, menuItem: NHMenuItem)->Unit)? = null
+    var onItemClick:((view:View, index:Int, menuItem: NHMenuRow)->Unit)? = null
+    var onItemLongClick:((view:View, index:Int, menuItem: NHMenuRow)->Unit)? = null
     /** 多选模式下长按 CheckBox：只打开数量选择器。 */
-    var onItemAmountLongClick:((view:View, index:Int, menuItem: NHMenuItem)->Unit)? = null
+    var onItemAmountLongClick:((view:View, index:Int, menuItem: NHMenuRow)->Unit)? = null
     /** 点击菜单项的大括号价格文本（如 "sell 67"）回调，传入菜单项和点击的价格段 */
-    var onPriceQuoteClick:((menuItem: NHMenuItem, quote: String)->Unit)? = null
+    var onPriceQuoteClick:((menuItem: NHMenuRow, quote: String)->Unit)? = null
 
     inner class OptionViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val itemAcc: TextView = view.findViewById(R.id.item_accelerator)
@@ -38,7 +43,7 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
         private val itemTile:ImageView = view.findViewById(R.id.item_tile)
 
         @SuppressLint("ClickableViewAccessibility")
-        fun bind(position: Int, menuItem: NHMenuItem) {
+        fun bind(position: Int, menuItem: NHMenuRow) {
             if (!tileSet.isTTY() && (menuItem.flags and NHTileSet.MG_UNEXPL) == 0) {
                 val bitmap = tileSet.getTile(menuItem.glyph)
                 itemTile.setImageBitmap(bitmap)
@@ -46,12 +51,12 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
             } else
                 itemTile.visibility = View.GONE
             itemCheckBox.visibility =
-                if (nhwMenu.selectMode == NHWMenu.SelectMode.PickMany)
+                if (selectMode == NHMenuSelectMode.ANY)
                     View.VISIBLE
                 else
                     View.GONE
             itemCheckBox.setOnClickListener {
-                if (nhwMenu.selectMode == NHWMenu.SelectMode.PickMany) {
+                if (selectMode == NHMenuSelectMode.ANY) {
                     menuItem.isSelected = !menuItem.isSelected
                     itemCheckBox.isChecked = menuItem.isSelected
                     notifyItemChanged(getHeaderPosition(position))
@@ -70,7 +75,7 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
             }
             itemView.setOnClickListener {
                 onItemClick?.invoke(it, position, menuItem)
-                if (nhwMenu.selectMode == NHWMenu.SelectMode.PickMany) {
+                if (selectMode == NHMenuSelectMode.ANY) {
                     menuItem.isSelected = !menuItem.isSelected
                     itemCheckBox.isChecked = menuItem.isSelected
                     // 根据子item状态更新header
@@ -93,7 +98,7 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
             itemSelectAmount.setOnClickListener(null)
             itemSelectAmount.isClickable = false
             if (hasCount) {
-                itemSelectAmount.text = "×${menuItem.selectedCount}"
+                itemSelectAmount.text = itemSelectAmount.context.getString(R.string.menu_item_count, menuItem.selectedCount)
                 itemSelectAmount.visibility = View.VISIBLE
             } else {
                 itemSelectAmount.visibility = View.GONE
@@ -104,7 +109,7 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
         }
 
         /** 标题文本：保留颜色，大括号内每个价格段（buy/sell）设为可点击链接 */
-        private fun buildTitle(menuItem: NHMenuItem): CharSequence {
+        private fun buildTitle(menuItem: NHMenuRow): CharSequence {
             val spannable = SpannableStringBuilder(menuItem.title.toSpannableString())
             // 游戏没给颜色（NO_COLOR）时用主题里的菜单文字色：
             // 浅色下是深灰、深色下是浅灰，不再统一折成 CLR_BLACK
@@ -119,7 +124,7 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
             if (menuItem.priceQuote.isNotEmpty()) {
                 spannable.append(" ${menuItem.priceQuote}") // priceQuote 已带大括号（如 "{buy 267 sell 67}"）
                 // 价格鉴定关掉时只显示原文，不加链接样式（避免出现下划线却点不动）
-                if (nhwMenu.priceIdEnabled)
+                if (priceIdEnabled)
                     MenuLink.highlightPriceQuote(itemView.context, spannable, menuItem.priceQuote)
             }
             return spannable
@@ -129,7 +134,7 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
     inner class HeaderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val itemHeader : TextView = view.findViewById(R.id.item_header)
         private val itemGroupCheckBox : CheckBox = view.findViewById(R.id.item_group_checkbox)
-        fun bind(position: Int, menuItem: NHMenuItem) {
+        fun bind(position: Int, menuItem: NHMenuRow) {
             itemHeader.text = menuItem.title.toString()
             val subItems = getSubItems(position)
             if (subItems.size <= 1)
@@ -154,11 +159,11 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
     inner class TextViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val itemText : TextView = view.findViewById(R.id.item_text)
 
-        fun bind(position: Int, menuItem: NHMenuItem) {
+        fun bind(position: Int, menuItem: NHMenuRow) {
             itemText.text = menuItem.title.toString()
             // 只有 PICK_NONE 的第一条需要额外顶部间距
             val extraTop = if (position == 0
-                && nhwMenu.selectMode == NHWMenu.SelectMode.PickNone)
+                && selectMode == NHMenuSelectMode.NONE)
                 (16 * itemView.resources.displayMetrics.density).toInt()
             else 0
             val lp = itemView.layoutParams as? RecyclerView.LayoutParams
@@ -194,13 +199,14 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
     }
 
     override fun getItemViewType(position: Int): Int {
-        val menuItem = nhwMenu.nhMenuItems[position]
-        if (nhwMenu.selectMode == NHWMenu.SelectMode.PickNone || menuItem.isHint())
+        val menuItem = rows[position]
+        if (selectMode == NHMenuSelectMode.NONE || menuItem.isHint())
             return TEXT
-        return if(menuItem.isHeader()) HEADER else OPTION
+        return if (menuItem.isHeader()) HEADER else OPTION
     }
+
     override fun onBindViewHolder(viewHolder: RecyclerView.ViewHolder, position: Int) {
-        val menuItem = nhwMenu.nhMenuItems[position]
+        val menuItem = rows[position]
 
         when(getItemViewType(position)) {
             OPTION -> {
@@ -216,18 +222,18 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
 
     }
 
-    override fun getItemCount() = nhwMenu.nhMenuItems.size
+    override fun getItemCount() = rows.size
 
-    private fun getSubItems(headerPos: Int):List<NHMenuItem> {
-        if (!nhwMenu.nhMenuItems[headerPos].isHeader()
-            || headerPos == nhwMenu.nhMenuItems.size -1
-            || nhwMenu.selectMode == NHWMenu.SelectMode.PickOne
+    private fun getSubItems(headerPos: Int):List<NHMenuRow> {
+        if (!rows[headerPos].isHeader()
+            || headerPos == rows.size -1
+            || selectMode == NHMenuSelectMode.ONE
             ) {
             return emptyList()
         }
-        val subList = mutableListOf<NHMenuItem>()
-        for (i in headerPos + 1 until nhwMenu.nhMenuItems.size) {
-            val item = nhwMenu.nhMenuItems[i]
+        val subList = mutableListOf<NHMenuRow>()
+        for (i in headerPos + 1 until rows.size) {
+            val item = rows[i]
             if (!item.isHeader())
                 subList.add(item)
             else
@@ -238,7 +244,7 @@ class NHWMenuAdapter(private val nhwMenu: NHWMenu, private val tileSet:NHTileSet
 
     private fun getHeaderPosition(itemPos: Int):Int {
         for (i in (0.. itemPos).reversed()) {
-            if (nhwMenu.nhMenuItems[i].isHeader())
+            if (rows[i].isHeader())
                 return i
         }
         return itemPos

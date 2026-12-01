@@ -14,6 +14,7 @@
     <string name="map_title">Map</string>
     <string name="number_select">Please input the quantity.</string>
     <string name="menu_long_press_amount">Select amount</string>
+    <string name="menu_item_count">×%1$d</string>
     <string name="menu_long_press_info">View item info</string>
     <string name="menu_long_press_category">View all %1$s items</string>
     <string name="menu_long_press_price_buy">View buy price %1$s</string>

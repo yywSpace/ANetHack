@@ -159,7 +159,7 @@ object NHCommandParser {
             return null
         }
         // key 用 ESC 兜底：万一被当成按键取走（序列里没有菜单），只是取消当前动作
-        return NHMenuCommand(27.toChar(), emptyList(), 0, pattern.toString())
+        return NHMenuCommand(27.toChar(), pattern.toString())
     }
 
     /** 这些字符开启特殊语法（扩展命令、行输入、菜单匹配），数字前缀对它们不适用 */

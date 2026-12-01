@@ -9,20 +9,23 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.yywspace.anethack.command.NHCommandParser
+import com.yywspace.anethack.command.NHKeyCommand
 import com.yywspace.anethack.databinding.ActivityNethackBinding
 import com.yywspace.anethack.entity.NHColor
-import com.yywspace.anethack.window.NHWMessage
-import com.yywspace.anethack.command.NHKeyCommand
-import com.yywspace.anethack.window.NHMessageHistory
 import com.yywspace.anethack.gamedata.GameData
 import com.yywspace.anethack.gamedata.NHItemDialog
 import com.yywspace.anethack.gamedata.NHMonsterDialog
 import com.yywspace.anethack.gamedata.NHPriceIDialog
 import com.yywspace.anethack.gameview.map.NHMapDialog
+import com.yywspace.anethack.gameview.menu.NHMenuDialog
+import com.yywspace.anethack.gameview.menu.NHSpellMenuDialog
 import com.yywspace.anethack.keybord.KeyboardVibrate
 import com.yywspace.anethack.log.AppLog
 import com.yywspace.anethack.setting.SettingsActivity
 import com.yywspace.anethack.theme.AppTheme
+import com.yywspace.anethack.window.NHMessageHistory
+import com.yywspace.anethack.window.NHWMessage
+import com.yywspace.anethack.window.NHWText
 
 
 class NetHackActivity : AppCompatActivity() {
@@ -48,6 +51,7 @@ class NetHackActivity : AppCompatActivity() {
         nethack = NetHack(handler, this, binding,"${filesDir.path}/nethackdir")
         initNHWMessage()
         initStatusWindow()
+        initMenuWindow()
         AppTheme.applyGameBars(this, nethack.prefs.immersiveMode)
         priceIDialog = NHPriceIDialog(this, nethack)
         nethack.priceIDialog = priceIDialog
@@ -66,6 +70,31 @@ class NetHackActivity : AppCompatActivity() {
         ) {
             nethack.run()
         }.start()
+    }
+
+    private fun initMenuWindow() {
+        nethack.session.windows.onMenuWindowDisplayed = { window, blocking ->
+            if (window.menu.text.isNotEmpty()) {
+                NHWText.showDialog(
+                    nethack,
+                    NHWText.buildContent(
+                        window.menu.text.map { it.text },
+                        nethack.prefs.textReflow
+                    ),
+                    blocking
+                )
+            }
+        }
+        nethack.session.windows.onMenuWindowCreated = { window ->
+            window.onMenuRequest = { request ->
+                runOnUiThread {
+                    if (NHSpellMenuDialog.isSpellMenu(this, request.menu.title))
+                        NHSpellMenuDialog.show(this, nethack.dialogs, request)
+                    else
+                        NHMenuDialog.show(nethack, this, nethack.dialogs, request)
+                }
+            }
+        }
     }
 
     private fun initStatusWindow() {

@@ -1,4 +1,4 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameview.menu
 
 import android.content.Context
 import android.text.TextUtils
@@ -10,68 +10,47 @@ import android.widget.TableLayout
 import android.widget.TableRow
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
-import com.yywspace.anethack.command.NHMenuCommand
-import com.yywspace.anethack.entity.NHMenuItem
 import com.yywspace.anethack.entity.NHSpell
+import com.yywspace.anethack.gameapi.menu.NHMenuRequest
+import com.yywspace.anethack.window.NHEmbeddedDialog
 
-/**
- * 法术专用表格弹窗。
- *
- * TableLayout 统一列宽，整行可以共用水波纹。
- */
-object NHSpellMenu {
+/** 法术菜单的请求式 UI。 */
+object NHSpellMenuDialog {
     const val TAG = "spell_menu"
 
-    /** 展示法术弹窗并等待核心返回选择结果。 */
-    fun select(nh: NetHack, menu: NHWMenu, how: Int): LongArray {
-        val selectMode = NHWMenu.SelectMode.fromInt(how)
-        val title = menu.title
-        val items = menu.nhMenuItems.toList()
+    fun isSpellMenu(context: Context, title: String): Boolean =
+        Regex(context.getString(R.string.menu_header_spells)).matches(title)
 
-        // 自动化命令：和普通菜单共用同一套匹配和提示逻辑
-        NHWMenu.resolveCommand(
-            nh, items, nh.command.findMenuCommand(), selectMode
-        )?.let { return it }
-        nh.runOnUi { _, context ->
-            val view = View.inflate(context, R.layout.dialog_spell_menu, null)
-            view.findViewById<TextView>(R.id.spell_title).apply {
-                text = title
-                visibility = if (title.isBlank()) View.GONE else View.VISIBLE
-            }
-            val table = view.findViewById<TableLayout>(R.id.spell_table)
-            buildTable(table, items) { item ->
-                if (selectMode != NHWMenu.SelectMode.PickNone) {
-                    nh.dialogs.dismiss(TAG)
-                    nh.command.sendCommand(
-                        NHMenuCommand(
-                            item.accelerator,
-                            mutableListOf(item.identifier, item.selectedCount),
-                            menu.wid
-                        )
-                    )
-                }
-            }
-            view.findViewById<View>(R.id.spell_cancel).setOnClickListener {
-                nh.dialogs.dismiss(TAG)
-                nh.command.sendCommand(
-                    NHMenuCommand(27.toChar(), mutableListOf(-1), menu.wid)
-                )
-            }
-            nh.dialogs.show(TAG, view)
+    fun show(
+        context: Context,
+        dialogs: NHEmbeddedDialog,
+        request: NHMenuRequest
+    ) {
+        val view = View.inflate(context, R.layout.dialog_spell_menu, null)
+        view.findViewById<TextView>(R.id.spell_title).apply {
+            text = request.menu.title
+            visibility = if (request.menu.title.isBlank()) View.GONE else View.VISIBLE
         }
-
-        var selected = nh.command.waitForAnyCommand<NHMenuCommand>()
-        while (selected.wid != menu.wid)
-            selected = nh.command.waitForAnyCommand<NHMenuCommand>()
-        return selected.selectedItems.toLongArray()
+        val table = view.findViewById<TableLayout>(R.id.spell_table)
+        val rows = request.menu.items.map { it.toRow() }
+        buildTable(table, rows) { item ->
+            if (request.mode != com.yywspace.anethack.gameapi.menu.NHMenuSelectMode.NONE) {
+                dialogs.dismiss(TAG)
+                request.select(longArrayOf(item.identifier, item.selectedCount))
+            }
+        }
+        view.findViewById<View>(R.id.spell_cancel).setOnClickListener {
+            dialogs.dismiss(TAG)
+            request.cancel()
+        }
+        dialogs.show(TAG, view)
     }
 
     private fun buildTable(
         table: TableLayout,
-        items: List<NHMenuItem>,
-        onClick: (NHMenuItem) -> Unit
+        items: List<NHMenuRow>,
+        onClick: (NHMenuRow) -> Unit
     ) {
         val context = table.context
         table.removeAllViews()
@@ -79,9 +58,7 @@ object NHSpellMenu {
         table.addView(buildHeader(context, NHSpell.headerLabels(header)))
 
         val ripple = TypedValue().also {
-            context.theme.resolveAttribute(
-                android.R.attr.selectableItemBackground, it, true
-            )
+            context.theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true)
         }
         items.filterNot { it.isHeader() }.forEach { item ->
             table.addView(buildRow(context, item, ripple.resourceId, onClick))
@@ -92,17 +69,16 @@ object NHSpellMenu {
         return TableRow(context).apply {
             gravity = Gravity.CENTER_VERTICAL
             addView(
-                text(context, labels.getOrNull(0).orEmpty())
-                    .apply {
-                        gravity = Gravity.CENTER
-                        layoutParams = TableRow.LayoutParams(
-                            TableRow.LayoutParams.WRAP_CONTENT,
-                            TableRow.LayoutParams.WRAP_CONTENT
-                        ).apply {
-                            span = 2
-                            gravity = Gravity.CENTER_VERTICAL
-                        }
+                text(context, labels.getOrNull(0).orEmpty()).apply {
+                    gravity = Gravity.CENTER
+                    layoutParams = TableRow.LayoutParams(
+                        TableRow.LayoutParams.WRAP_CONTENT,
+                        TableRow.LayoutParams.WRAP_CONTENT
+                    ).apply {
+                        span = 2
+                        gravity = Gravity.CENTER_VERTICAL
                     }
+                }
             )
             addView(columnCell(context, labels.getOrNull(1).orEmpty()))
             addView(columnCell(context, labels.getOrNull(2).orEmpty()))
@@ -112,9 +88,9 @@ object NHSpellMenu {
 
     private fun buildRow(
         context: Context,
-        item: NHMenuItem,
+        item: NHMenuRow,
         rippleRes: Int,
-        onClick: (NHMenuItem) -> Unit
+        onClick: (NHMenuRow) -> Unit
     ): TableRow {
         val content = NHSpell.parse(spellText(item))
         return TableRow(context).apply {
@@ -141,8 +117,7 @@ object NHSpellMenu {
         }
     }
 
-    /** 子标题保存的是被剥掉的 (gone)，解析前拼回标题。 */
-    private fun spellText(item: NHMenuItem): String = buildString {
+    private fun spellText(item: NHMenuRow): String = buildString {
         append(item.title.value)
         if (item.hasSubtitle())
             append(" ").append(item.subtitle)
@@ -150,7 +125,7 @@ object NHSpellMenu {
 
     private fun nameColumn(
         context: Context,
-        item: NHMenuItem,
+        item: NHMenuRow,
         content: NHSpell?
     ): LinearLayout {
         return LinearLayout(context).apply {
@@ -176,9 +151,7 @@ object NHSpellMenu {
                     text(context, parts.joinToString("  ")).apply {
                         textSize = 12f
                         gravity = Gravity.START or Gravity.CENTER_VERTICAL
-                        setTextColor(
-                            ContextCompat.getColor(context, R.color.app_text_secondary)
-                        )
+                        setTextColor(ContextCompat.getColor(context, R.color.app_text_secondary))
                         maxLines = 1
                         ellipsize = TextUtils.TruncateAt.END
                     }
@@ -192,10 +165,7 @@ object NHSpellMenu {
             layoutParams = cellParams(TableRow.LayoutParams.MATCH_PARENT)
         }
 
-    private fun text(
-        context: Context,
-        value: String
-    ): TextView = TextView(context).apply {
+    private fun text(context: Context, value: String): TextView = TextView(context).apply {
         text = value
         gravity = Gravity.CENTER
     }

@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
 import com.yywspace.anethack.databinding.DialogPriceIdentifyBinding
-import com.yywspace.anethack.entity.NHMenuItem
+import com.yywspace.anethack.gameview.menu.NHMenuRow
 import com.yywspace.anethack.window.NHDialog
 import com.yywspace.anethack.window.NHDialogButton
 
@@ -113,7 +113,7 @@ class NHPriceIDialog(val context: Context, val nh: NetHack) {
     }
 
     /** 从菜单价格段打开：价格和方向来自 quote，类型来自菜单标题。 */
-    fun showFromQuote(menuItem: NHMenuItem, quote: String) {
+    fun showFromQuote(menuItem: NHMenuRow, quote: String) {
         if (!nh.prefs.priceId)
             return
         val parts = quote.split(" ").filter { it.isNotEmpty() }

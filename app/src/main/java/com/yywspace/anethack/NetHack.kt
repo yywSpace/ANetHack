@@ -7,19 +7,21 @@ import com.yywspace.anethack.command.NHCommandController
 import com.yywspace.anethack.command.NHPosCommand
 import com.yywspace.anethack.databinding.ActivityNethackBinding
 import com.yywspace.anethack.gameapi.NHSession
+import com.yywspace.anethack.gameapi.menu.NHMenuEntry
+import com.yywspace.anethack.gameapi.menu.NHMenuSelectMode
 import com.yywspace.anethack.gamedata.NHItemDialog
 import com.yywspace.anethack.gamedata.NHMonsterDialog
 import com.yywspace.anethack.gamedata.NHPriceIDialog
 import com.yywspace.anethack.gameview.map.NHMapWorld
+import com.yywspace.anethack.gameview.menu.NHMenuCommandResolver
+import com.yywspace.anethack.gameview.menu.toRow
 import com.yywspace.anethack.log.AppLog
 import com.yywspace.anethack.sound.NHSound
 import com.yywspace.anethack.window.NHEmbeddedDialog
 import com.yywspace.anethack.window.NHExtendChoose
 import com.yywspace.anethack.window.NHPlayerChoose
 import com.yywspace.anethack.window.NHQuestion
-import com.yywspace.anethack.window.NHSpellMenu
 import com.yywspace.anethack.window.NHWMap
-import com.yywspace.anethack.window.NHWMenu
 import com.yywspace.anethack.window.NHWText
 import com.yywspace.anethack.window.NHWindow
 import com.yywspace.anethack.window.NHWindowType
@@ -55,7 +57,6 @@ class NetHack(
     fun onThemeChanged() {
         playerChoose.onThemeChanged()
         // 仍打开的菜单按新配色重建
-        legacyWindows.forEach { (it as? NHWMenu)?.onThemeChanged() }
     }
 
     /** 当前地图世界状态；没有地图窗口时返回 null。 */
@@ -117,7 +118,7 @@ class NetHack(
                 legacyWindows.add(NHWMap(wid,winType, this))
             }
             NHWindowType.NHW_MENU -> {
-                legacyWindows.add(NHWMenu(wid,winType, this))
+                session.windows.create(wid, winType)
             }
             NHWindowType.NHW_TEXT -> {
                 legacyWindows.add(NHWText(wid,winType,this))
@@ -129,40 +130,36 @@ class NetHack(
         }
         return wid
     }
+    private fun legacyWindow(wid: Int): NHWindow? =
+        legacyWindows.firstOrNull { it.wid == wid }
+
     private fun isManagedWindow(wid: Int): Boolean =
         session.windows.get(wid) != null
 
     private fun displayWindow(wid: Int, blocking: Boolean) {
-        if (isManagedWindow(wid)) {
+        legacyWindow(wid)?.displayWindow(blocking)
+        if (isManagedWindow(wid))
             session.windows.display(wid, blocking)
-            return
-        }
-        getWindow(wid).displayWindow(blocking)
     }
 
     private fun clearWindow(wid: Int) {
         AppLog.d(TAG, "clearWindow(wid:$wid)")
-        if (isManagedWindow(wid)) {
+        legacyWindow(wid)?.clearWindow()
+        if (isManagedWindow(wid))
             session.windows.clear(wid)
-            return
-        }
-        getWindow(wid).clearWindow()
     }
 
     private fun destroyWindow(wid: Int) {
         AppLog.d(TAG, "destroyWindow(wid:$wid)")
-        if (isManagedWindow(wid)) {
-            session.windows.destroy(wid)
-            return
+        legacyWindow(wid)?.let { window ->
+            window.destroyWindow()
+            legacyWindows.remove(window)
         }
-        val window = getWindow(wid)
-        window.destroyWindow()
-        legacyWindows.remove(window)
+        if (isManagedWindow(wid))
+            session.windows.destroy(wid)
     }
     fun curs(wid:Int, x:Int, y:Int) {
-        if (isManagedWindow(wid))
-            return
-        getWindow(wid).curs(x, y)
+        legacyWindow(wid)?.curs(x, y)
     }
 
     fun clipAround(cx:Int, cy:Int, ux:Int, uy:Int) {
@@ -170,14 +167,13 @@ class NetHack(
     }
     fun putString(wid: Int, attr: Int, msg: String, color: Int) {
         try {
+            legacyWindow(wid)?.putString(attr, msg, color)
             if (isManagedWindow(wid)) {
                 session.windows.appendLine(
                     wid, msg, attr, color,
                     command.lastConsumedCommand
                 )
-                return
             }
-            getWindow(wid).putString(attr, msg, color)
         }catch (e:Exception) {
             runOnUi { _, context ->
                 Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
@@ -186,7 +182,7 @@ class NetHack(
     }
 
     private fun updateStatus(data: IntArray, texts: Array<String>) {
-        session.windows.updateStatus(data, texts)
+        session.windows.statusWindow?.update(data, texts)
     }
 
     private fun printTile(wid: Int, x: Int, y: Int, tile: Int, ch: Int, col: Int, special: Int) {
@@ -194,7 +190,7 @@ class NetHack(
     }
     private fun rawPrint(attr: Int, msg: String) {
         AppLog.w(TAG, "raw print: $msg")
-        session.windows.messageWindow?.store?.appendSystemMessage(attr, msg)
+        session.messages.appendSystemMessage(attr, msg)
     }
 
     fun getMessageHistory(idx:Int):String? {
@@ -233,7 +229,7 @@ class NetHack(
 
     private fun startMenu(wid: Int, behavior:Long) {
         AppLog.d(TAG, "startMenu(wid:$wid, behavior:$behavior)")
-        getWMenu(wid).startMenu(behavior)
+        session.windows.menuWindow(wid)?.start(behavior)
     }
 
     private fun addMenu(
@@ -248,23 +244,38 @@ class NetHack(
         text: String,
         preselected: Boolean
     ) {
-        getWMenu(window).addMenu(glyph, flags, identifier, accelerator, groupAcc, attr, clr, text, preselected)
         // winid window,  const glyph_info * glyph, const union any * identifier, char accelerator, char groupacc, int attr, int clr, const char *str, unsigned int itemflags
+        session.windows.menuWindow(window)?.add(
+            NHMenuEntry(
+                glyph, flags, identifier, accelerator, groupAcc,
+                text, attr, clr, preselected
+            )
+        )
     }
 
     private fun endMenu(wid: Int, prompt: String) {
         AppLog.d(TAG, "endMenu(wid:$wid, title:$prompt)")
-        getWMenu(wid).endMenu(prompt)
+        session.windows.menuWindow(wid)?.end(prompt)
     }
 
     private fun selectMenu(wid: Int, how: Int): LongArray {
-        val nhMenu = getWMenu(wid)
-        if (Regex(context.getString(R.string.menu_header_spells)).matches(nhMenu.title)) {
-            return NHSpellMenu.select(this, nhMenu, how)
+        val menuWindow = session.windows.menuWindow(wid) ?: return LongArray(0)
+        val queued = command.findMenuCommand()
+        if (queued != null) {
+            val rows = menuWindow.menu.items.map { it.toRow() }
+            NHMenuCommandResolver.resolve(
+                this, rows, queued, NHMenuSelectMode.fromHow(how)
+            )?.let {
+                AppLog.d(TAG, "selectMenu(auto, wid:$wid, how:$how) -> ${it.joinToString()}")
+                return it
+            }
         }
-        val result = nhMenu.selectMenu(how)
-        AppLog.d(TAG, "selectMenu(wid:$wid, how:$how) -> ${result.joinToString()}")
-        return result
+        if (menuWindow.onMenuRequest != null) {
+            val result = menuWindow.select(how)
+            AppLog.d(TAG, "selectMenu(wid:$wid, how:$how) -> ${result.joinToString()}")
+            return result
+        }
+        return LongArray(0)
     }
 
     fun ynFunction(question: String, choices: String, ynNumber:LongArray, def: Char):Char {
@@ -329,12 +340,7 @@ class NetHack(
         throw RuntimeException("no window found for wid: $wid")
     }
 
-    private fun getWMenu(wid:Int): NHWMenu {
-        val window = getWindow(wid)
-        if(window is NHWMenu)
-            return getWindow(wid) as NHWMenu
-        throw RuntimeException("no menu found for wid: $wid")
-    }
+
 
 
 

@@ -1,0 +1,42 @@
+package com.yywspace.anethack.gameapi.menu
+
+import com.yywspace.anethack.gameapi.GameWindow
+import com.yywspace.anethack.window.NHWindowType
+
+/**
+ * 新 API 的菜单窗口。
+ *
+ * native 的 start/add/end 先写入 [menu]，select 时再交给 UI。
+ */
+class NHMenuWindow(wid: Int) : GameWindow(wid, NHWindowType.NHW_MENU) {
+    val menu = NHMenuData(wid)
+
+    fun start(behavior: Long) {
+        menu.start(behavior)
+    }
+
+    fun add(item: NHMenuEntry) {
+        menu.add(item)
+    }
+
+    fun end(title: String?) {
+        menu.end(title)
+    }
+
+    fun appendText(text: String, attr: Int, color: Int) {
+        menu.addText(NHMenuText(text, attr, color))
+    }
+
+    /** UI 注册菜单选择请求。 */
+    var onMenuRequest: ((NHMenuRequest) -> Unit)? = null
+
+
+    /** 请求一次选择；没有 UI 处理者时返回空结果。 */
+    fun select(how: Int): LongArray {
+        val handler = onMenuRequest ?: return LongArray(0)
+        val request = NHMenuRequest(menu, how)
+        handler(request)
+        return request.await()
+    }
+
+}
