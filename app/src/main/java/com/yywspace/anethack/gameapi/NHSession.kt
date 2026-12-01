@@ -1,0 +1,21 @@
+package com.yywspace.anethack.gameapi
+
+import com.yywspace.anethack.window.NHStatusStore
+import com.yywspace.anethack.window.NHMessageStore
+
+/**
+ * 一局游戏会话。
+ *
+ * 持有窗口管理器和会话级 UI 状态；NetHack 只负责 JNI 和游戏线程。
+ */
+class NHSession {
+    val windows = NHWindowManager()
+
+    var movementMode: NHMovementMode = NHMovementMode.WALK
+
+    val messages: NHMessageStore
+        get() = windows.messageWindow?.store ?: NHMessageStore(-1)
+
+    val status: NHStatusStore
+        get() = windows.statusWindow?.store ?: NHStatusStore()
+}

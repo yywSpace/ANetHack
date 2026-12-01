@@ -47,6 +47,7 @@ class NetHackActivity : AppCompatActivity() {
         handler = Handler(Looper.getMainLooper())
         nethack = NetHack(handler, this, binding,"${filesDir.path}/nethackdir")
         initNHWMessage()
+        initStatusWindow()
         AppTheme.applyGameBars(this, nethack.prefs.immersiveMode)
         priceIDialog = NHPriceIDialog(this, nethack)
         nethack.priceIDialog = priceIDialog
@@ -67,8 +68,16 @@ class NetHackActivity : AppCompatActivity() {
         }.start()
     }
 
+    private fun initStatusWindow() {
+        nethack.session.windows.onStatusWindowCreated = { window ->
+            runOnUiThread {
+                binding.statusView.initStatus(window.store)
+            }
+        }
+    }
+
     private fun initNHWMessage() {
-        nethack.gameWindows.onNHWMessageCreated = { window ->
+        nethack.session.windows.onNHWMessageCreated = { window ->
             runOnUiThread {
                 binding.messageView.apply {
                     onMonsterClick = { match ->
@@ -97,7 +106,7 @@ class NetHackActivity : AppCompatActivity() {
                 }
             }
         }
-        nethack.gameWindows.onNHWMessageDisplayed = { window, blocking ->
+        nethack.session.windows.onNHWMessageDisplayed = { window, blocking ->
             if (blocking)
                 runOnUiThread { showMessageHistory(window) }
         }

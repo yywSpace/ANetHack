@@ -3,6 +3,7 @@ package com.yywspace.anethack.gameview
 import android.content.Context
 import android.graphics.Color
 import android.text.Spannable
+import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.style.BackgroundColorSpan
 import android.text.style.ForegroundColorSpan
@@ -10,91 +11,94 @@ import android.util.AttributeSet
 import android.util.TypedValue
 import android.widget.LinearLayout
 import android.widget.TextView
-import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
+import com.yywspace.anethack.gameapi.NHMovementMode
 import com.yywspace.anethack.entity.NHStatus
-import com.yywspace.anethack.entity.NHStatus.StatusField
+import com.yywspace.anethack.entity.NHColor
+import com.yywspace.anethack.entity.NHString
+import com.yywspace.anethack.window.NHStatusStore
+import com.yywspace.anethack.entity.NHStatusField
+
 
 /**
  * 状态栏：每行用若干个 TextView 拼出来，字段值变化时只更新涉及的 TextView。
  * 比原来的 SurfaceView 简单（不需要绘制线程/锁/手动高度），并且天然支持后续加点击交互。
+ *
+ * 数据来源是 [NHStatusStore] 的完整快照，刷新由 updateStatus 推送，不依赖 display。
  */
 class NHStatusView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 ) : LinearLayout(context, attrs, defStyleAttr) {
 
-    private lateinit var nh: NetHack
-    private lateinit var status: NHStatus
+    private lateinit var store: NHStatusStore
     private var statusInit = false
 
+    /** 移动模式属于 UI 状态，不属于 native 状态字段。 */
+    var movementMode: NHMovementMode = NHMovementMode.WALK
+        set(value) {
+            if (field == value) return
+            field = value
+            renderMovementMode()
+        }
+
     /** 字段 → 对应的 TextView（结构固定，只在 init 时创建一次） */
-    private val fieldViews = HashMap<StatusField, TextView>()
+    private val fieldViews = HashMap<NHStatusField, TextView>()
+    private var movementModeView: TextView
     /** 字段值签名：文本 + 颜色，没变就跳过 setText */
-    private val valueCache = HashMap<StatusField, String>()
+    private val valueCache = HashMap<NHStatusField, String>()
     private val refresher = RefreshCoalescer { render() }
 
     private val rows = listOf(
-        listOf(StatusField.BL_TITLE, StatusField.BL_ALIGN),
+        listOf(NHStatusField.TITLE, NHStatusField.ALIGN),
         listOf(
-            StatusField.BL_HP, StatusField.BL_STR, StatusField.BL_DX, StatusField.BL_CO,
-            StatusField.BL_IN, StatusField.BL_WI, StatusField.BL_CH
+            NHStatusField.HP, NHStatusField.STR, NHStatusField.DX, NHStatusField.CO,
+            NHStatusField.IN, NHStatusField.WI, NHStatusField.CH
         ),
         listOf(
-            StatusField.BL_ENE, StatusField.BL_GOLD, StatusField.BL_AC,
-            StatusField.BL_XP, StatusField.BL_TIME
+            NHStatusField.ENE, NHStatusField.GOLD, NHStatusField.AC,
+            NHStatusField.XP, NHStatusField.TIME
         ),
         listOf(
-            StatusField.BL_LEVELDESC, StatusField.BL_HUNGER, StatusField.BL_CAP,
-            StatusField.BL_CONDITION
+            NHStatusField.LEVELDESC, NHStatusField.HUNGER, NHStatusField.CAP,
+            NHStatusField.CONDITION
         )
     )
 
     init {
         orientation = VERTICAL
         val gap = (5 * resources.displayMetrics.density).toInt()
+        var lastRow: LinearLayout? = null
         rows.forEach { rowFields ->
             val rowLayout = LinearLayout(context).apply { orientation = HORIZONTAL }
             addView(rowLayout, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
             rowFields.forEach { field ->
-                val textView = TextView(context).apply {
-                    // 字号来自 dimens（px，与原来 TextPaint 的 42px 一致）
-                    setTextSize(
-                        TypedValue.COMPLEX_UNIT_PX,
-                        resources.getDimension(R.dimen.status_text_size)
-                    )
-                    isSingleLine = true
-                    includeFontPadding = false
-                    setLineSpacing(0f, 1f)
-                    layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
-                        .apply { marginEnd = gap }
-                }
+                val textView = newFieldView(gap)
                 rowLayout.addView(textView)
                 fieldViews[field] = textView
             }
+            lastRow = rowLayout
         }
+        movementModeView = newFieldView(gap)
+        lastRow?.addView(movementModeView)
     }
 
-    fun initStatus(nh: NetHack, nhStatus: NHStatus) {
-        this.nh = nh
-        this.status = nhStatus
+    fun initStatus(store: NHStatusStore) {
+        this.store = store
+        store.onStatusChanged = { requestRedraw() }
         statusInit = true
-        invalidateFields()
-    }
+        valueCache.clear()
+        renderMovementMode()
+        requestRedraw()    }
 
     /** 状态有变化：切到主线程并合并，同一轮消息循环内最多刷新一次 */
     fun requestRedraw() = refresher.request()
-
-    private fun invalidateFields() {
-        valueCache.clear()
-        requestRedraw()
-    }
 
     private fun render() {
         if (!statusInit) return
         rows.forEach { rowFields ->
             rowFields.forEach { field ->
                 val textView = fieldViews[field] ?: return@forEach
-                val spannable = getStatus(field).second
+                val spannable = fieldSpannable(field)
                 if (spannable.isEmpty()) {
                     textView.visibility = GONE
                     return@forEach
@@ -107,47 +111,100 @@ class NHStatusView @JvmOverloads constructor(
                 textView.text = spannable
             }
         }
+        renderMovementMode()
     }
 
-    /** 字段内容（和原来 SurfaceView 版本保持一致） */
-    private fun getStatus(field: StatusField): Pair<StatusField, Spannable> {
+    /** 渲染一个字段（和原来 SurfaceView 版本保持一致）。 */
+    private fun fieldSpannable(field: NHStatusField): Spannable {
         return when (field) {
-            StatusField.BL_HP -> {
-                val hp = status.hitPoints.toSpannableString()
-                val hpMax = status.maxHitPoints.toSpannableString()
-                Pair(field, SpannableStringBuilder(hp).append(hpMax))
+            NHStatusField.HP -> {
+                val hp = valueSpannable(store.hitPoints)
+                val hpMax = valueSpannable(store.maxHitPoints)
+                SpannableStringBuilder(hp).append(hpMax)
             }
-            StatusField.BL_ENE -> {
-                val pw = status.power.toSpannableString()
-                val pwMax = status.maxPower.toSpannableString()
-                Pair(field, SpannableStringBuilder(pw).append(pwMax))
+            NHStatusField.ENE -> {
+                val pw = valueSpannable(store.power)
+                val pwMax = valueSpannable(store.maxPower)
+                SpannableStringBuilder(pw).append(pwMax)
             }
-            StatusField.BL_XP -> {
-                val xp = status.expLevel.toSpannableString()
-                val exp = status.expPoints.toSpannableString()
-                val hd = status.hitDice.toSpannableString()
+            NHStatusField.XP -> {
+                val xp = valueSpannable(store.expLevel)
+                val exp = valueSpannable(store.expPoints)
+                val hd = valueSpannable(store.hitDice)
                 if (xp.isEmpty())
-                    Pair(field, hd)
+                    hd
                 else
-                    Pair(field, SpannableStringBuilder(xp).append(exp))
+                    SpannableStringBuilder(xp).append(exp)
             }
-            StatusField.BL_CONDITION ->
-                Pair(field, status.getConditionSpannable())
-            StatusField.BL_TITLE ->
+            NHStatusField.CONDITION -> buildConditions()
+            NHStatusField.TITLE ->
                 // 标题同时作为 HP 条：按当前血量百分比给前段字符上色
-                Pair(field, buildTitleWithHpBar(status.getField(field).toSpannableString()))
-            else -> Pair(field, status.getField(field).toSpannableString())
+                buildTitleWithHpBar(valueSpannable(store.title))
+            else -> valueSpannable(store[field])
         }
+    }
+
+    private fun valueSpannable(value: NHStatus): Spannable {
+        if (value.isEmpty)
+            return SpannableString("")
+        return NHString(value.text, value.attr, value.color).toSpannableString()
+    }
+
+    private fun newFieldView(gap: Int): TextView = TextView(context).apply {
+        // 字号来自 dimens（px，与原来 TextPaint 的 42px 一致）
+        setTextSize(
+            TypedValue.COMPLEX_UNIT_PX,
+            resources.getDimension(R.dimen.status_text_size)
+        )
+        isSingleLine = true
+        includeFontPadding = false
+        setLineSpacing(0f, 1f)
+        layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+            .apply { marginEnd = gap }
+    }
+
+    private fun renderMovementMode() {
+        if (!statusInit)
+            return
+        if (store.title.isEmpty) {
+            movementModeView.visibility = GONE
+            return
+        }
+        movementModeView.visibility = VISIBLE
+        val text = when (movementMode) {
+            NHMovementMode.RUN -> NHString(
+                context.getString(R.string.run_mode_run),
+                colorIdx = NHColor.CLR_GREEN.ordinal
+            )
+            NHMovementMode.TRAVEL -> NHString(
+                context.getString(R.string.run_mode_travel),
+                colorIdx = NHColor.CLR_GREEN.ordinal
+            )
+            NHMovementMode.WALK -> NHString(
+                context.getString(R.string.run_mode_walk),
+                colorIdx = NHColor.CLR_WHITE.ordinal
+            )
+        }
+        movementModeView.text = text.toSpannableString()
+    }
+
+    private fun buildConditions(): Spannable {
+        val conditions = SpannableStringBuilder("")
+        store.conditionList.forEach {
+            conditions.append(valueSpannable(it))
+            conditions.append(" ")
+        }
+        return conditions
     }
 
     /** HP 条：前 percent% 的字符用血量颜色，剩余部分用浅灰 */
     private fun buildTitleWithHpBar(titleSpannable: Spannable): Spannable {
-        val hp = status.hitPoints
+        val hp = store.hitPoints
         val title = SpannableStringBuilder(titleSpannable)
         val percent = hp.percent
         val barEnd = title.length * percent / 100
         title.setSpan(
-            BackgroundColorSpan(hp.color), 0, barEnd,
+            BackgroundColorSpan(NHColor.fromInt(hp.color).toColor()), 0, barEnd,
             Spannable.SPAN_EXCLUSIVE_INCLUSIVE
         )
         title.setSpan(
@@ -158,13 +215,13 @@ class NHStatusView @JvmOverloads constructor(
     }
 
     /** 值签名：文本 + 颜色；文本相同但颜色变化时也要更新 */
-    private fun valueSignature(field: StatusField, spannable: Spannable): String {
+    private fun valueSignature(field: NHStatusField, spannable: Spannable): String {
         val fg = spannable.getSpans(0, spannable.length, ForegroundColorSpan::class.java)
             .joinToString(",") { it.foregroundColor.toString() }
         val bg = spannable.getSpans(0, spannable.length, BackgroundColorSpan::class.java)
             .joinToString(",") { it.backgroundColor.toString() }
-        return if (field == StatusField.BL_TITLE)
-            spannable.toString() + "|" + status.hitPoints.percent + "|$fg|$bg"
+        return if (field == NHStatusField.TITLE)
+            spannable.toString() + "|" + store.hitPoints.percent + "|$fg|$bg"
         else
             "$spannable|$fg|$bg"
     }

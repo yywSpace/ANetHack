@@ -126,7 +126,7 @@ class NHPriceIDialog(val context: Context, val nh: NetHack) {
     }
 
     fun showFromMessages() {
-        val messageList = nh.gameWindows.messageWindow?.recentMessages(5).orEmpty()
+        val messageList = nh.session.messages.recentMessages(5)
         for ((text) in messageList) {
             val info = priceID.tradeInfoOf(text) ?: continue
             pending = PricePrefill(
@@ -162,7 +162,7 @@ class NHPriceIDialog(val context: Context, val nh: NetHack) {
                 (parent as ViewGroup).removeView(this)
         }
 
-        binding.roleCharismaInput.setText(nh.status.charisma.realVal)
+        binding.roleCharismaInput.setText(nh.session.status.charisma.realText)
 
         val dialog = NHDialog(
             context = context,

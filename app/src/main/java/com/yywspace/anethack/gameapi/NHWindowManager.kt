@@ -4,8 +4,8 @@ import com.yywspace.anethack.entity.NHMessage
 
 import com.yywspace.anethack.command.NHCommand
 import com.yywspace.anethack.window.NHWindowType
+import com.yywspace.anethack.window.NHWStatus
 import com.yywspace.anethack.window.NHWMessage
-import com.yywspace.anethack.window.NHMessageStore
 
 /**
  * 新 API 的窗口管理器。
@@ -15,31 +15,41 @@ import com.yywspace.anethack.window.NHMessageStore
 class NHWindowManager {
     private val windows = HashMap<Int, GameWindow>()
 
+    val messageWindow: NHWMessage?
+        get() = windows.values.filterIsInstance<NHWMessage>().lastOrNull()
+
+    val statusWindow: NHWStatus?
+        get() = windows.values.filterIsInstance<NHWStatus>().lastOrNull()
+
     /** 消息窗口创建后通知 UI，UI 在这里注册消息监听。 */
     var onNHWMessageCreated: ((NHWMessage) -> Unit)? = null
 
     /** 消息窗口 display 时通知 UI，UI 在这里打开历史弹窗。 */
     var onNHWMessageDisplayed: ((NHWMessage, Boolean) -> Unit)? = null
 
+    /** 状态窗口创建后通知 UI，UI 在这里绑定状态栏和 store。 */
+    var onStatusWindowCreated: ((NHWStatus) -> Unit)? = null
+
     fun create(wid: Int, type: NHWindowType): GameWindow {
         val window = when (type) {
             NHWindowType.NHW_MESSAGE -> NHWMessage(wid)
+            NHWindowType.NHW_STATUS -> NHWStatus(wid)
             else -> throw IllegalArgumentException("unsupported window type: $type")
         }
         windows[wid] = window
         window.create()
         if (window is NHWMessage)
             onNHWMessageCreated?.invoke(window)
+        if (window is NHWStatus)
+            onStatusWindowCreated?.invoke(window)
         return window
     }
 
     fun get(wid: Int): GameWindow? = windows[wid]
 
-    val messageWindow: NHWMessage?
-        get() = windows.values.filterIsInstance<NHWMessage>().lastOrNull()
-
-    val messageStore: NHMessageStore?
-        get() = messageWindow?.store
+    fun updateStatus(data: IntArray, texts: Array<String>) {
+        statusWindow?.update(data, texts)
+    }
 
     fun appendLine(
         wid: Int,

@@ -1,11 +1,10 @@
 package com.yywspace.anethack.gameview.map.indicator
 
-import com.yywspace.anethack.gameview.map.NHMapWorld
-
 import android.graphics.Canvas
 import android.graphics.PointF
 import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.gameview.map.NHMapView
+import com.yywspace.anethack.gameview.map.NHMapWorld
 import kotlin.math.sqrt
 
 class NHMapIndicatorController(private val mapView: NHMapView, val nh:NetHack, val world: NHMapWorld) {
@@ -77,7 +76,7 @@ class NHMapIndicatorController(private val mapView: NHMapView, val nh:NetHack, v
         if (nh.prefs.showLastTravelIndicator) {
             mapView.lastTravelTile?.apply {
                 // 只显示对应楼层LastTravelIndicator
-                if (nh.status.dungeonLevel.realVal == first) {
+                if (nh.session.status.dungeonLevel.realText == first) {
                     val tile = world.getTile(second.x, second.y)
                     tmpIndicators.add(NHMapIndicator(mapView, nh, tile))
                 }

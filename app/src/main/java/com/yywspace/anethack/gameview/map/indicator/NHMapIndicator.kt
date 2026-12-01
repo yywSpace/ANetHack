@@ -1,6 +1,5 @@
 package com.yywspace.anethack.gameview.map.indicator
 
-import com.yywspace.anethack.gameview.map.NHMapWorld
 
 import android.graphics.Canvas
 import android.graphics.Color
@@ -10,6 +9,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.gameview.map.NHMapView
+import com.yywspace.anethack.gameview.map.NHMapWorld
 import kotlin.math.abs
 
 
@@ -104,7 +104,7 @@ class NHMapIndicator(private val mapView: NHMapView,
         }
     }
     private fun drawAsciiIndicator(canvas:Canvas?, cx:Float, cy:Float) {
-        paint.color = nh.status.hitPoints.color
+        paint.color = nh.session.status.hitPoints.argbColor()
         paint.style = Paint.Style.FILL
         canvas?.drawCircle(cx, cy, radius, paint)
         val textWidth = paint.measureText(tile.ch.toString())
@@ -121,7 +121,7 @@ class NHMapIndicator(private val mapView: NHMapView,
                 RectF(cx-radius,cy-radius, cx+radius,cy+radius),
                 paint
             )
-            paint.color =  nh.status.hitPoints.color
+            paint.color =  nh.session.status.hitPoints.argbColor()
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = 3f
             canvas?.drawCircle(cx, cy, radius, paint)

@@ -32,7 +32,7 @@ class NHMapOverlayRenderer(
         if (nh.tileSet.isTTY()) {
             drawAsciiCurse(canvas, world, coordinates, drawCurse, scaleFactor)
         } else {
-            drawTileCurse(canvas, world, coordinates, drawCurse)
+            drawTileCurse(canvas, coordinates, drawCurse)
         }
         drawLastTouchTile(canvas, coordinates, lastTouchTile)
         drawAnimations(canvas, coordinates)
@@ -50,7 +50,7 @@ class NHMapOverlayRenderer(
         if (drawCurse.x < 0 || drawCurse.y < 0) return
         val tile = world.getTile(drawCurse.x, drawCurse.y)
         val tb = coordinates.tileBorder(drawCurse.x, drawCurse.y)
-        renderer.paint.color = nh.status.hitPoints.color
+        renderer.paint.color = nh.session.status.hitPoints.argbColor()
         renderer.paint.style = Paint.Style.FILL
         canvas.drawRect(tb, renderer.paint)
         if (tile.glyph >= 0) {
@@ -65,7 +65,6 @@ class NHMapOverlayRenderer(
 
     private fun drawTileCurse(
         canvas: Canvas,
-        world: NHMapWorld,
         coordinates: NHMapCoordinates,
         drawCurse: Point
     ) {
@@ -73,7 +72,7 @@ class NHMapOverlayRenderer(
         val tb = coordinates.tileBorder(drawCurse.x, drawCurse.y)
         renderer.paint.style = Paint.Style.FILL
         renderer.paint.color =
-            (nh.status.hitPoints.color and 0x00FFFFFF) or (curseFillAlpha shl 24)
+            (nh.session.status.hitPoints.argbColor() and 0x00FFFFFF) or (curseFillAlpha shl 24)
         canvas.drawRect(tb, renderer.paint)
     }
 

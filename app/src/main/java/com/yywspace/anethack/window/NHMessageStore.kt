@@ -1,6 +1,7 @@
 package com.yywspace.anethack.window
 
 import com.yywspace.anethack.command.NHCommand
+import com.yywspace.anethack.entity.NHColor
 import com.yywspace.anethack.entity.NHMessage
 
 /**
@@ -19,6 +20,20 @@ class NHMessageStore(val wid: Int) {
 
     fun snapshot(): List<NHMessage> = synchronized(messages) {
         messages.toList()
+    }
+
+    fun messageAt(index: Int): String? =
+        snapshot().getOrNull(index)?.text
+
+    fun recentMessages(count: Int): List<NHMessage> =
+        snapshot().asReversed().take(count)
+
+    fun restoreMessage(text: String) {
+        add(NHMessage(text, 0, NHColor.NO_COLOR.ordinal, null))
+    }
+
+    fun appendSystemMessage(attr: Int, text: String) {
+        add(NHMessage(text, attr, NHColor.NO_COLOR.ordinal, null))
     }
 
     internal fun add(message: NHMessage) {

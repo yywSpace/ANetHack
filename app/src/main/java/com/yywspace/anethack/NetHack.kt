@@ -6,9 +6,7 @@ import android.widget.Toast
 import com.yywspace.anethack.command.NHCommandController
 import com.yywspace.anethack.command.NHPosCommand
 import com.yywspace.anethack.databinding.ActivityNethackBinding
-import com.yywspace.anethack.entity.NHStatus
-import com.yywspace.anethack.gameapi.NHWindowManager
-import com.yywspace.anethack.window.NHWMessage
+import com.yywspace.anethack.gameapi.NHSession
 import com.yywspace.anethack.gamedata.NHItemDialog
 import com.yywspace.anethack.gamedata.NHMonsterDialog
 import com.yywspace.anethack.gamedata.NHPriceIDialog
@@ -22,7 +20,6 @@ import com.yywspace.anethack.window.NHQuestion
 import com.yywspace.anethack.window.NHSpellMenu
 import com.yywspace.anethack.window.NHWMap
 import com.yywspace.anethack.window.NHWMenu
-import com.yywspace.anethack.window.NHWStatus
 import com.yywspace.anethack.window.NHWText
 import com.yywspace.anethack.window.NHWindow
 import com.yywspace.anethack.window.NHWindowType
@@ -34,8 +31,8 @@ import java.util.concurrent.CopyOnWriteArrayList
 class NetHack(
     val handler: Handler, val context: Activity,
     val binding: ActivityNethackBinding, private val netHackDir:String) {
-    private val windows = CopyOnWriteArrayList<NHWindow>()
-    val gameWindows = NHWindowManager()
+    private val legacyWindows = CopyOnWriteArrayList<NHWindow>()
+    val session = NHSession()
     private var question: NHQuestion = NHQuestion(this)
     private var sound: NHSound = NHSound(this)
     private var playerChoose: NHPlayerChoose = NHPlayerChoose(this)
@@ -58,17 +55,12 @@ class NetHack(
     fun onThemeChanged() {
         playerChoose.onThemeChanged()
         // 仍打开的菜单按新配色重建
-        windows.forEach { (it as? NHWMenu)?.onThemeChanged() }
+        legacyWindows.forEach { (it as? NHWMenu)?.onThemeChanged() }
     }
 
-    val status:NHStatus
-        get() =
-            if (hasWindow(NHWindowType.NHW_STATUS))
-                getWStatus().status
-            else NHStatus(context)
     /** 当前地图世界状态；没有地图窗口时返回 null。 */
     val mapWorld: NHMapWorld?
-        get() = windows.filterIsInstance<NHWMap>().lastOrNull()?.world
+        get() = legacyWindows.filterIsInstance<NHWMap>().lastOrNull()?.world
 
     companion object {
         private const val TAG = "NetHack"
@@ -115,33 +107,34 @@ class NetHack(
         AppLog.d(TAG, "createWindow(type:$type)")
         val winType = NHWindowType.fromInt(type)
         val wid: Int = nextWinId++
+        if (winType == NHWindowType.NHW_MESSAGE || winType == NHWindowType.NHW_STATUS) {
+            session.windows.create(wid, winType)
+            return wid
+        }
+
         when (winType) {
-            NHWindowType.NHW_MESSAGE ->
-                gameWindows.create(wid, winType)
-            NHWindowType.NHW_STATUS -> {
-                windows.add(NHWStatus(wid,winType, this))
-            }
             NHWindowType.NHW_MAP -> {
-                windows.add(NHWMap(wid,winType, this))
+                legacyWindows.add(NHWMap(wid,winType, this))
             }
             NHWindowType.NHW_MENU -> {
-                windows.add(NHWMenu(wid,winType, this))
+                legacyWindows.add(NHWMenu(wid,winType, this))
             }
             NHWindowType.NHW_TEXT -> {
-                windows.add(NHWText(wid,winType,this))
+                legacyWindows.add(NHWText(wid,winType,this))
             }
             NHWindowType.NHW_PERMINVENT -> {
-                // windows.add(NHWPermInvent(wid, NHWindowType.NHW_PERMINVENT))
+                // legacyWindows.add(NHWPermInvent(wid, NHWindowType.NHW_PERMINVENT))
             }
+            else ->{}
         }
         return wid
     }
-    private fun isNHWMessage(wid: Int): Boolean =
-        gameWindows.get(wid) is NHWMessage
+    private fun isManagedWindow(wid: Int): Boolean =
+        session.windows.get(wid) != null
 
     private fun displayWindow(wid: Int, blocking: Boolean) {
-        if (isNHWMessage(wid)) {
-            gameWindows.display(wid, blocking)
+        if (isManagedWindow(wid)) {
+            session.windows.display(wid, blocking)
             return
         }
         getWindow(wid).displayWindow(blocking)
@@ -149,8 +142,8 @@ class NetHack(
 
     private fun clearWindow(wid: Int) {
         AppLog.d(TAG, "clearWindow(wid:$wid)")
-        if (isNHWMessage(wid)) {
-            gameWindows.clear(wid)
+        if (isManagedWindow(wid)) {
+            session.windows.clear(wid)
             return
         }
         getWindow(wid).clearWindow()
@@ -158,16 +151,16 @@ class NetHack(
 
     private fun destroyWindow(wid: Int) {
         AppLog.d(TAG, "destroyWindow(wid:$wid)")
-        if (isNHWMessage(wid)) {
-            gameWindows.destroy(wid)
+        if (isManagedWindow(wid)) {
+            session.windows.destroy(wid)
             return
         }
         val window = getWindow(wid)
         window.destroyWindow()
-        windows.remove(window)
+        legacyWindows.remove(window)
     }
     fun curs(wid:Int, x:Int, y:Int) {
-        if (isNHWMessage(wid))
+        if (isManagedWindow(wid))
             return
         getWindow(wid).curs(x, y)
     }
@@ -177,8 +170,8 @@ class NetHack(
     }
     fun putString(wid: Int, attr: Int, msg: String, color: Int) {
         try {
-            if (isNHWMessage(wid)) {
-                gameWindows.appendLine(
+            if (isManagedWindow(wid)) {
+                session.windows.appendLine(
                     wid, msg, attr, color,
                     command.lastConsumedCommand
                 )
@@ -193,7 +186,7 @@ class NetHack(
     }
 
     private fun updateStatus(data: IntArray, texts: Array<String>) {
-        getWStatus().updateStatus(data, texts)
+        session.windows.updateStatus(data, texts)
     }
 
     private fun printTile(wid: Int, x: Int, y: Int, tile: Int, ch: Int, col: Int, special: Int) {
@@ -201,9 +194,9 @@ class NetHack(
     }
     private fun rawPrint(attr: Int, msg: String) {
         try {
-            val window = gameWindows.messageWindow
-                ?: throw RuntimeException("no message window found")
-            window.appendSystemMessage(attr, msg)
+            val store = session.messages
+                ?: throw RuntimeException("no message store found")
+            store.appendSystemMessage(attr, msg)
         }catch (e:Exception) {
             runOnUi { _, context ->
                 Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
@@ -212,12 +205,12 @@ class NetHack(
     }
 
     fun getMessageHistory(idx:Int):String? {
-        return gameWindows.messageWindow?.messageAt(idx)
+        return session.messages.messageAt(idx)
     }
 
     fun putMessageHistory(msg:String, restoring:Boolean) {
         if (restoring)
-            gameWindows.messageWindow?.restoreMessage(msg)
+            session.messages.restoreMessage(msg)
     }
 
     fun askName(nameSize: Int, saves: Array<String>):Array<String> {
@@ -337,7 +330,7 @@ class NetHack(
     }
 
     private fun getWindow(wid:Int): NHWindow {
-        for (window in windows)
+        for (window in legacyWindows)
             if(window.wid == wid)
                 return window
         throw RuntimeException("no window found for wid: $wid")
@@ -350,16 +343,10 @@ class NetHack(
         throw RuntimeException("no menu found for wid: $wid")
     }
 
-    private fun getWStatus(): NHWStatus {
-        for (window in windows) {
-            if(window is NHWStatus)
-                return window
-        }
-        throw RuntimeException("no status window found")
-    }
+
 
      private fun getWMap(): NHWMap {
-        for (window in windows) {
+        for (window in legacyWindows) {
             if(window is NHWMap)
                 return window
         }
@@ -368,7 +355,7 @@ class NetHack(
 
 
     private fun hasWindow(type: NHWindowType):Boolean {
-        for (window in windows) {
+        for (window in legacyWindows) {
             if (window.type == type)
                 return true
         }

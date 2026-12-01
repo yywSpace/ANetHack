@@ -16,12 +16,12 @@ import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.command.NHKeyCommand
 import com.yywspace.anethack.command.NHPosCommand
 import com.yywspace.anethack.command.NHPosCommand.PosMod
-import com.yywspace.anethack.entity.NHStatus
 import com.yywspace.anethack.gameview.map.indicator.NHMapIndicatorController
 import com.yywspace.anethack.gameview.map.operation.NHMapCenter
 import com.yywspace.anethack.gameview.map.operation.NHMapOperation
 import com.yywspace.anethack.gameview.map.operation.NHMapScale
 import com.yywspace.anethack.gameview.map.operation.NHMapTransform
+import com.yywspace.anethack.gameapi.NHMovementMode
 import com.yywspace.anethack.window.NHWMap
 import java.util.concurrent.CountDownLatch
 import kotlin.math.abs
@@ -141,7 +141,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
                 PointF(e.x, e.y)
             )
             showArrow(direction.dx, direction.dy)
-            if (nh.status.runMode == NHStatus.RunMode.TRAVEL) {
+            if (nh.session.movementMode == NHMovementMode.TRAVEL) {
                 travelTo(point)
             } else {
                 val curseBorder = getTileBorder(world.curse.x, world.curse.y)
@@ -187,7 +187,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
     private fun handleMapMove(e1: PointF, e2: PointF) {
         enqueueOperation(NHMapTransform(e2.x - e1.x, e2.y - e1.y))
         mapTranslated = true
-        updateRunMode()
+        updateMovementMode()
     }
 
     private fun handleMapScale(scaleFactor: Float, cx: Float, cy: Float) {
@@ -277,17 +277,18 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
      * deadZonePercent = 0 时矩形退化成一个点，角色"不在范围内"，
      * 但只要没拖动过地图，[mapTranslated] 仍是 false，所以点击还是 walk。
      */
-    private fun updateRunMode() {
-        val newRunMode = if (travelArmed
+    private fun updateMovementMode() {
+        val newMovementMode = if (travelArmed
             || (nh.prefs.travelAfterPanned && mapTranslated &&
                     !cameraAnimator.isAnimating &&
                     !playerInDeadZone(nh.prefs.deadZonePercent)))
-            NHStatus.RunMode.TRAVEL
+            NHMovementMode.TRAVEL
         else
-            NHStatus.RunMode.WALK
-        if (nh.status.runMode != newRunMode) {
-            nh.status.runMode = newRunMode
-            // runMode 显示在状态栏条件里，变化时刷新状态栏，
+            NHMovementMode.WALK
+        if (nh.session.movementMode != newMovementMode) {
+            nh.session.movementMode = newMovementMode
+            // movementMode 显示在状态栏里，变化时刷新状态栏，
+            nh.binding.statusView.movementMode = newMovementMode
             nh.binding.statusView.requestRedraw()
         }
     }
@@ -308,7 +309,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         // 清除上一次点击留下的灰色定位框
         lastTouchTile = null
         // 立即把状态栏切到 TRAVEL，不等绘制线程下一帧
-        updateRunMode()
+        updateMovementMode()
     }
 
     fun showPopupWindow(x: Float, y: Float) {
@@ -439,11 +440,11 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
             centerPlayerInScreen()
         nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_1))
         if (point.x in 1 until world.width && point.y in 1 until world.height)
-            lastTravelTile = Pair(nh.status.dungeonLevel.realVal, point)
+            lastTravelTile = Pair(nh.session.status.dungeonLevel.realText, point)
         travelArmed = false
         // travel 已经发出，地图平移带来的"点即 travel"意图用完就清掉，回到 walk
         mapTranslated = false
-        updateRunMode()
+        updateMovementMode()
     }
 
     fun centerView(x: Int, y: Int) {
@@ -491,7 +492,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         // 每次点击只保留最新箭头
         animations.playExclusive(NHMoveArrow(
             player = { world.curse },
-            color = { nh.status.hitPoints.color },
+            color = { nh.session.status.hitPoints.argbColor() },
             dx = dx,
             dy = dy
         ))
@@ -597,7 +598,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
                 centerView(renderCurse.x, renderCurse.y)
                 playerCentered = true
             }
-            updateRunMode()
+            updateMovementMode()
 
             renderer.drawFrame(canvas, world, coordinates, frame)
             drawOverlays(canvas, renderCurse)
