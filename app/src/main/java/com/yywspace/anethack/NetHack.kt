@@ -24,7 +24,7 @@ import com.yywspace.anethack.window.NHQuestion
 import com.yywspace.anethack.window.NHWMap
 import com.yywspace.anethack.window.NHWText
 import com.yywspace.anethack.window.NHWindow
-import com.yywspace.anethack.window.NHWindowType
+import com.yywspace.anethack.gameapi.NHWindowType
 import java.util.concurrent.CopyOnWriteArrayList
 
 

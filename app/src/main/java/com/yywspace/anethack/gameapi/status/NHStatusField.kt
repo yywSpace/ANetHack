@@ -1,4 +1,4 @@
-package com.yywspace.anethack.entity
+package com.yywspace.anethack.gameapi.status
 
 /** 状态字段，顺序与 NetHack 的 status field 一致。 */
 enum class NHStatusField {

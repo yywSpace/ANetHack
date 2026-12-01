@@ -5,7 +5,7 @@ package com.yywspace.anethack.gameapi.menu
  *
  * native 的 start/add/end 先写到这里，select 时再交给 UI。
  */
-class NHMenuData(val wid: Int) {
+class NHMenuData {
     var title: String = ""
         private set
 

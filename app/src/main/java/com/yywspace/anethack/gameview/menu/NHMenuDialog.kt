@@ -14,7 +14,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
-import com.yywspace.anethack.entity.NHMenuItem
 import com.yywspace.anethack.gameapi.menu.NHMenuRequest
 import com.yywspace.anethack.gameapi.menu.NHMenuSelectMode
 import com.yywspace.anethack.gamedata.GameData
@@ -141,7 +140,7 @@ object NHMenuDialog {
             GameData.lookupItemsForTitle(menuItem.title.value)
         else
             null
-        if (lookup != null && NHMenuItem.MenuActionKey.ITEM.key in enabledActions) {
+        if (lookup != null && MenuActionKey.ITEM.key in enabledActions) {
             val items = lookup.specific.ifEmpty { lookup.category }
             if (items.isNotEmpty()) {
                 actions += MenuAction(context.getString(R.string.menu_long_press_info)) {
@@ -150,7 +149,7 @@ object NHMenuDialog {
             }
         }
 
-        if (nh.prefs.priceId && NHMenuItem.MenuActionKey.PRICE.key in enabledActions) {
+        if (nh.prefs.priceId && MenuActionKey.PRICE.key in enabledActions) {
             MenuLink.priceQuotes(context, menuItem.priceQuote).forEach { quote ->
                 actions += MenuAction(priceActionLabel(context, quote)) {
                     nh.priceIDialog?.showFromQuote(menuItem, quote)

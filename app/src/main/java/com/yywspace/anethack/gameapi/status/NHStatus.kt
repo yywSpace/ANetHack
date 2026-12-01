@@ -1,4 +1,6 @@
-package com.yywspace.anethack.entity
+package com.yywspace.anethack.gameapi.status
+
+import com.yywspace.anethack.entity.NHColor
 
 /** 一个状态字段的值快照。 */
 data class NHStatus(

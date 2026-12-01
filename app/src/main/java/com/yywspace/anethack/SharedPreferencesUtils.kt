@@ -7,7 +7,7 @@ import androidx.preference.PreferenceManager
 import java.time.Instant
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
-import com.yywspace.anethack.entity.NHMenuItem.MenuActionKey
+import com.yywspace.anethack.gameview.menu.MenuActionKey
 
 
 class SharedPreferencesUtils(val context: Context) {

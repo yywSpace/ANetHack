@@ -1,5 +1,7 @@
 package com.yywspace.anethack.window
 
+import com.yywspace.anethack.gameapi.NHWindowType
+
 import android.view.View
 import android.widget.TextView
 import com.yywspace.anethack.NetHack

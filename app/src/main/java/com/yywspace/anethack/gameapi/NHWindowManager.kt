@@ -1,12 +1,11 @@
 package com.yywspace.anethack.gameapi
 
-import com.yywspace.anethack.entity.NHMessage
 
 import com.yywspace.anethack.command.NHCommand
 import com.yywspace.anethack.gameapi.menu.NHMenuWindow
-import com.yywspace.anethack.window.NHWindowType
-import com.yywspace.anethack.gameapi.status.NHStatusWindow
+import com.yywspace.anethack.gameapi.message.NHMessage
 import com.yywspace.anethack.gameapi.message.NHMessageWindow
+import com.yywspace.anethack.gameapi.status.NHStatusWindow
 
 /**
  * 新 API 的窗口管理器。

@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.yywspace.anethack.R
 import com.yywspace.anethack.entity.NHColor
-import com.yywspace.anethack.entity.NHMessage
+import com.yywspace.anethack.gameapi.message.NHMessage
 import com.yywspace.anethack.gameapi.message.NHMessageStore
 import com.yywspace.anethack.gamedata.ItemMatch
 import com.yywspace.anethack.gamedata.MonsterMatch

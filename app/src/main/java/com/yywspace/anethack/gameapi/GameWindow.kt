@@ -1,7 +1,5 @@
 package com.yywspace.anethack.gameapi
 
-import com.yywspace.anethack.window.NHWindowType
-
 /** 新 API 窗口的通用生命周期。 */
 abstract class GameWindow(
     val wid: Int,

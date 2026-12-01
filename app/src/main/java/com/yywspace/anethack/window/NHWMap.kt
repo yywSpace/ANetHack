@@ -1,5 +1,7 @@
 package com.yywspace.anethack.window
 
+import com.yywspace.anethack.gameapi.NHWindowType
+
 import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.entity.NHColor
 import com.yywspace.anethack.gameview.map.NHMapView

@@ -16,7 +16,7 @@ import com.yywspace.anethack.entity.NHString
 import com.yywspace.anethack.gamedata.ItemMatch
 import com.yywspace.anethack.gamedata.MessageNameResolver
 import com.yywspace.anethack.gamedata.MonsterMatch
-import com.yywspace.anethack.entity.NHMessage
+import com.yywspace.anethack.gameapi.message.NHMessage
 import com.yywspace.anethack.gameapi.message.NHMessageStore
 import java.lang.Integer.min
 import kotlin.math.ceil
@@ -44,10 +44,6 @@ class NHMessageAdapter(
 
     override fun getItemCount(): Int =
         ceil(store.snapshot().size / itemSize.toDouble()).toInt()
-
-    fun refresh() {
-        notifyDataSetChanged()
-    }
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onBindViewHolder(holder: MessageViewHolder, position: Int) {

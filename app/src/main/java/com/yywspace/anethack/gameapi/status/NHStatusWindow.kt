@@ -1,7 +1,7 @@
 package com.yywspace.anethack.gameapi.status
 
 import com.yywspace.anethack.gameapi.GameWindow
-import com.yywspace.anethack.window.NHWindowType
+import com.yywspace.anethack.gameapi.NHWindowType
 
 /** 新 API 的状态窗口。 */
 class NHStatusWindow(wid: Int) : GameWindow(wid, NHWindowType.NHW_STATUS) {

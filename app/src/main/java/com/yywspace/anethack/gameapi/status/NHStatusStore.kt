@@ -1,15 +1,15 @@
 package com.yywspace.anethack.gameapi.status
 
-import com.yywspace.anethack.entity.NHStatusField
-import com.yywspace.anethack.entity.NHStatus
-
 /**
  * 新状态栏的数据存储。
  *
  * 直接保存字段值和条件，不额外包一层状态对象。
  */
 class NHStatusStore {
+    @Volatile
     private var values: Map<NHStatusField, NHStatus> = emptyMap()
+
+    @Volatile
     private var conditions: List<NHStatus> = emptyList()
 
     var onStatusChanged: (() -> Unit)? = null

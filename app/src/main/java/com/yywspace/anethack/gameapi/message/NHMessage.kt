@@ -1,4 +1,4 @@
-package com.yywspace.anethack.entity
+package com.yywspace.anethack.gameapi.message
 
 import com.yywspace.anethack.command.NHCommand
 

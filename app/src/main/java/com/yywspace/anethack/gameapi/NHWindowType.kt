@@ -1,4 +1,4 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameapi
 
 enum class NHWindowType {
     NHW_MESSAGE,

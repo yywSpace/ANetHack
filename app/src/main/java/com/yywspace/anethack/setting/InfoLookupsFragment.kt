@@ -10,7 +10,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.yywspace.anethack.R
 import com.yywspace.anethack.SharedPreferencesUtils
-import com.yywspace.anethack.entity.NHMenuItem
+import com.yywspace.anethack.gameview.menu.MenuActionKey
 
 /** “Information lookups” 子设置页。 */
 class InfoLookupsFragment : PreferenceFragmentCompat() {
@@ -50,9 +50,9 @@ class InfoLookupsFragment : PreferenceFragmentCompat() {
         // 外层查询关掉后，对应 action 从已保存集合中移除，并保持不可选。
         val prefs = SharedPreferencesUtils(requireContext())
         val cleaned = prefs.menuActions.filter { key ->
-            key == NHMenuItem.MenuActionKey.AMOUNT.key
-                || (key == NHMenuItem.MenuActionKey.ITEM.key && itemEnabled)
-                || (key == NHMenuItem.MenuActionKey.PRICE.key && priceEnabled)
+            key == MenuActionKey.AMOUNT.key
+                || (key == MenuActionKey.ITEM.key && itemEnabled)
+                || (key == MenuActionKey.PRICE.key && priceEnabled)
         }.toMutableSet()
         if (cleaned != prefs.menuActions)
             prefs.menuActions = cleaned
@@ -64,9 +64,9 @@ class InfoLookupsFragment : PreferenceFragmentCompat() {
     private fun menuActionsSummary(): String {
         val selected = SharedPreferencesUtils(requireContext()).menuActions
         val labels = mutableListOf(getString(R.string.pref_menu_action_amount))
-        if (NHMenuItem.MenuActionKey.ITEM.key in selected)
+        if (MenuActionKey.ITEM.key in selected)
             labels.add(getString(R.string.pref_menu_action_item))
-        if (NHMenuItem.MenuActionKey.PRICE.key in selected)
+        if (MenuActionKey.PRICE.key in selected)
             labels.add(getString(R.string.pref_menu_action_price))
         return buildString {
             append("Actions shown when long-pressing a menu item: ")
@@ -96,7 +96,7 @@ class InfoLookupsFragment : PreferenceFragmentCompat() {
         }
         val item = CheckBox(requireContext()).apply {
             text = getString(R.string.pref_menu_action_item)
-            isChecked = itemEnabled && NHMenuItem.MenuActionKey.ITEM.key in selected
+            isChecked = itemEnabled && MenuActionKey.ITEM.key in selected
             isEnabled = itemEnabled
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -105,7 +105,7 @@ class InfoLookupsFragment : PreferenceFragmentCompat() {
         }
         val price = CheckBox(requireContext()).apply {
             text = getString(R.string.pref_menu_action_price)
-            isChecked = priceEnabled && NHMenuItem.MenuActionKey.PRICE.key in selected
+            isChecked = priceEnabled && MenuActionKey.PRICE.key in selected
             isEnabled = priceEnabled
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -120,11 +120,11 @@ class InfoLookupsFragment : PreferenceFragmentCompat() {
             .setTitle(R.string.pref_menu_actions)
             .setView(content)
             .setPositiveButton(R.string.dialog_confirm) { _, _ ->
-                val result = mutableSetOf(NHMenuItem.MenuActionKey.AMOUNT.key)
+                val result = mutableSetOf(MenuActionKey.AMOUNT.key)
                 if (itemEnabled && item.isChecked)
-                    result.add(NHMenuItem.MenuActionKey.ITEM.key)
+                    result.add(MenuActionKey.ITEM.key)
                 if (priceEnabled && price.isChecked)
-                    result.add(NHMenuItem.MenuActionKey.PRICE.key)
+                    result.add(MenuActionKey.PRICE.key)
                 prefs.menuActions = result
                 updateMenuActionsState()
             }
