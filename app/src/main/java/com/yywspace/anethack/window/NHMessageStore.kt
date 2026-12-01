@@ -9,7 +9,8 @@ import com.yywspace.anethack.entity.NHMessage
  *
  * 修改方法只供适配层调用，UI 只注册监听并读取快照。
  */
-class NHMessageStore(val wid: Int) {
+class NHMessageStore {
+
     private val messages = ArrayList<NHMessage>()
 
     @Volatile

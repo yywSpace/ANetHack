@@ -77,7 +77,7 @@ class NetHackActivity : AppCompatActivity() {
     }
 
     private fun initNHWMessage() {
-        nethack.session.windows.onNHWMessageCreated = { window ->
+        nethack.session.windows.onMessageWindowCreated = { window ->
             runOnUiThread {
                 binding.messageView.apply {
                     onMonsterClick = { match ->
@@ -106,7 +106,7 @@ class NetHackActivity : AppCompatActivity() {
                 }
             }
         }
-        nethack.session.windows.onNHWMessageDisplayed = { window, blocking ->
+        nethack.session.windows.onMessageWindowDisplayed = { window, blocking ->
             if (blocking)
                 runOnUiThread { showMessageHistory(window) }
         }

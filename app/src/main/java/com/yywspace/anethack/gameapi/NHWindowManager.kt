@@ -22,10 +22,10 @@ class NHWindowManager {
         get() = windows.values.filterIsInstance<NHWStatus>().lastOrNull()
 
     /** 消息窗口创建后通知 UI，UI 在这里注册消息监听。 */
-    var onNHWMessageCreated: ((NHWMessage) -> Unit)? = null
+    var onMessageWindowCreated: ((NHWMessage) -> Unit)? = null
 
     /** 消息窗口 display 时通知 UI，UI 在这里打开历史弹窗。 */
-    var onNHWMessageDisplayed: ((NHWMessage, Boolean) -> Unit)? = null
+    var onMessageWindowDisplayed: ((NHWMessage, Boolean) -> Unit)? = null
 
     /** 状态窗口创建后通知 UI，UI 在这里绑定状态栏和 store。 */
     var onStatusWindowCreated: ((NHWStatus) -> Unit)? = null
@@ -39,7 +39,7 @@ class NHWindowManager {
         windows[wid] = window
         window.create()
         if (window is NHWMessage)
-            onNHWMessageCreated?.invoke(window)
+            onMessageWindowCreated?.invoke(window)
         if (window is NHWStatus)
             onStatusWindowCreated?.invoke(window)
         return window
@@ -69,7 +69,7 @@ class NHWindowManager {
         val window = windows[wid] ?: return
         window.display(blocking)
         if (window is NHWMessage)
-            onNHWMessageDisplayed?.invoke(window, blocking)
+            onMessageWindowDisplayed?.invoke(window, blocking)
     }
 
     fun clear(wid: Int) {

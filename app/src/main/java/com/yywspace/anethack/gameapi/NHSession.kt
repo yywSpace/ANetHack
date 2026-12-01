@@ -13,9 +13,12 @@ class NHSession {
 
     var movementMode: NHMovementMode = NHMovementMode.WALK
 
+    private val emptyMessages = NHMessageStore()
+    private val emptyStatus = NHStatusStore()
+
     val messages: NHMessageStore
-        get() = windows.messageWindow?.store ?: NHMessageStore(-1)
+        get() = windows.messageWindow?.store ?: emptyMessages
 
     val status: NHStatusStore
-        get() = windows.statusWindow?.store ?: NHStatusStore()
+        get() = windows.statusWindow?.store ?: emptyStatus
 }

@@ -193,15 +193,8 @@ class NetHack(
         (getWindow(wid) as NHWMap).printTile(x, y, tile, ch, col, special)
     }
     private fun rawPrint(attr: Int, msg: String) {
-        try {
-            val store = session.messages
-                ?: throw RuntimeException("no message store found")
-            store.appendSystemMessage(attr, msg)
-        }catch (e:Exception) {
-            runOnUi { _, context ->
-                Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-            }
-        }
+        AppLog.w(TAG, "raw print: $msg")
+        session.windows.messageWindow?.store?.appendSystemMessage(attr, msg)
     }
 
     fun getMessageHistory(idx:Int):String? {
@@ -354,13 +347,6 @@ class NetHack(
     }
 
 
-    private fun hasWindow(type: NHWindowType):Boolean {
-        for (window in legacyWindows) {
-            if (window.type == type)
-                return true
-        }
-        return false
-    }
     fun runOnUi(runUi: ((binding:ActivityNethackBinding, context:Activity) -> Unit)) {
         handler.post {
             runUi.invoke(binding, context)

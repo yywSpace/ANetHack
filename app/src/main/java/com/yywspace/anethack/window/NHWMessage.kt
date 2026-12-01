@@ -6,7 +6,7 @@ import com.yywspace.anethack.gameapi.GameWindow
 
 /** 新 API 的消息窗口；一个游戏会话只有一个。 */
 class NHWMessage(wid: Int) : GameWindow(wid, NHWindowType.NHW_MESSAGE) {
-    val store = NHMessageStore(wid)
+    val store = NHMessageStore()
 
     fun appendMessage(message: NHMessage) {
         store.add(message)
