@@ -2,6 +2,7 @@ package com.yywspace.anethack.gameapi.menu
 
 import com.yywspace.anethack.gameapi.GameWindow
 import com.yywspace.anethack.gameapi.NHWindowType
+import com.yywspace.anethack.gameapi.text.NHTextLine
 
 /**
  * 新 API 的菜单窗口。
@@ -24,7 +25,7 @@ class NHMenuWindow(wid: Int) : GameWindow(wid, NHWindowType.NHW_MENU) {
     }
 
     fun appendText(text: String, attr: Int, color: Int) {
-        menu.addText(NHMenuText(text, attr, color))
+        menu.addText(NHTextLine(text, attr, color))
     }
 
     /** UI 注册菜单选择请求。 */

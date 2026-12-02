@@ -27,7 +27,7 @@
             android:focusable="true"
             android:clickable="true">
 
-            <com.yywspace.anethack.gameview.status.NHStatusView
+            <com.yywspace.anethack.gameview.NHStatusView
                 android:id="@+id/status_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />

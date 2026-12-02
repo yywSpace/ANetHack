@@ -7,6 +7,7 @@ import com.yywspace.anethack.command.NHCommandController
 import com.yywspace.anethack.command.NHPosCommand
 import com.yywspace.anethack.databinding.ActivityNethackBinding
 import com.yywspace.anethack.gameapi.NHSession
+import com.yywspace.anethack.gameapi.NHWindowType
 import com.yywspace.anethack.gameapi.menu.NHMenuEntry
 import com.yywspace.anethack.gameapi.menu.NHMenuSelectMode
 import com.yywspace.anethack.gamedata.NHItemDialog
@@ -22,9 +23,7 @@ import com.yywspace.anethack.window.NHExtendChoose
 import com.yywspace.anethack.window.NHPlayerChoose
 import com.yywspace.anethack.window.NHQuestion
 import com.yywspace.anethack.window.NHWMap
-import com.yywspace.anethack.window.NHWText
 import com.yywspace.anethack.window.NHWindow
-import com.yywspace.anethack.gameapi.NHWindowType
 import java.util.concurrent.CopyOnWriteArrayList
 
 
@@ -121,7 +120,7 @@ class NetHack(
                 session.windows.create(wid, winType)
             }
             NHWindowType.NHW_TEXT -> {
-                legacyWindows.add(NHWText(wid,winType,this))
+                session.windows.create(wid, winType)
             }
             NHWindowType.NHW_PERMINVENT -> {
                 // legacyWindows.add(NHWPermInvent(wid, NHWindowType.NHW_PERMINVENT))

@@ -1,5 +1,7 @@
 package com.yywspace.anethack.gameapi.menu
 
+import com.yywspace.anethack.gameapi.text.NHTextLine
+
 /**
  * 一次菜单构建过程的数据。
  *
@@ -15,8 +17,8 @@ class NHMenuData {
     val items: List<NHMenuEntry>
         field = ArrayList<NHMenuEntry>()
 
-    val text: List<NHMenuText>
-        field = ArrayList<NHMenuText>()
+    val text: List<NHTextLine>
+        field = ArrayList<NHTextLine>()
 
     fun start(behavior: Long) {
         this.behavior = behavior
@@ -26,7 +28,7 @@ class NHMenuData {
         items.add(item)
     }
 
-    fun addText(text: NHMenuText) {
+    fun addText(text: NHTextLine) {
         this.text.add(text)
     }
 

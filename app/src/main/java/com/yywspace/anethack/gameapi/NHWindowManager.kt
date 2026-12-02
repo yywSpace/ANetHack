@@ -6,6 +6,7 @@ import com.yywspace.anethack.gameapi.menu.NHMenuWindow
 import com.yywspace.anethack.gameapi.message.NHMessage
 import com.yywspace.anethack.gameapi.message.NHMessageWindow
 import com.yywspace.anethack.gameapi.status.NHStatusWindow
+import com.yywspace.anethack.gameapi.text.NHTextWindow
 
 /**
  * 新 API 的窗口管理器。
@@ -24,6 +25,9 @@ class NHWindowManager {
     fun menuWindow(wid: Int): NHMenuWindow? =
         windows[wid] as? NHMenuWindow
 
+    fun textWindow(wid: Int): NHTextWindow? =
+        windows[wid] as? NHTextWindow
+
     /** 消息窗口创建后通知 UI，UI 在这里注册消息监听。 */
     var onMessageWindowCreated: ((NHMessageWindow) -> Unit)? = null
 
@@ -39,12 +43,19 @@ class NHWindowManager {
     /** 菜单窗口 display 时通知 UI，用于属性/Conduct 等文本菜单。 */
     var onMenuWindowDisplayed: ((NHMenuWindow, Boolean) -> Unit)? = null
 
+    /** 文本窗口创建后通知 UI。 */
+    var onTextWindowCreated: ((NHTextWindow) -> Unit)? = null
+
+    /** 文本窗口 display 时通知 UI。 */
+    var onTextWindowDisplayed: ((NHTextWindow, Boolean) -> Unit)? = null
+
 
     fun create(wid: Int, type: NHWindowType): GameWindow {
         val window = when (type) {
             NHWindowType.NHW_MESSAGE -> NHMessageWindow(wid)
             NHWindowType.NHW_STATUS -> NHStatusWindow(wid)
             NHWindowType.NHW_MENU -> NHMenuWindow(wid)
+            NHWindowType.NHW_TEXT -> NHTextWindow(wid)
             else -> throw IllegalArgumentException("unsupported window type: $type")
         }
         windows[wid] = window
@@ -55,6 +66,8 @@ class NHWindowManager {
             onStatusWindowCreated?.invoke(window)
         if (window is NHMenuWindow)
             onMenuWindowCreated?.invoke(window)
+        if (window is NHTextWindow)
+            onTextWindowCreated?.invoke(window)
         return window
     }
 
@@ -71,6 +84,7 @@ class NHWindowManager {
         when (window) {
             is NHMessageWindow -> window.appendMessage(NHMessage(text, attr, color, source))
             is NHMenuWindow -> window.appendText(text, attr, color)
+            is NHTextWindow -> window.append(text, attr, color)
             else -> window.appendLine(text, attr, color)
         }
     }
@@ -82,6 +96,8 @@ class NHWindowManager {
             onMessageWindowDisplayed?.invoke(window, blocking)
         if (window is NHMenuWindow)
             onMenuWindowDisplayed?.invoke(window, blocking)
+        if (window is NHTextWindow)
+            onTextWindowDisplayed?.invoke(window, blocking)
     }
 
     fun clear(wid: Int) {

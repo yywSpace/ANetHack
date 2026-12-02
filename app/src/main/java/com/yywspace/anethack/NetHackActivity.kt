@@ -12,6 +12,7 @@ import com.yywspace.anethack.command.NHCommandParser
 import com.yywspace.anethack.command.NHKeyCommand
 import com.yywspace.anethack.databinding.ActivityNethackBinding
 import com.yywspace.anethack.entity.NHColor
+import com.yywspace.anethack.gameapi.message.NHMessageWindow
 import com.yywspace.anethack.gamedata.GameData
 import com.yywspace.anethack.gamedata.NHItemDialog
 import com.yywspace.anethack.gamedata.NHMonsterDialog
@@ -19,14 +20,12 @@ import com.yywspace.anethack.gamedata.NHPriceIDialog
 import com.yywspace.anethack.gameview.map.NHMapDialog
 import com.yywspace.anethack.gameview.menu.NHMenuDialog
 import com.yywspace.anethack.gameview.menu.NHSpellMenuDialog
+import com.yywspace.anethack.gameview.message.NHMessageHistoryDialog
+import com.yywspace.anethack.gameview.NHTextDialog
 import com.yywspace.anethack.keybord.KeyboardVibrate
 import com.yywspace.anethack.log.AppLog
 import com.yywspace.anethack.setting.SettingsActivity
 import com.yywspace.anethack.theme.AppTheme
-import com.yywspace.anethack.gameview.message.NHMessageHistoryDialog
-import com.yywspace.anethack.gameview.message.NHMessageView
-import com.yywspace.anethack.gameapi.message.NHMessageWindow
-import com.yywspace.anethack.window.NHWText
 
 
 class NetHackActivity : AppCompatActivity() {
@@ -53,6 +52,7 @@ class NetHackActivity : AppCompatActivity() {
         initNHMessageWindow()
         initStatusWindow()
         initMenuWindow()
+        initTextWindow()
         AppTheme.applyGameBars(this, nethack.prefs.immersiveMode)
         priceIDialog = NHPriceIDialog(this, nethack)
         nethack.priceIDialog = priceIDialog
@@ -74,18 +74,6 @@ class NetHackActivity : AppCompatActivity() {
     }
 
     private fun initMenuWindow() {
-        nethack.session.windows.onMenuWindowDisplayed = { window, blocking ->
-            if (window.menu.text.isNotEmpty()) {
-                NHWText.showDialog(
-                    nethack,
-                    NHWText.buildContent(
-                        window.menu.text.map { it.text },
-                        nethack.prefs.textReflow
-                    ),
-                    blocking
-                )
-            }
-        }
         nethack.session.windows.onMenuWindowCreated = { window ->
             window.onMenuRequest = { request ->
                 runOnUiThread {
@@ -94,6 +82,38 @@ class NetHackActivity : AppCompatActivity() {
                     else
                         NHMenuDialog.show(nethack, this, nethack.dialogs, request)
                 }
+            }
+        }
+
+        nethack.session.windows.onMenuWindowDisplayed = { window, blocking ->
+            if (window.menu.text.isNotEmpty()) {
+                runOnUiThread {
+                    NHTextDialog.show(
+                        this,
+                        nethack.dialogs,
+                        NHTextDialog.buildContent(
+                            window.menu.text.map { it.text },
+                            nethack.prefs.textReflow
+                        ),
+                        blocking
+                    ) { nethack.command.sendCommand(NHKeyCommand(27.toChar())) }
+                }
+            }
+        }
+    }
+
+    private fun initTextWindow() {
+        nethack.session.windows.onTextWindowDisplayed = { window, blocking ->
+            runOnUiThread {
+                NHTextDialog.show(
+                    this,
+                    nethack.dialogs,
+                    NHTextDialog.buildContent(
+                        window.snapshot().map { it.text },
+                        nethack.prefs.textReflow
+                    ),
+                    blocking
+                ) { nethack.command.sendCommand(NHKeyCommand(27.toChar())) }
             }
         }
     }
