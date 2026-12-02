@@ -20,7 +20,7 @@ import com.yywspace.anethack.gameapi.menu.NHMenuSelectMode
 import com.yywspace.anethack.gamedata.MenuLink
 
 
-class NHWMenuAdapter(
+class NHMenuAdapter(
     private val rows: List<NHMenuRow>,
     private val selectMode: NHMenuSelectMode,
     private val tileSet: NHTileSet,

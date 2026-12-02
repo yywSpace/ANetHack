@@ -46,7 +46,7 @@ object NHMenuDialog {
         }
 
         val rows = request.menu.items.map { it.toRow() }
-        val adapter = NHWMenuAdapter(rows, request.mode, nh.tileSet, nh.prefs.priceId)
+        val adapter = NHMenuAdapter(rows, request.mode, nh.tileSet, nh.prefs.priceId)
         view.findViewById<RecyclerView>(R.id.menu_item_list).apply {
             layoutManager = LinearLayoutManager(context)
             this.adapter = adapter
@@ -124,7 +124,7 @@ object NHMenuDialog {
         nh: NetHack,
         menuItem: NHMenuRow,
         position: Int,
-        adapter: NHWMenuAdapter,
+        adapter: NHMenuAdapter,
         mode: NHMenuSelectMode
     ) {
         val actions = mutableListOf<MenuAction>()
@@ -218,7 +218,7 @@ object NHMenuDialog {
         nh: NetHack,
         parentItem: NHMenuRow,
         parentPosition: Int,
-        parentAdapter: NHWMenuAdapter,
+        parentAdapter: NHMenuAdapter,
         mode: NHMenuSelectMode
     ) {
         if (parentItem.count < 0) return
