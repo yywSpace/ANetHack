@@ -42,13 +42,16 @@ class NHMessageAdapter(
         return MessageViewHolder(view)
     }
 
+    private fun snapshot(): List<NHMessage> =
+        if (inMessageBar) store.snapshot() else store.historySnapshot()
+
     override fun getItemCount(): Int =
-        ceil(store.snapshot().size / itemSize.toDouble()).toInt()
+        ceil(snapshot().size / itemSize.toDouble()).toInt()
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onBindViewHolder(holder: MessageViewHolder, position: Int) {
         // 游戏线程可能同时追加；绑定阶段使用稳定快照，避免并发修改
-        val snapshot = store.snapshot()
+        val snapshot = snapshot()
         val start = position * itemSize
         val end = min(start + itemSize, snapshot.size)
         if (start >= end) return

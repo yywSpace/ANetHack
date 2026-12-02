@@ -11,6 +11,7 @@ import com.yywspace.anethack.entity.NHColor
 class NHMessageStore {
 
     private val messages = ArrayList<NHMessage>()
+    private val restoredMessages = ArrayList<NHMessage>()
 
     @Volatile
     private var latestSource: NHCommand? = null
@@ -22,14 +23,24 @@ class NHMessageStore {
         messages.toList()
     }
 
+    /** 历史弹窗使用：恢复的历史在前，本次游戏消息在后。 */
+    fun historySnapshot(): List<NHMessage> = synchronized(messages) {
+        restoredMessages + messages
+    }
+
     fun messageAt(index: Int): String? =
-        snapshot().getOrNull(index)?.text
+        historySnapshot().getOrNull(index)?.text
 
     fun recentMessages(count: Int): List<NHMessage> =
         snapshot().asReversed().take(count)
 
     fun restoreMessage(text: String) {
-        add(NHMessage(text, 0, NHColor.NO_COLOR.ordinal, null))
+        // 恢复历史时不要通知 UI，避免加载阶段把旧消息刷进消息栏。
+        synchronized(messages) {
+            restoredMessages.add(
+                NHMessage(text, 0, NHColor.NO_COLOR.ordinal, null)
+            )
+        }
     }
 
     fun appendSystemMessage(attr: Int, text: String) {
