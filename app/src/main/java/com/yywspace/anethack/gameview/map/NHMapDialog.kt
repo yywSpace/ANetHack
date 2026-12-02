@@ -1,11 +1,11 @@
 package com.yywspace.anethack.gameview.map
 
 import android.content.Context
-import com.yywspace.anethack.gameapi.map.NHMapStore
 import android.graphics.Color
 import android.widget.HorizontalScrollView
 import androidx.core.graphics.drawable.toDrawable
 import com.yywspace.anethack.R
+import com.yywspace.anethack.gameapi.map.NHMapStore
 import com.yywspace.anethack.window.NHDialog
 import com.yywspace.anethack.window.NHDialogButton
 
@@ -48,8 +48,7 @@ class NHMapDialog(
         scroll.post {
             val cellW = map.width.toFloat() / store.width.coerceAtLeast(1)
             val target = (store.player.x + 0.5f) * cellW - scroll.width / 2f
-            val maxScroll = (map.width - scroll.width).coerceAtLeast(0)
-            scroll.scrollTo(target.toInt().coerceIn(0, maxScroll), 0)
+            scroll.scrollTo(target.toInt(), 0)
         }
     }
 }
