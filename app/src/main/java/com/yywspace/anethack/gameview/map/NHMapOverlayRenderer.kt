@@ -1,6 +1,7 @@
 package com.yywspace.anethack.gameview.map
 
 import android.graphics.Canvas
+import com.yywspace.anethack.gameapi.map.NHMapStore
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Point
@@ -22,7 +23,7 @@ class NHMapOverlayRenderer(
 
     fun draw(
         canvas: Canvas,
-        world: NHMapWorld,
+        store: NHMapStore,
         coordinates: NHMapCoordinates,
         drawCurse: Point,
         lastTouchTile: Point?,
@@ -30,7 +31,7 @@ class NHMapOverlayRenderer(
         scaleFactor: Float
     ) {
         if (nh.tileSet.isTTY()) {
-            drawAsciiCurse(canvas, world, coordinates, drawCurse, scaleFactor)
+            drawAsciiCurse(canvas, store, coordinates, drawCurse, scaleFactor)
         } else {
             drawTileCurse(canvas, coordinates, drawCurse)
         }
@@ -42,13 +43,13 @@ class NHMapOverlayRenderer(
 
     private fun drawAsciiCurse(
         canvas: Canvas,
-        world: NHMapWorld,
+        store: NHMapStore,
         coordinates: NHMapCoordinates,
         drawCurse: Point,
         scaleFactor: Float
     ) {
         if (drawCurse.x < 0 || drawCurse.y < 0) return
-        val tile = world.getTile(drawCurse.x, drawCurse.y)
+        val tile = store.getTile(drawCurse.x, drawCurse.y)
         val tb = coordinates.tileBorder(drawCurse.x, drawCurse.y)
         renderer.paint.color = nh.session.status.hitPoints.argbColor()
         renderer.paint.style = Paint.Style.FILL

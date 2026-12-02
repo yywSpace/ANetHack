@@ -1,10 +1,10 @@
 package com.yywspace.anethack.gameapi.text
 
-import com.yywspace.anethack.gameapi.GameWindow
+import com.yywspace.anethack.gameapi.NHWindow
 import com.yywspace.anethack.gameapi.NHWindowType
 
 /** 新 API 的文本窗口。 */
-class NHTextWindow(wid: Int) : GameWindow(wid, NHWindowType.NHW_TEXT) {
+class NHTextWindow(wid: Int) : NHWindow(wid, NHWindowType.NHW_TEXT) {
     private val lines = ArrayList<NHTextLine>()
 
     fun append(text: String, attr: Int, color: Int) {

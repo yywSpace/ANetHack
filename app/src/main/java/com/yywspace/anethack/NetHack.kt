@@ -8,12 +8,12 @@ import com.yywspace.anethack.command.NHPosCommand
 import com.yywspace.anethack.databinding.ActivityNethackBinding
 import com.yywspace.anethack.gameapi.NHSession
 import com.yywspace.anethack.gameapi.NHWindowType
+import com.yywspace.anethack.gameapi.map.NHMapStore
 import com.yywspace.anethack.gameapi.menu.NHMenuEntry
 import com.yywspace.anethack.gameapi.menu.NHMenuSelectMode
 import com.yywspace.anethack.gamedata.NHItemDialog
 import com.yywspace.anethack.gamedata.NHMonsterDialog
 import com.yywspace.anethack.gamedata.NHPriceIDialog
-import com.yywspace.anethack.gameview.map.NHMapWorld
 import com.yywspace.anethack.gameview.menu.NHMenuCommandResolver
 import com.yywspace.anethack.gameview.menu.toRow
 import com.yywspace.anethack.log.AppLog
@@ -22,9 +22,6 @@ import com.yywspace.anethack.window.NHEmbeddedDialog
 import com.yywspace.anethack.window.NHExtendChoose
 import com.yywspace.anethack.window.NHPlayerChoose
 import com.yywspace.anethack.window.NHQuestion
-import com.yywspace.anethack.window.NHWMap
-import com.yywspace.anethack.window.NHWindow
-import java.util.concurrent.CopyOnWriteArrayList
 
 
 // 大量方法是被 native 层（JNI）回调的，Kotlin 侧看不到调用点
@@ -32,7 +29,6 @@ import java.util.concurrent.CopyOnWriteArrayList
 class NetHack(
     val handler: Handler, val context: Activity,
     val binding: ActivityNethackBinding, private val netHackDir:String) {
-    private val legacyWindows = CopyOnWriteArrayList<NHWindow>()
     val session = NHSession()
     private var question: NHQuestion = NHQuestion(this)
     private var sound: NHSound = NHSound(this)
@@ -59,8 +55,8 @@ class NetHack(
     }
 
     /** 当前地图世界状态；没有地图窗口时返回 null。 */
-    val mapWorld: NHMapWorld?
-        get() = legacyWindows.filterIsInstance<NHWMap>().lastOrNull()?.world
+    val mapStore: NHMapStore?
+        get() = session.windows.mapWindow?.store
 
     companion object {
         private const val TAG = "NetHack"
@@ -106,73 +102,37 @@ class NetHack(
     private fun createWindow(type: Int): Int {
         AppLog.d(TAG, "createWindow(type:$type)")
         val winType = NHWindowType.fromInt(type)
-        val wid: Int = nextWinId++
-        if (winType == NHWindowType.NHW_MESSAGE || winType == NHWindowType.NHW_STATUS) {
+        val wid = nextWinId++
+        if (winType != NHWindowType.NHW_PERMINVENT)
             session.windows.create(wid, winType)
-            return wid
-        }
-
-        when (winType) {
-            NHWindowType.NHW_MAP -> {
-                legacyWindows.add(NHWMap(wid,winType, this))
-            }
-            NHWindowType.NHW_MENU -> {
-                session.windows.create(wid, winType)
-            }
-            NHWindowType.NHW_TEXT -> {
-                session.windows.create(wid, winType)
-            }
-            NHWindowType.NHW_PERMINVENT -> {
-                // legacyWindows.add(NHWPermInvent(wid, NHWindowType.NHW_PERMINVENT))
-            }
-            else ->{}
-        }
         return wid
     }
-    private fun legacyWindow(wid: Int): NHWindow? =
-        legacyWindows.firstOrNull { it.wid == wid }
-
-    private fun isManagedWindow(wid: Int): Boolean =
-        session.windows.get(wid) != null
-
     private fun displayWindow(wid: Int, blocking: Boolean) {
-        legacyWindow(wid)?.displayWindow(blocking)
-        if (isManagedWindow(wid))
-            session.windows.display(wid, blocking)
+        session.windows.display(wid, blocking)
     }
 
     private fun clearWindow(wid: Int) {
         AppLog.d(TAG, "clearWindow(wid:$wid)")
-        legacyWindow(wid)?.clearWindow()
-        if (isManagedWindow(wid))
-            session.windows.clear(wid)
+        session.windows.clear(wid)
     }
 
     private fun destroyWindow(wid: Int) {
         AppLog.d(TAG, "destroyWindow(wid:$wid)")
-        legacyWindow(wid)?.let { window ->
-            window.destroyWindow()
-            legacyWindows.remove(window)
-        }
-        if (isManagedWindow(wid))
-            session.windows.destroy(wid)
+        session.windows.destroy(wid)
     }
     fun curs(wid:Int, x:Int, y:Int) {
-        legacyWindow(wid)?.curs(x, y)
+        session.windows.mapWindow(wid)?.setCursor(x, y)
     }
 
     fun clipAround(cx:Int, cy:Int, ux:Int, uy:Int) {
-        getWMap().clipAround(cx, cy, ux, uy)
+        session.windows.mapWindow?.setPlayer(ux, uy)
     }
     fun putString(wid: Int, attr: Int, msg: String, color: Int) {
         try {
-            legacyWindow(wid)?.putString(attr, msg, color)
-            if (isManagedWindow(wid)) {
-                session.windows.appendLine(
-                    wid, msg, attr, color,
-                    command.lastConsumedCommand
-                )
-            }
+            session.windows.appendLine(
+                wid, msg, attr, color,
+                command.lastConsumedCommand
+            )
         }catch (e:Exception) {
             runOnUi { _, context ->
                 Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
@@ -185,7 +145,9 @@ class NetHack(
     }
 
     private fun printTile(wid: Int, x: Int, y: Int, tile: Int, ch: Int, col: Int, special: Int) {
-        (getWindow(wid) as NHWMap).printTile(x, y, tile, ch, col, special)
+        session.windows.mapWindow(wid)?.putTile(
+            x, y, tile, ch, col, special
+        )
     }
     private fun rawPrint(attr: Int, msg: String) {
         AppLog.w(TAG, "raw print: $msg")
@@ -331,26 +293,6 @@ class NetHack(
     fun soundVerbal(text:String, gender:Int, tone:Int, vol:Int, moreInfo:Int) {
         sound.soundVerbal(text, gender, tone, vol, moreInfo)
     }
-
-    private fun getWindow(wid:Int): NHWindow {
-        for (window in legacyWindows)
-            if(window.wid == wid)
-                return window
-        throw RuntimeException("no window found for wid: $wid")
-    }
-
-
-
-
-
-     private fun getWMap(): NHWMap {
-        for (window in legacyWindows) {
-            if(window is NHWMap)
-                return window
-        }
-         throw RuntimeException("no map window found")
-    }
-
 
     fun runOnUi(runUi: ((binding:ActivityNethackBinding, context:Activity) -> Unit)) {
         handler.post {

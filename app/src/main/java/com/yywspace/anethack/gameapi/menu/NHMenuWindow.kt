@@ -1,6 +1,6 @@
 package com.yywspace.anethack.gameapi.menu
 
-import com.yywspace.anethack.gameapi.GameWindow
+import com.yywspace.anethack.gameapi.NHWindow
 import com.yywspace.anethack.gameapi.NHWindowType
 import com.yywspace.anethack.gameapi.text.NHTextLine
 
@@ -9,7 +9,7 @@ import com.yywspace.anethack.gameapi.text.NHTextLine
  *
  * native 的 start/add/end 先写入 [menu]，select 时再交给 UI。
  */
-class NHMenuWindow(wid: Int) : GameWindow(wid, NHWindowType.NHW_MENU) {
+class NHMenuWindow(wid: Int) : NHWindow(wid, NHWindowType.NHW_MENU) {
     val menu = NHMenuData()
 
     fun start(behavior: Long) {

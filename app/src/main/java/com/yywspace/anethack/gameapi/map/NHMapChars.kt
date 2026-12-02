@@ -1,68 +1,11 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameapi.map
 
-import com.yywspace.anethack.gameapi.NHWindowType
+/** CP437 字节到 Unicode 字符的映射。 */
+object NHMapChars {
+    fun fromCode(code: Int): Char =
+        CP437_UNICODE[code and 0xff]
 
-import com.yywspace.anethack.NetHack
-import com.yywspace.anethack.entity.NHColor
-import com.yywspace.anethack.gameview.map.NHMapView
-import com.yywspace.anethack.gameview.map.NHMapWorld
-
-class NHWMap (wid: Int, type:NHWindowType, val nh: NetHack) : NHWindow(wid, type) {
-    private var mapView: NHMapView = nh.binding.mapView
-
-    val world = NHMapWorld()
-
-    init {
-        mapView.initMap(nh, this)
-        nh.binding.minimapView.bind(world)
-    }
-
-
-    @Suppress("UNUSED_PARAMETER") // cx/cy 是 native cliparound 坐标；Android 只取玩家 ux/uy
-    fun clipAround(cx: Int, cy: Int, ux: Int, uy: Int) {
-        world.setPlayer(ux, uy)
-    }
-
-    override fun curs(x: Int, y: Int) {
-        world.setPendingCursor(x, y)
-    }
-
-    override fun displayWindow(blocking: Boolean) {
-        val frame = world.buildFrame()
-        if (frame != null)
-            mapView.enqueueFrame(frame)
-    }
-
-    override fun clearWindow() {
-        world.clear()
-        world.clearTiles()
-        mapView.enqueueClear()
-        nh.binding.minimapView.refresh()
-    }
-
-    override fun destroyWindow() {
-        // WIN_MAP is only destroyed at game end; no map redraw follows.
-    }
-
-    override fun putString(attr: Int, msg: String, color: Int) {
-
-    }
-
-    fun printTile(x: Int, y: Int, tile: Int, ch: Int, col: Int, special: Int) {
-        val mapTile = NHMapWorld.Tile()
-        mapTile.x = x
-        mapTile.y = y
-        mapTile.glyph = tile
-        mapTile.ch = CP437_UNICODE[ch and 0xff]
-        mapTile.color = NHColor.fromInt(col)
-        mapTile.overlay = special
-        // 只入队数据：printTile 是一批更新的中间过程（4-5 个格子逐格到达），
-        // 全部更新完后才调用 displayWindow，由 displayWindow 统一触发界面更新
-        world.addPendingTile(mapTile)
-    }
-
-    companion object {
-        private val CP437_UNICODE = charArrayOf(
+    private val CP437_UNICODE = charArrayOf(
             0x00A0.toChar(), 0x263A.toChar(), 0x263B.toChar(), 0x2665.toChar(), 0x2666.toChar(), 0x2663.toChar(), 0x2660.toChar(), 0x2022.toChar(),
             0x25D8.toChar(), 0x25CB.toChar(), 0x25D9.toChar(), 0x2660.toChar(), 0x2661.toChar(), 0x266A.toChar(), 0x266B.toChar(), 0x2609.toChar(),
             0x25BA.toChar(), 0x25C4.toChar(), 0x2195.toChar(), 0x203C.toChar(), 0x00B6.toChar(), 0x00A7.toChar(), 0x25AC.toChar(), 0x2607.toChar(),
@@ -95,6 +38,5 @@ class NHWMap (wid: Int, type:NHWindowType, val nh: NetHack) : NHWindow(wid, type
             0x03A6.toChar(), 0x0398.toChar(), 0x03A9.toChar(), 0x03B4.toChar(), 0x221E.toChar(), 0x03C6.toChar(), 0x25A0.toChar(), 0x002B.toChar(),
             0x2261.toChar(), 0x00B1.toChar(), 0x2265.toChar(), 0x2264.toChar(), 0x2320.toChar(), 0x2321.toChar(), 0x00F7.toChar(), 0x2248.toChar(),
             0x00B0.toChar(), 0x2219.toChar(), 0x00B7.toChar(), 0x221A.toChar(), 0x207F.toChar(), 0x00B2.toChar(), 0x25A0.toChar(), 0x00A0.toChar()
-        )
-    }
+    )
 }

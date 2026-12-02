@@ -16,13 +16,15 @@ import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.command.NHKeyCommand
 import com.yywspace.anethack.command.NHPosCommand
 import com.yywspace.anethack.command.NHPosCommand.PosMod
+import com.yywspace.anethack.gameapi.NHMovementMode
+import com.yywspace.anethack.gameapi.map.NHMapFrame
+import com.yywspace.anethack.gameapi.map.NHMapStore
+import com.yywspace.anethack.gameapi.map.NHMapTile
 import com.yywspace.anethack.gameview.map.indicator.NHMapIndicatorController
 import com.yywspace.anethack.gameview.map.operation.NHMapCenter
 import com.yywspace.anethack.gameview.map.operation.NHMapOperation
 import com.yywspace.anethack.gameview.map.operation.NHMapScale
 import com.yywspace.anethack.gameview.map.operation.NHMapTransform
-import com.yywspace.anethack.gameapi.NHMovementMode
-import com.yywspace.anethack.window.NHWMap
 import java.util.concurrent.CountDownLatch
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -52,7 +54,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
     private val renderLoop by lazy { NHMapRenderLoop() }
 
     private lateinit var nh: NetHack
-    private lateinit var world: NHMapWorld
+    private lateinit var store: NHMapStore
     /** 地图四周被覆盖的像素（状态、消息、键盘等），由 Activity 计算后传入 */
     private val safeInsets: Rect = Rect()
 
@@ -88,7 +90,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         }
     }
 
-    fun enqueueFrame(frame: MapFrame) {
+    fun enqueueFrame(frame: NHMapFrame) {
         renderLoop.post { drawFrame(frame) }
     }
 
@@ -115,7 +117,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
                 nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
             },
             onRun = { x, y ->
-                val tileBorder = getTileBorder(world.curse.x, world.curse.y)
+                val tileBorder = getTileBorder(store.curse.x, store.curse.y)
                 val direction = getMoveDirection(
                     PointF(tileBorder.centerX(), tileBorder.centerY()),
                     PointF(x, y)
@@ -135,7 +137,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         if (indicatorController.onIndicatorClick(e))
             return
         lastTouchTile = getTileLocation(e.x, e.y).also { point ->
-            val origin = getTileBorder(world.curse.x, world.curse.y)
+            val origin = getTileBorder(store.curse.x, store.curse.y)
             val direction = getMoveDirection(
                 PointF(origin.centerX(), origin.centerY()),
                 PointF(e.x, e.y)
@@ -144,7 +146,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
             if (nh.session.movementMode == NHMovementMode.TRAVEL) {
                 travelTo(point)
             } else {
-                val curseBorder = getTileBorder(world.curse.x, world.curse.y)
+                val curseBorder = getTileBorder(store.curse.x, store.curse.y)
                 val moveDirection = getMoveDirection(
                     PointF(curseBorder.centerX(), curseBorder.centerY()),
                     PointF(e.x, e.y)
@@ -159,8 +161,8 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         if (indicatorController.onIndicatorLongPress(e))
             return
         lastTouchTile = getTileLocation(e.x, e.y).also { point ->
-            val dx = abs(world.curse.x - point.x)
-            val dy = abs(world.curse.y - point.y)
+            val dx = abs(store.curse.x - point.x)
+            val dy = abs(store.curse.y - point.y)
             val isSelf = dx == 0 && dy == 0
             val isAdjacent = dx <= 1 && dy <= 1 && !isSelf
 
@@ -173,7 +175,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
                     val border = getTileBorder(point.x, point.y)
                     showPopupWindow(border.centerX(), border.centerY())
                 }
-                world.getTile(point.x, point.y).isLookTarget ->
+                store.getTile(point.x, point.y).isLookTarget ->
                     // 相邻普通怪物/物品：直接 Look
                     nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
                 else ->
@@ -211,9 +213,9 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         this.keepScreenOn = true
     }
 
-    fun initMap(nh: NetHack, map: NHWMap) {
+    fun initMap(nh: NetHack, store: NHMapStore) {
         this.nh = nh
-        this.world = map.world
+        this.store = store
         renderer = NHMapRenderer(nh)
         overlayRenderer = NHMapOverlayRenderer(nh, renderer, animations)
         // View 已经布局完成时立即初始化；否则等 onSizeChanged 第一次拿到尺寸
@@ -233,13 +235,13 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
 
     private fun initMapParam() {
         nh.tileSet.updateTileSet()
-        renderer.initialize(world, coordinates)
+        renderer.initialize(store, coordinates)
         camera.setZoom(
             measuredWidth.toFloat() /
-                    (world.height * coordinates.baseTileHeight).coerceAtLeast(1f)
+                    (store.height * coordinates.baseTileHeight).coerceAtLeast(1f)
         )
-        camera.centerOn(world.curse.x.toFloat(), world.curse.y.toFloat())
-        metrics.setViewport(measuredWidth, measuredHeight, world.width, world.height)
+        camera.centerOn(store.curse.x.toFloat(), store.curse.y.toFloat())
+        metrics.setViewport(measuredWidth, measuredHeight, store.width, store.height)
         coordinates.updateFromCamera(camera)
         // 重建 bitmap 后必须全量绘制，并在首帧重新居中
         renderer.markDirty()
@@ -247,14 +249,14 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
     }
 
     private fun initIndicators() {
-        indicatorController = NHMapIndicatorController(this, nh, world)
+        indicatorController = NHMapIndicatorController(this, nh, store)
         indicatorController.setOnIndicatorClickListener(object :NHMapIndicatorController.OnIndicatorClickListener{
-            override fun onIndicatorClick(e: PointF, tile: NHMapWorld.Tile) {
+            override fun onIndicatorClick(e: PointF, tile: NHMapTile) {
                 // 点指示符：和整图弹窗选格共用同一套聚焦逻辑。
                 focusTile(tile.x, tile.y)
             }
 
-            override fun onIndicatorLongPress(e: PointF, tile: NHMapWorld.Tile) {
+            override fun onIndicatorLongPress(e: PointF, tile: NHMapTile) {
 
             }
 
@@ -264,7 +266,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
     /** 角色是否还在 deadZonePercent 死区内（跟随模式下就不该把点击当成 travel） */
     private fun playerInDeadZone(deadZonePercent: Int): Boolean =
         camera.tileInDeadZone(
-            getTileBorder(world.curse.x, world.curse.y),
+            getTileBorder(store.curse.x, store.curse.y),
             safeBounds(),
             deadZonePercent
         )
@@ -366,7 +368,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
     private fun getMoveDirection(base:PointF, target:PointF): Direction {
         val offset = target.minus(base)
         val angle = Math.toDegrees(atan2(offset.x, offset.y).toDouble()) + 180
-        val playerBorder = getTileBorder(world.curse.x, world.curse.y)
+        val playerBorder = getTileBorder(store.curse.x, store.curse.y)
         if (playerBorder.contains(target.x, target.y)) {
             return Direction.CENTER
         }
@@ -423,14 +425,14 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
 
     fun centerPlayerInScreen() {
         if (mapInit)
-            enqueueOperation(NHMapCenter(world.curse.x, world.curse.y))
+            enqueueOperation(NHMapCenter(store.curse.x, store.curse.y))
     }
 
     /** 人物是否已经显示在屏幕里（用于 travel 前决定要不要居中） */
     private fun playerOnScreen(width:Int = measuredWidth, height:Int = measuredHeight): Boolean {
-        if (!mapInit || world.curse.x < 0 || world.curse.y < 0)
+        if (!mapInit || store.curse.x < 0 || store.curse.y < 0)
             return true
-        val tb = getTileBorder(world.curse.x, world.curse.y)
+        val tb = getTileBorder(store.curse.x, store.curse.y)
         return tb.right > 0 && tb.left < width && tb.bottom > 0 && tb.top < height
     }
 
@@ -439,7 +441,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         if (!playerOnScreen())
             centerPlayerInScreen()
         nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_1))
-        if (point.x in 1 until world.width && point.y in 1 until world.height)
+        if (point.x in 1 until store.width && point.y in 1 until store.height)
             lastTravelTile = Pair(nh.session.status.dungeonLevel.realText, point)
         travelArmed = false
         // travel 已经发出，地图平移带来的"点即 travel"意图用完就清掉，回到 walk
@@ -465,7 +467,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
      */
     private fun transformMapWithMove(
         deadZonePercent: Int,
-        curse: Point = world.curse
+        curse: Point = store.curse
     ) {
         if (curse.x < 0 || curse.y < 0) return
         val tb = getTileBorder(curse.x, curse.y)
@@ -491,7 +493,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         if (dx == 0f && dy == 0f) return
         // 每次点击只保留最新箭头
         animations.playExclusive(NHMoveArrow(
-            player = { world.curse },
+            player = { store.curse },
             color = { nh.session.status.hitPoints.argbColor() },
             dx = dx,
             dy = dy
@@ -542,7 +544,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
     override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {
         if (::renderer.isInitialized) renderer.markDirty()
         if (mapInit) {
-            metrics.setViewport(width, height, world.width, world.height)
+            metrics.setViewport(width, height, store.width, store.height)
             coordinates.updateFromCamera(camera)
         }
         requestRedraw()
@@ -564,13 +566,18 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
             is NHMapScale -> scaleMap(op.scale, op.cx, op.cy)
             is NHMapCenter -> {
                 centerView(op.x, op.y)
-                lastFollowCursor = Point(world.curse)
+                lastFollowCursor = Point(store.curse)
             }
         }
     }
 
-    private fun drawFrame(frame: MapFrame) {
-        if (!isAvailable || !mapInit) return
+    private fun drawFrame(frame: NHMapFrame) {
+        // 帧已经由 buildFrame 从 pending 取走；即使 View 还没 ready 也要落盘，
+        // 否则初始地图帧会永久丢失，表现为刚进地图黑屏、移动后才出现。
+        if (!isAvailable || !mapInit) {
+            store.applyFrame(frame)
+            return
+        }
 
         val canvas = lockCanvas() ?: return
         try {
@@ -600,7 +607,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
             }
             updateMovementMode()
 
-            renderer.drawFrame(canvas, world, coordinates, frame)
+            renderer.drawFrame(canvas, store, coordinates, frame)
             drawOverlays(canvas, renderCurse)
             lastCurse = Point(renderCurse)
         } finally {
@@ -620,7 +627,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
                     playerCentered = true
                 }
             }
-            renderer.redraw(canvas, world, coordinates)
+            renderer.redraw(canvas, store, coordinates)
             drawOverlays(canvas, lastCurse)
         } finally {
             unlockCanvasAndPost(canvas)
@@ -628,7 +635,8 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
     }
 
     private fun clearMap() {
-        world.clearTiles()
+        // store 的清理已经在 NHMapWindow.clear() 的游戏线程完成，
+        // 这里只重置视图状态，避免异步 clear 清掉刚送来的新帧。
         playerCentered = false
         renderer.markDirty()
         travelArmed = false
@@ -639,7 +647,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
     private fun drawOverlays(canvas: Canvas?, drawCurse: Point) {
         canvas ?: return
         overlayRenderer.draw(
-            canvas, world, coordinates, drawCurse, lastTouchTile,
+            canvas, store, coordinates, drawCurse, lastTouchTile,
             indicatorController, camera.zoom
         )
     }

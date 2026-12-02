@@ -1,13 +1,14 @@
 package com.yywspace.anethack.gameview.map.indicator
 
 import android.graphics.Canvas
+import com.yywspace.anethack.gameapi.map.NHMapTile
+import com.yywspace.anethack.gameapi.map.NHMapStore
 import android.graphics.PointF
 import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.gameview.map.NHMapView
-import com.yywspace.anethack.gameview.map.NHMapWorld
 import kotlin.math.sqrt
 
-class NHMapIndicatorController(private val mapView: NHMapView, val nh:NetHack, val world: NHMapWorld) {
+class NHMapIndicatorController(private val mapView: NHMapView, val nh:NetHack, val store: NHMapStore) {
     private var indicatorList = mutableListOf<NHMapIndicator>()
     private var onIndicatorClickListener: OnIndicatorClickListener? = null
     fun drawIndicators(canvas:Canvas?) {
@@ -69,7 +70,7 @@ class NHMapIndicatorController(private val mapView: NHMapView, val nh:NetHack, v
     private fun buildIndicators() {
         val tmpIndicators = mutableListOf<NHMapIndicator>()
         nh.prefs.indicatorSymbols?.toCharArray()?.toSet()?.forEach { symbol ->
-            world.getTileList(symbol).forEach {
+            store.getTileList(symbol).forEach {
                 tmpIndicators.add(NHMapIndicator(mapView, nh, it))
             }
         }
@@ -77,13 +78,13 @@ class NHMapIndicatorController(private val mapView: NHMapView, val nh:NetHack, v
             mapView.lastTravelTile?.apply {
                 // 只显示对应楼层LastTravelIndicator
                 if (nh.session.status.dungeonLevel.realText == first) {
-                    val tile = world.getTile(second.x, second.y)
+                    val tile = store.getTile(second.x, second.y)
                     tmpIndicators.add(NHMapIndicator(mapView, nh, tile))
                 }
             }
         }
-        if (world.player.x > 0 && world.player.y > 0) {
-            val tile = world.getTile(world.player.x, world.player.y)
+        if (store.player.x > 0 && store.player.y > 0) {
+            val tile = store.getTile(store.player.x, store.player.y)
             // 地图帧还没应用时 Tile 可能还是空的 (-1,-1,-1)
             if (tile.glyph >= 0)
                 tmpIndicators.add(NHMapIndicator(mapView, nh, tile))
@@ -120,8 +121,8 @@ class NHMapIndicatorController(private val mapView: NHMapView, val nh:NetHack, v
     }
 
     interface OnIndicatorClickListener {
-        fun onIndicatorClick(e: PointF, tile: NHMapWorld.Tile)
-        fun onIndicatorLongPress(e: PointF, tile: NHMapWorld.Tile)
+        fun onIndicatorClick(e: PointF, tile: NHMapTile)
+        fun onIndicatorLongPress(e: PointF, tile: NHMapTile)
 
     }
 }

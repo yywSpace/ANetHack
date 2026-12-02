@@ -1,6 +1,8 @@
 package com.yywspace.anethack.gameview.map
 
 import android.graphics.Bitmap
+import com.yywspace.anethack.gameapi.map.NHMapFrame
+import com.yywspace.anethack.gameapi.map.NHMapStore
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -48,12 +50,12 @@ class NHMapRenderer(
      *
      * 会测量基础 tile 尺寸并写回 coordinates，再分配离屏 bitmap。
      */
-    fun initialize(world: NHMapWorld, coordinates: NHMapCoordinates) {
+    fun initialize(store: NHMapStore, coordinates: NHMapCoordinates) {
         coordinates.setBaseTileSize(measureBaseTileWidth(), measureBaseTileHeight())
         // 重建离屏缓冲
         mapBitmap = createBitmap(
-            (world.width * coordinates.baseTileWidth).toInt(),
-            (world.height * coordinates.baseTileHeight).toInt()
+            (store.width * coordinates.baseTileWidth).toInt(),
+            (store.height * coordinates.baseTileHeight).toInt()
         ).also { mapCanvas = Canvas(it) }
         mapBitmap?.eraseColor(Color.BLACK)
         contentDirty = true
@@ -61,20 +63,18 @@ class NHMapRenderer(
 
     fun drawFrame(
         canvas: Canvas,
-        world: NHMapWorld,
+        store: NHMapStore,
         coordinates: NHMapCoordinates,
-        frame: MapFrame
+        frame: NHMapFrame
     ) {
-        world.applyFrame(frame)
-        // 数据应用后再刷新小地图，避免读到半帧/旧帧造成闪烁。
-        nh.binding.minimapView.refresh()
+        store.applyFrame(frame)
 
         if (contentDirty) {
-            drawAllToOffscreen(world, coordinates)
+            drawAllToOffscreen(store, coordinates)
             contentDirty = false
         } else frame.tiles.forEach { tile ->
-            if (tile.x in 0 until world.width && tile.y in 0 until world.height) {
-                drawOneToOffscreen(tile.x, tile.y, world, coordinates)
+            if (tile.x in 0 until store.width && tile.y in 0 until store.height) {
+                drawOneToOffscreen(tile.x, tile.y, store, coordinates)
             }
         }
 
@@ -83,9 +83,9 @@ class NHMapRenderer(
     }
 
     /** 不应用新帧，只重画当前离屏地图。 */
-    fun redraw(canvas: Canvas, world: NHMapWorld, coordinates: NHMapCoordinates) {
+    fun redraw(canvas: Canvas, store: NHMapStore, coordinates: NHMapCoordinates) {
         if (contentDirty) {
-            drawAllToOffscreen(world, coordinates)
+            drawAllToOffscreen(store, coordinates)
             contentDirty = false
         }
         canvas.drawColor(Color.BLACK)
@@ -98,9 +98,9 @@ class NHMapRenderer(
         }
     }
 
-    private fun drawOneToOffscreen(x: Int, y: Int, world: NHMapWorld, coordinates: NHMapCoordinates) {
+    private fun drawOneToOffscreen(x: Int, y: Int, store: NHMapStore, coordinates: NHMapCoordinates) {
         val canvas = mapCanvas ?: return
-        val tile = world.getTile(x, y)
+        val tile = store.getTile(x, y)
         val tb = RectF(
             x * coordinates.baseTileWidth, y * coordinates.baseTileHeight,
             (x + 1) * coordinates.baseTileWidth, (y + 1) * coordinates.baseTileHeight
@@ -149,10 +149,10 @@ class NHMapRenderer(
         }
     }
 
-    private fun drawAllToOffscreen(world: NHMapWorld, coordinates: NHMapCoordinates) {
-        for (x in 0 until world.width) {
-            for (y in 0 until world.height) {
-                drawOneToOffscreen(x, y, world, coordinates)
+    private fun drawAllToOffscreen(store: NHMapStore, coordinates: NHMapCoordinates) {
+        for (x in 0 until store.width) {
+            for (y in 0 until store.height) {
+                drawOneToOffscreen(x, y, store, coordinates)
             }
         }
     }

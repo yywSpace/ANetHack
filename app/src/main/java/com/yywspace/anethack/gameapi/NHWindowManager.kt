@@ -7,6 +7,7 @@ import com.yywspace.anethack.gameapi.message.NHMessage
 import com.yywspace.anethack.gameapi.message.NHMessageWindow
 import com.yywspace.anethack.gameapi.status.NHStatusWindow
 import com.yywspace.anethack.gameapi.text.NHTextWindow
+import com.yywspace.anethack.gameapi.map.NHMapWindow
 
 /**
  * 新 API 的窗口管理器。
@@ -14,7 +15,7 @@ import com.yywspace.anethack.gameapi.text.NHTextWindow
  * 消息窗口是单例；其他窗口以后按 wid 加入 map。
  */
 class NHWindowManager {
-    private val windows = HashMap<Int, GameWindow>()
+    private val windows = HashMap<Int, NHWindow>()
 
     val messageWindow: NHMessageWindow?
         get() = windows.values.filterIsInstance<NHMessageWindow>().lastOrNull()
@@ -25,8 +26,11 @@ class NHWindowManager {
     fun menuWindow(wid: Int): NHMenuWindow? =
         windows[wid] as? NHMenuWindow
 
-    fun textWindow(wid: Int): NHTextWindow? =
-        windows[wid] as? NHTextWindow
+    val mapWindow: NHMapWindow?
+        get() = windows.values.filterIsInstance<NHMapWindow>().lastOrNull()
+
+    fun mapWindow(wid: Int): NHMapWindow? =
+        windows[wid] as? NHMapWindow
 
     /** 消息窗口创建后通知 UI，UI 在这里注册消息监听。 */
     var onMessageWindowCreated: ((NHMessageWindow) -> Unit)? = null
@@ -43,6 +47,15 @@ class NHWindowManager {
     /** 菜单窗口 display 时通知 UI，用于属性/Conduct 等文本菜单。 */
     var onMenuWindowDisplayed: ((NHMenuWindow, Boolean) -> Unit)? = null
 
+    /** 地图窗口创建后通知 UI。 */
+    var onMapWindowCreated: ((NHMapWindow) -> Unit)? = null
+
+    /** 地图窗口 display 时通知 UI。 */
+    var onMapWindowDisplayed: ((NHMapWindow, Boolean) -> Unit)? = null
+
+    /** 地图窗口 clear 时通知 UI。 */
+    var onMapWindowCleared: ((NHMapWindow) -> Unit)? = null
+
     /** 文本窗口创建后通知 UI。 */
     var onTextWindowCreated: ((NHTextWindow) -> Unit)? = null
 
@@ -50,16 +63,16 @@ class NHWindowManager {
     var onTextWindowDisplayed: ((NHTextWindow, Boolean) -> Unit)? = null
 
 
-    fun create(wid: Int, type: NHWindowType): GameWindow {
+    fun create(wid: Int, type: NHWindowType): NHWindow {
         val window = when (type) {
             NHWindowType.NHW_MESSAGE -> NHMessageWindow(wid)
             NHWindowType.NHW_STATUS -> NHStatusWindow(wid)
             NHWindowType.NHW_MENU -> NHMenuWindow(wid)
             NHWindowType.NHW_TEXT -> NHTextWindow(wid)
+            NHWindowType.NHW_MAP -> NHMapWindow(wid)
             else -> throw IllegalArgumentException("unsupported window type: $type")
         }
         windows[wid] = window
-        window.create()
         if (window is NHMessageWindow)
             onMessageWindowCreated?.invoke(window)
         if (window is NHStatusWindow)
@@ -68,10 +81,12 @@ class NHWindowManager {
             onMenuWindowCreated?.invoke(window)
         if (window is NHTextWindow)
             onTextWindowCreated?.invoke(window)
+        if (window is NHMapWindow)
+            onMapWindowCreated?.invoke(window)
         return window
     }
 
-    fun get(wid: Int): GameWindow? = windows[wid]
+    fun get(wid: Int): NHWindow? = windows[wid]
 
     fun appendLine(
         wid: Int,
@@ -85,23 +100,27 @@ class NHWindowManager {
             is NHMessageWindow -> window.appendMessage(NHMessage(text, attr, color, source))
             is NHMenuWindow -> window.appendText(text, attr, color)
             is NHTextWindow -> window.append(text, attr, color)
-            else -> window.appendLine(text, attr, color)
+            else -> Unit
         }
     }
 
     fun display(wid: Int, blocking: Boolean) {
         val window = windows[wid] ?: return
-        window.display(blocking)
         if (window is NHMessageWindow)
             onMessageWindowDisplayed?.invoke(window, blocking)
         if (window is NHMenuWindow)
             onMenuWindowDisplayed?.invoke(window, blocking)
         if (window is NHTextWindow)
             onTextWindowDisplayed?.invoke(window, blocking)
+        if (window is NHMapWindow)
+            onMapWindowDisplayed?.invoke(window, blocking)
     }
 
     fun clear(wid: Int) {
-        windows[wid]?.clear()
+        val window = windows[wid] ?: return
+        window.clear()
+        if (window is NHMapWindow)
+            onMapWindowCleared?.invoke(window)
     }
 
     fun destroy(wid: Int) {

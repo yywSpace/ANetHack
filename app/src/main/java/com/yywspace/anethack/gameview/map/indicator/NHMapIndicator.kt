@@ -8,14 +8,14 @@ import android.graphics.PointF
 import android.graphics.Rect
 import android.graphics.RectF
 import com.yywspace.anethack.NetHack
+import com.yywspace.anethack.gameapi.map.NHMapTile
 import com.yywspace.anethack.gameview.map.NHMapView
-import com.yywspace.anethack.gameview.map.NHMapWorld
 import kotlin.math.abs
 
 
 class NHMapIndicator(private val mapView: NHMapView,
                      private val nh:NetHack,
-                     private val tile:NHMapWorld.Tile){
+                     private val tile:NHMapTile){
     var canIndicatorDraw = false
         private set
     private val paint = Paint()
@@ -134,7 +134,7 @@ class NHMapIndicator(private val mapView: NHMapView,
         return x > cx-radius && x < cx+radius && y > cy-radius && y < cy+radius
     }
 
-    fun getTile(): NHMapWorld.Tile {
+    fun getTile(): NHMapTile {
         return tile
     }
 }

@@ -1,6 +1,7 @@
 package com.yywspace.anethack.gameview.map
 
 import android.annotation.SuppressLint
+import com.yywspace.anethack.gameapi.map.NHMapStore
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -25,7 +26,7 @@ class NHMapMinimapView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
-    private var world: NHMapWorld? = null
+    private var store: NHMapStore? = null
     /** true：弹窗里显示整张地图，使用与小地图相同的字符比例。 */
     var fullMap: Boolean = false
     /** 设置里的“显示小地图”；关掉后 bind 也不会再显示。 */
@@ -58,13 +59,13 @@ class NHMapMinimapView @JvmOverloads constructor(
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         if (fullMap) {
-            val worldWidth = world?.width ?: 80
-            val worldHeight = world?.height ?: 21
+            val storeWidth = store?.width ?: 80
+            val storeHeight = store?.height ?: 21
             val cellH = baseHeightPx.toFloat() / VIEW_ROWS
             val cellW = baseCharWidth / baseCharHeight * cellH
             setMeasuredDimension(
-                resolveSize((worldWidth * cellW).roundToInt(), widthMeasureSpec),
-                resolveSize((worldHeight * cellH).roundToInt(), heightMeasureSpec)
+                resolveSize((storeWidth * cellW).roundToInt(), widthMeasureSpec),
+                resolveSize((storeHeight * cellH).roundToInt(), heightMeasureSpec)
             )
             return
         }
@@ -84,8 +85,8 @@ class NHMapMinimapView @JvmOverloads constructor(
     private val baseHeightPx: Int
         get() = (100 * resources.displayMetrics.density).roundToInt()
 
-    fun bind(world: NHMapWorld) {
-        this.world = world
+    fun bind(store: NHMapStore) {
+        this.store = store
         post {
             if (fullMap) isClickable = true
             setOnClickListener {
@@ -106,8 +107,8 @@ class NHMapMinimapView @JvmOverloads constructor(
             lastRawY = event.rawY
         }
         if (fullMap && event.actionMasked == MotionEvent.ACTION_UP) {
-            val w = world?.width ?: 0
-            val h = world?.height ?: 0
+            val w = store?.width ?: 0
+            val h = store?.height ?: 0
             if (w > 0 && h > 0) {
                 val tx = (event.x / width.toFloat() * w).toInt().coerceIn(0, w - 1)
                 val ty = (event.y / height.toFloat() * h).toInt().coerceIn(0, h - 1)
@@ -120,25 +121,25 @@ class NHMapMinimapView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val world = world ?: return
+        val store = store ?: return
 
-        val cols = if (fullMap) world.width else min(VIEW_COLS, world.width)
-        val rows = if (fullMap) world.height else min(VIEW_ROWS, world.height)
+        val cols = if (fullMap) store.width else min(VIEW_COLS, store.width)
+        val rows = if (fullMap) store.height else min(VIEW_ROWS, store.height)
         if (cols <= 0 || rows <= 0)
             return
-        val startX = if (fullMap) 0 else world.player.x - cols / 2
-        val startY = if (fullMap) 0 else world.player.y - rows / 2
+        val startX = if (fullMap) 0 else store.player.x - cols / 2
+        val startY = if (fullMap) 0 else store.player.y - rows / 2
         val cellW = width.toFloat() / cols
         val cellH = height.toFloat() / rows
         if (cellW <= 0f || cellH <= 0f)
             return
 
-        drawAscii(canvas, world, startX, startY, cols, rows, cellW, cellH)
+        drawAscii(canvas, store, startX, startY, cols, rows, cellW, cellH)
     }
 
     private fun drawAscii(
         canvas: Canvas,
-        world: NHMapWorld,
+        store: NHMapStore,
         startX: Int,
         startY: Int,
         cols: Int,
@@ -155,9 +156,9 @@ class NHMapMinimapView @JvmOverloads constructor(
             for (vx in 0 until cols) {
                 val x = startX + vx
                 val y = startY + vy
-                if (x !in 0 until world.width || y !in 0 until world.height)
+                if (x !in 0 until store.width || y !in 0 until store.height)
                     continue
-                val tile = world.getTile(x, y)
+                val tile = store.getTile(x, y)
                 if (tile.glyph < 0 || tile.overlay and NHTileSet.MG_UNEXPL != 0)
                     continue
                 val ch = tile.ch

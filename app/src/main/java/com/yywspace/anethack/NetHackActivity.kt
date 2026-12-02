@@ -53,6 +53,7 @@ class NetHackActivity : AppCompatActivity() {
         initStatusWindow()
         initMenuWindow()
         initTextWindow()
+        initMapWindow()
         AppTheme.applyGameBars(this, nethack.prefs.immersiveMode)
         priceIDialog = NHPriceIDialog(this, nethack)
         nethack.priceIDialog = priceIDialog
@@ -114,6 +115,29 @@ class NetHackActivity : AppCompatActivity() {
                     ),
                     blocking
                 ) { nethack.command.sendCommand(NHKeyCommand(27.toChar())) }
+            }
+        }
+    }
+
+    private fun initMapWindow() {
+        nethack.session.windows.onMapWindowCreated = { window ->
+            runOnUiThread {
+                binding.mapView.initMap(nethack, window.store)
+                binding.minimapView.bind(window.store)
+            }
+        }
+        nethack.session.windows.onMapWindowDisplayed = onDisplay@{ window, _ ->
+            runOnUiThread {
+                val frame = window.store.buildFrame() ?: return@runOnUiThread
+                window.store.applyFrame(frame)
+                binding.mapView.enqueueFrame(frame)
+                binding.minimapView.refresh()
+            }
+        }
+        nethack.session.windows.onMapWindowCleared = {
+            runOnUiThread {
+                binding.mapView.enqueueClear()
+                binding.minimapView.refresh()
             }
         }
     }
@@ -226,10 +250,10 @@ class NetHackActivity : AppCompatActivity() {
 
     /** 长按小地图：按小地图相同的字符比例显示整张地图。 */
     private fun showFullMapDialog() {
-        val world = nethack.mapWorld ?: return
+        val store = nethack.mapStore ?: return
         NHMapDialog(
             context = this,
-            world = world,
+            store = store,
             immersive = nethack.prefs.immersiveMode
         ) { x, y ->
             nethack.binding.mapView.focusTile(x, y)

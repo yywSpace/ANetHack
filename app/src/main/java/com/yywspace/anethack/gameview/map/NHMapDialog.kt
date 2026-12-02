@@ -1,6 +1,7 @@
 package com.yywspace.anethack.gameview.map
 
 import android.content.Context
+import com.yywspace.anethack.gameapi.map.NHMapStore
 import android.graphics.Color
 import android.widget.HorizontalScrollView
 import androidx.core.graphics.drawable.toDrawable
@@ -15,14 +16,14 @@ import com.yywspace.anethack.window.NHDialogButton
  */
 class NHMapDialog(
     private val context: Context,
-    private val world: NHMapWorld,
+    private val store: NHMapStore,
     private val immersive: Boolean,
     private val onTileSelected: (Int, Int) -> Unit
 ) {
     fun show() {
         val map = NHMapMinimapView(context).apply {
             fullMap = true
-            bind(world)
+            bind(store)
         }
         val scroll = HorizontalScrollView(context).apply {
             isFillViewport = false
@@ -45,8 +46,8 @@ class NHMapDialog(
         dialog.window?.setBackgroundDrawable(Color.BLACK.toDrawable())
         // 打开后把玩家所在列滚到视口中央。
         scroll.post {
-            val cellW = map.width.toFloat() / world.width.coerceAtLeast(1)
-            val target = (world.player.x + 0.5f) * cellW - scroll.width / 2f
+            val cellW = map.width.toFloat() / store.width.coerceAtLeast(1)
+            val target = (store.player.x + 0.5f) * cellW - scroll.width / 2f
             val maxScroll = (map.width - scroll.width).coerceAtLeast(0)
             scroll.scrollTo(target.toInt().coerceIn(0, maxScroll), 0)
         }
