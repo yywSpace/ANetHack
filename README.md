@@ -151,6 +151,7 @@ testing a rebuilt `nhdat` with the same versionCode, clear the app data or bump
 - Android SDK 34
 - Android NDK 28.2.13676358
 - CMake 3.22.1
+- Git, used to detect the core branch for package naming
 - MSYS2 with `mingw32-make` and `gcc`, installed at
   `D:/MySoftware/mysys64` or pointed to by `MSYS2_ROOT`
 - Initialized `app/src/main/cpp/Lua/lua` submodule
@@ -165,19 +166,31 @@ cd ANetHack
 git submodule update --init app/src/main/cpp/NetHack app/src/main/cpp/Lua
 ```
 
-For the Chinese build, select the combined core branch:
+For the Chinese build, select the combined core branch and build normally:
 
 ```text
 git -C app/src/main/cpp/NetHack switch NetHack-5.0-and-cn
 ```
 
+```powershell
+.\gradlew.bat :app:assembleDebug
+```
+
+The package name follows the checked-out core branch:
+
+```text
+NetHack-5.0-and-cn -> com.yywspace.anethack.cn
+other branches     -> com.yywspace.anethack
+```
+
+Both versions use the `ANetHack` label and can be installed side by side. 
 If MSYS2 is not installed at the default path, point the build at it:
 
 ```powershell
 $env:MSYS2_ROOT = "D:\path\to\msys64"
 ```
 
-Build the debug APK:
+Build the English debug APK:
 
 ```powershell
 .\gradlew.bat :app:assembleDebug
@@ -194,7 +207,8 @@ core checkout. To run only that step:
 The APK is written to:
 
 ```text
-app/build/outputs/apk/debug/ANetHack-5.0.0-app3.4.0.apk
+English: app/build/outputs/apk/debug/ANetHack-5.0.0-app3.4.0.apk
+Chinese: app/build/outputs/apk/debug/ANetHack-5.0.0-app3.4.0-cn.apk
 ```
 
 Install it on a connected device with:
@@ -203,5 +217,8 @@ Install it on a connected device with:
 adb install -r -t app/build/outputs/apk/debug/ANetHack-5.0.0-app3.4.0.apk
 ```
 
+Use the `-cn` filename for the Chinese package.
+
 Use `:app:assembleMinified` or `:app:assembleRelease` for the other variants.
+The Chinese variant is also selected automatically from the core branch for `assembleMinified` and `assembleRelease`.
 

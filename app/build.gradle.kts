@@ -6,12 +6,18 @@ plugins {
     id("com.android.application")
 }
 
+val netHackDir = layout.projectDirectory.dir("src/main/cpp/NetHack")
+val coreBranch = providers.exec {
+    commandLine("git", "-C", netHackDir.asFile.absolutePath, "rev-parse", "--abbrev-ref", "HEAD")
+}.standardOutput.asText.get().trim()
+val isCn = coreBranch == "NetHack-5.0-and-cn"
+
 android {
     namespace = "com.yywspace.anethack"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.yywspace.anethack"
+        applicationId = if (isCn) "com.yywspace.anethack.cn" else "com.yywspace.anethack"
         minSdk = 29
         targetSdk = 34
         versionCode = 11
@@ -19,6 +25,7 @@ android {
         versionName = "5.0.0-app3.4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("boolean", "IS_CN_CORE", isCn.toString())
     }
 
     buildTypes {
@@ -54,6 +61,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
     ndkVersion = "28.2.13676358"
 }
@@ -70,7 +78,9 @@ val appVersionName = android.defaultConfig.versionName
 androidComponents {
     onVariants { variant ->
         variant.outputs.forEach { output ->
-            output.outputFileName.set("ANetHack-$appVersionName.apk")
+            output.outputFileName.set(
+                "ANetHack-$appVersionName${if (isCn) "-cn" else ""}.apk"
+            )
         }
     }
 }
@@ -93,7 +103,6 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 }
 
-val netHackDir = layout.projectDirectory.dir("src/main/cpp/NetHack")
 val netHackAssetsDir = layout.projectDirectory.dir("src/main/assets/nethackdir")
 
 val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
