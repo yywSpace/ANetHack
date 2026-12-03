@@ -37,7 +37,7 @@ set(NETHACK_SRC
         "NetHack/sys/share/ioctl.c"
         "NetHack/sys/share/unixtty.c"
         "NetHack/sys/unix/unixres.c"
-        "generated/tile.c"
+        "tile.c"
 )
 
 add_library(${CMAKE_PROJECT_NAME} SHARED ${NETHACK_SRC})

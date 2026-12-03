@@ -105,7 +105,7 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
     outputs.file(netHackAssetsDir.file("nhdat"))
     outputs.file(netHackAssetsDir.file("symbols"))
     outputs.file(netHackAssetsDir.file("license"))
-    outputs.file(layout.projectDirectory.file("src/main/cpp/generated/tile.c"))
+    outputs.file(layout.projectDirectory.file("src/main/cpp/tile.c"))
     outputs.file(layout.projectDirectory.file("src/main/assets/tiles/default_tiles_16x16.png"))
 
     val core = netHackDir.asFile
@@ -162,9 +162,11 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
             overwrite = true
         )
         // tilemap writes into core src/, which CMake also globs; move it out.
+        val tileArchive = layout.projectDirectory.file("src/main/cpp/tile.c").asFile
+        tileArchive.parentFile.mkdirs()
         Files.move(
             core.resolve("src/tile.c").toPath(),
-            layout.projectDirectory.file("src/main/cpp/generated/tile.c").asFile.toPath(),
+            tileArchive.toPath(),
             StandardCopyOption.REPLACE_EXISTING
         )
         val tiles = ImageIO.read(core.resolve("win/win32/tiles.bmp"))
