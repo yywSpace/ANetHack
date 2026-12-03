@@ -24,6 +24,13 @@ class NHMenuData {
         this.behavior = behavior
     }
 
+    fun clear() {
+        title = ""
+        behavior = -1
+        items.clear()
+        text.clear()
+    }
+
     fun add(item: NHMenuEntry) {
         items.add(item)
     }

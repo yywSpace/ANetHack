@@ -28,6 +28,10 @@ class NHMenuWindow(wid: Int) : NHWindow(wid, NHWindowType.NHW_MENU) {
         menu.addText(NHTextLine(text, attr, color))
     }
 
+    override fun clear() {
+        menu.clear()
+    }
+
     /** UI 注册菜单选择请求。 */
     var onMenuRequest: ((NHMenuRequest) -> Unit)? = null
 
@@ -37,7 +41,10 @@ class NHMenuWindow(wid: Int) : NHWindow(wid, NHWindowType.NHW_MENU) {
         val handler = onMenuRequest ?: return LongArray(0)
         val request = NHMenuRequest(menu, how)
         handler(request)
-        return request.await()
+        val result = request.await()
+        // 菜单结束后清空数据，常驻菜单窗口下次 start/add 才不会累积旧条目。
+        clear()
+        return result
     }
 
 }
