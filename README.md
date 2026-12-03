@@ -7,6 +7,7 @@ connects to the NetHack C core through JNI.
 
 - https://github.com/gurrhack/NetHack-Android
 - https://github.com/NetHack/NetHack
+- https://github.com/StackC00ki3/Nethack-cn
 
 ## Features
 
