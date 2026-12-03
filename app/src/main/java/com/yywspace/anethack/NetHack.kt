@@ -100,7 +100,6 @@ class NetHack(
     private external fun runNetHack(path: String): Int
 
     private fun createWindow(type: Int): Int {
-        AppLog.d(TAG, "createWindow(type:$type)")
         val winType = NHWindowType.fromInt(type)
         val wid = nextWinId++
         if (winType != NHWindowType.NHW_PERMINVENT)
@@ -112,12 +111,10 @@ class NetHack(
     }
 
     private fun clearWindow(wid: Int) {
-        AppLog.d(TAG, "clearWindow(wid:$wid)")
         session.windows.clear(wid)
     }
 
     private fun destroyWindow(wid: Int) {
-        AppLog.d(TAG, "destroyWindow(wid:$wid)")
         session.windows.destroy(wid)
     }
     fun curs(wid:Int, x:Int, y:Int) {

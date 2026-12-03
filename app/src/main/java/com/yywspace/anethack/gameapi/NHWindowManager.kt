@@ -8,6 +8,7 @@ import com.yywspace.anethack.gameapi.message.NHMessageWindow
 import com.yywspace.anethack.gameapi.status.NHStatusWindow
 import com.yywspace.anethack.gameapi.text.NHTextWindow
 import com.yywspace.anethack.gameapi.map.NHMapWindow
+import com.yywspace.anethack.log.AppLog
 
 /**
  * 新 API 的窗口管理器。
@@ -73,6 +74,7 @@ class NHWindowManager {
             else -> throw IllegalArgumentException("unsupported window type: $type")
         }
         windows[wid] = window
+        AppLog.d("NHWindow", "create wid=$wid type=${window.type.name}")
         if (window is NHMessageWindow)
             onMessageWindowCreated?.invoke(window)
         if (window is NHStatusWindow)
@@ -106,6 +108,7 @@ class NHWindowManager {
 
     fun display(wid: Int, blocking: Boolean) {
         val window = windows[wid] ?: return
+        AppLog.d("NHWindow", "display wid=$wid type=${window.type.name} blocking=$blocking")
         if (window is NHMessageWindow)
             onMessageWindowDisplayed?.invoke(window, blocking)
         if (window is NHMenuWindow)
@@ -118,6 +121,7 @@ class NHWindowManager {
 
     fun clear(wid: Int) {
         val window = windows[wid] ?: return
+        AppLog.d("NHWindow", "clear wid=$wid type=${window.type.name}")
         window.clear()
         if (window is NHMapWindow)
             onMapWindowCleared?.invoke(window)
@@ -125,6 +129,7 @@ class NHWindowManager {
 
     fun destroy(wid: Int) {
         val window = windows.remove(wid) ?: return
+        AppLog.d("NHWindow", "destroy wid=$wid type=${window.type.name}")
         window.destroy()
     }
 }
