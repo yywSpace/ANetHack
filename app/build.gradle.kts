@@ -63,6 +63,75 @@ kotlin {
 
 val appVersionName = android.defaultConfig.versionName
 
+val netHackDir = layout.projectDirectory.dir("src/main/cpp/NetHack")
+val netHackAssetsDir = layout.projectDirectory.dir("src/main/assets/nethackdir")
+
+val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
+    group = "build"
+    description = "Generate NetHack game data and copy core data files"
+    inputs.dir(netHackDir.dir("dat"))
+    inputs.dir(netHackDir.dir("src"))
+    outputs.file(netHackAssetsDir.file("nhdat"))
+    outputs.file(netHackAssetsDir.file("symbols"))
+    outputs.file(netHackAssetsDir.file("license"))
+
+    val core = netHackDir.asFile
+    val stage = core.resolve(".nhdat-build")
+    // 优先使用 MSYS2_ROOT，未设置时使用默认安装目录。
+    val msysRoot = File(System.getenv("MSYS2_ROOT") ?: "D:/MySoftware/mysys64")
+    val makeExe = msysRoot.resolve("mingw64/bin/mingw32-make.exe")
+    val gccExe = msysRoot.resolve("mingw64/bin/gcc.exe")
+    if (!makeExe.isFile || !gccExe.isFile) {
+        throw GradleException(
+            "MSYS2 not found at $msysRoot; set MSYS2_ROOT or edit the default in app/build.gradle.kts"
+        )
+    }
+
+    workingDir = stage
+    commandLine(makeExe.absolutePath, "-f", "GNUmakefile", "dlb")
+    environment(
+        "PATH",
+        "$msysRoot/usr/bin;$msysRoot/mingw64/bin;" + System.getenv("PATH")
+    )
+
+    doFirst {
+        stage.deleteRecursively()
+        stage.mkdirs()
+        core.resolve("sys/windows/GNUmakefile").copyTo(stage.resolve("GNUmakefile"), overwrite = true)
+        // Windows GNUmakefile expects the Lua sources under lib/lua-5.4.8.
+        val luaRoot = core.resolve("lib/lua-5.4.8")
+        luaRoot.mkdirs()
+        val luaLink = luaRoot.resolve("src")
+        if (!luaLink.exists()) {
+            val luaDir = core.parentFile.resolve("Lua/lua")
+            ProcessBuilder(
+                "cmd", "/c", "mklink", "/J", luaLink.path, luaDir.path
+            ).inheritIO().start().waitFor()
+        }
+    }
+
+    doLast {
+        val built = core.resolve("binary").listFiles()
+            ?.filter { it.name.startsWith("nhdat") }
+            ?.maxByOrNull { it.lastModified() }
+            ?: throw GradleException("nhdat was not generated")
+        built.copyTo(netHackAssetsDir.file("nhdat").asFile, overwrite = true)
+        core.resolve("dat/symbols").copyTo(
+            netHackAssetsDir.file("symbols").asFile,
+            overwrite = true
+        )
+        core.resolve("dat/license").copyTo(
+            netHackAssetsDir.file("license").asFile,
+            overwrite = true
+        )
+        stage.deleteRecursively()
+    }
+}
+
+tasks.named("preBuild") {
+    dependsOn(generateNetHackAssets)
+}
+
 androidComponents {
     onVariants { variant ->
         variant.outputs.forEach { output ->

@@ -11,3 +11,7 @@ local.properties
 /app/debug/*
 .kotlin
 /app/release/
+
+app/src/main/assets/nethackdir/nhdat
+app/src/main/assets/nethackdir/symbols
+app/src/main/assets/nethackdir/license
