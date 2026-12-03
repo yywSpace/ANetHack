@@ -11,6 +11,7 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
 import com.yywspace.anethack.NHTileSet
+import kotlin.math.floor
 import kotlin.math.roundToInt
 import kotlin.math.min
 
@@ -61,8 +62,8 @@ class NHMapMinimapView @JvmOverloads constructor(
         if (fullMap) {
             val storeWidth = store?.width ?: 80
             val storeHeight = store?.height ?: 21
-            val cellH = baseHeightPx.toFloat() / VIEW_ROWS
-            val cellW = baseCharWidth / baseCharHeight * cellH
+            val cellH = floor(baseHeightPx.toFloat() / VIEW_ROWS).coerceAtLeast(1f)
+            val cellW = floor(baseCharWidth / baseCharHeight * cellH).coerceAtLeast(1f)
             setMeasuredDimension(
                 resolveSize((storeWidth * cellW).roundToInt(), widthMeasureSpec),
                 resolveSize((storeHeight * cellH).roundToInt(), heightMeasureSpec)
@@ -74,11 +75,12 @@ class NHMapMinimapView @JvmOverloads constructor(
             MeasureSpec.AT_MOST -> min(baseHeightPx, MeasureSpec.getSize(heightMeasureSpec))
             else -> baseHeightPx
         }
-        val aspect = VIEW_COLS * baseCharWidth / (VIEW_ROWS * baseCharHeight)
-        val w = (h * aspect).roundToInt()
+        // 与主地图一致：cell 宽高都用整数，避免小数坐标在字符边缘留下缝隙。
+        val cellH = floor(h.toFloat() / VIEW_ROWS).coerceAtLeast(1f)
+        val cellW = floor(baseCharWidth / baseCharHeight * cellH).coerceAtLeast(1f)
         setMeasuredDimension(
-            resolveSize(w, widthMeasureSpec),
-            resolveSize(h, heightMeasureSpec)
+            resolveSize((VIEW_COLS * cellW).roundToInt(), widthMeasureSpec),
+            resolveSize((VIEW_ROWS * cellH).roundToInt(), heightMeasureSpec)
         )
     }
 
@@ -129,8 +131,8 @@ class NHMapMinimapView @JvmOverloads constructor(
             return
         val startX = if (fullMap) 0 else store.player.x - cols / 2
         val startY = if (fullMap) 0 else store.player.y - rows / 2
-        val cellW = width.toFloat() / cols
-        val cellH = height.toFloat() / rows
+        val cellW = floor(width.toFloat() / cols).coerceAtLeast(1f)
+        val cellH = floor(height.toFloat() / rows).coerceAtLeast(1f)
         if (cellW <= 0f || cellH <= 0f)
             return
 
