@@ -155,7 +155,9 @@ class NHStatusView @JvmOverloads constructor(
     private fun valueSpannable(value: NHStatus): Spannable {
         if (value.isEmpty)
             return SpannableString("")
-        return NHString(value.text, value.attr, value.color).toSpannableString()
+        // Core status formats include a leading space for terminal alignment.
+        // Android lays each field out as its own view, so drop it here.
+        return NHString(value.text.trimStart(), value.attr, value.color).toSpannableString()
     }
 
     private fun newFieldView(gap: Int): TextView = TextView(context).apply {
