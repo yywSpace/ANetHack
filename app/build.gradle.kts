@@ -1,5 +1,6 @@
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import javax.imageio.ImageIO
 
 plugins {
     id("com.android.application")
@@ -105,6 +106,7 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
     outputs.file(netHackAssetsDir.file("symbols"))
     outputs.file(netHackAssetsDir.file("license"))
     outputs.file(layout.projectDirectory.file("src/main/cpp/generated/tile.c"))
+    outputs.file(layout.projectDirectory.file("src/main/assets/tiles/default_tiles_16x16.png"))
 
     val core = netHackDir.asFile
     val stage = core.resolve(".nhdat-build")
@@ -119,7 +121,11 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
     }
 
     workingDir = stage
-    commandLine(makeExe.absolutePath, "-f", "GNUmakefile", "dlb", "tilemap")
+    commandLine(
+        makeExe.absolutePath,
+        "-f", "GNUmakefile",
+        "dlb", "tilemap", "../win/win32/tiles.bmp"
+    )
     environment(
         "PATH",
         "$msysRoot/usr/bin;$msysRoot/mingw64/bin;" + System.getenv("PATH")
@@ -160,6 +166,13 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
             core.resolve("src/tile.c").toPath(),
             layout.projectDirectory.file("src/main/cpp/generated/tile.c").asFile.toPath(),
             StandardCopyOption.REPLACE_EXISTING
+        )
+        val tiles = ImageIO.read(core.resolve("win/win32/tiles.bmp"))
+        requireNotNull(tiles) { "tiles.bmp could not be read" }
+        ImageIO.write(
+            tiles,
+            "png",
+            layout.projectDirectory.file("src/main/assets/tiles/default_tiles_16x16.png").asFile
         )
         stage.deleteRecursively()
     }

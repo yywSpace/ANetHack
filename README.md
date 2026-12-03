@@ -41,9 +41,11 @@ The game data archive is generated from the current NetHack submodule by the
 from the core `dat/` directory before `preBuild`.
 
 The task also runs `tilemap` and writes
-`app/src/main/cpp/generated/tile.c`. Tile sheets
-(`app/src/main/assets/tiles/*.png`) are separate assets and are not handled by
-this task.
+`app/src/main/cpp/generated/tile.c`. It runs `tile2bmp` to create the default
+tile sheet and converts it to
+`app/src/main/assets/tiles/default_tiles_16x16.png`. The custom tile sheets
+(`nevanda_32x32.png`, `pixelhack_32x32.png`, and overlays) are separate assets
+and are not handled by this task.
 
 Requirements on the build machine:
 
