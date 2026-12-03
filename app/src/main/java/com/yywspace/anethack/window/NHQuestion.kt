@@ -14,6 +14,7 @@ import com.yywspace.anethack.R
 import com.yywspace.anethack.command.NHAnswerCommand
 import com.yywspace.anethack.command.NHKeyCommand
 import com.yywspace.anethack.command.NHLineCommand
+import com.yywspace.anethack.gamedata.CoreText
 
 
 class NHQuestion(val nh: NetHack) {
@@ -133,7 +134,8 @@ class NHQuestion(val nh: NetHack) {
             groupValues[2].split(" ").forEachIndexed { j, it->
                 if (it.length < 2) {
                     select.add(Pair(it[0], 1))
-                } else if ((j == 0 && it == "or") || it != "or") {
+                } else if ((j == 0 && it == CoreText.choiceSeparator) ||
+                    it != CoreText.choiceSeparator) {
                     var index = 0
                     for ((i, choice) in it.withIndex()) {
                         if(i < index)

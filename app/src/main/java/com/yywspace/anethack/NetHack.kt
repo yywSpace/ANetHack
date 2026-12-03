@@ -11,6 +11,7 @@ import com.yywspace.anethack.gameapi.NHWindowType
 import com.yywspace.anethack.gameapi.map.NHMapStore
 import com.yywspace.anethack.gameapi.menu.NHMenuEntry
 import com.yywspace.anethack.gameapi.menu.NHMenuSelectMode
+import com.yywspace.anethack.gamedata.CoreText
 import com.yywspace.anethack.gamedata.NHItemDialog
 import com.yywspace.anethack.gamedata.NHMonsterDialog
 import com.yywspace.anethack.gamedata.NHPriceIDialog
@@ -239,7 +240,7 @@ class NetHack(
     }
 
     fun ynFunction(question: String, choices: String, ynNumber:LongArray, def: Char):Char {
-        if (question.startsWith(context.resources.getString(R.string.menu_header_direction))) {
+        if (CoreText.isDirectionQuestion(question)) {
             return command.waitForCommand()!!.key
         }
         return this.question.answerSelectQuestion(question, choices, ynNumber, def)

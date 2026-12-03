@@ -78,7 +78,7 @@ class NetHackActivity : AppCompatActivity() {
         nethack.session.windows.onMenuWindowCreated = { window ->
             window.onMenuRequest = { request ->
                 runOnUiThread {
-                    if (NHSpellMenuDialog.isSpellMenu(this, request.menu.title))
+                    if (NHSpellMenuDialog.isSpellMenu(request.menu.title))
                         NHSpellMenuDialog.show(this, nethack.dialogs, request)
                     else
                         NHMenuDialog.show(nethack, this, nethack.dialogs, request)

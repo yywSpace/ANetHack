@@ -16,6 +16,7 @@ import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
 import com.yywspace.anethack.gameapi.menu.NHMenuRequest
 import com.yywspace.anethack.gameapi.menu.NHMenuSelectMode
+import com.yywspace.anethack.gamedata.CoreText
 import com.yywspace.anethack.gamedata.GameData
 import com.yywspace.anethack.gamedata.MenuLink
 import com.yywspace.anethack.window.NHDialog
@@ -193,16 +194,13 @@ object NHMenuDialog {
     }
 
     private fun priceActionLabel(context: Context, quote: String): String {
-        val parts = quote.split(" ", limit = 2)
-        val amount = parts.getOrNull(1).orEmpty()
-        val buy = context.getString(R.string.price_quote_buy)
-        val sell = context.getString(R.string.price_quote_sell)
-        return when {
-            parts.firstOrNull()?.equals(buy, ignoreCase = true) == true ->
+        val amount = CoreText.priceAmount(quote)
+        return when (CoreText.priceKind(quote)) {
+            CoreText.PriceKind.BUY ->
                 context.getString(R.string.menu_long_press_price_buy, amount)
-            parts.firstOrNull()?.equals(sell, ignoreCase = true) == true ->
+            CoreText.PriceKind.SELL ->
                 context.getString(R.string.menu_long_press_price_sell, amount)
-            else -> context.getString(R.string.menu_long_press_price, quote)
+            null -> context.getString(R.string.menu_long_press_price, quote)
         }
     }
 

@@ -9,7 +9,6 @@ import android.text.style.ClickableSpan
 import android.view.MotionEvent
 import android.view.View
 import android.widget.TextView
-import com.yywspace.anethack.R
 
 /**
  * 菜单标题里的价格段链接：给 "buy 267" / "sell 67" 加下划线，并处理点击。
@@ -19,7 +18,7 @@ import com.yywspace.anethack.R
 object MenuLink {
 
     /** 给标题末尾的 [priceQuote]（如 "{buy 267 sell 67}"）里的价格段加链接。 */
-    fun highlightPriceQuote(context: Context, text: Spannable, priceQuote: String) {
+    fun highlightPriceQuote(text: Spannable, priceQuote: String) {
         if (priceQuote.isEmpty())
             return
         val quoteStart = text.length - priceQuote.length
@@ -27,7 +26,7 @@ object MenuLink {
             return
         val content = priceQuote.removeSurrounding("{", "}")
         val contentStart = quoteStart + 1 // 跳过 "{"
-        priceRegex(context).findAll(content).forEach { match ->
+        CoreText.priceQuoteRegex().findAll(content).forEach { match ->
             val start = contentStart + match.range.first
             val end = contentStart + match.range.last + 1
             text.setSpan(
@@ -43,7 +42,7 @@ object MenuLink {
     fun priceQuotes(context: Context, priceQuote: String): List<String> {
         if (priceQuote.isEmpty())
             return emptyList()
-        return priceRegex(context)
+        return CoreText.priceQuoteRegex()
             .findAll(priceQuote.removeSurrounding("{", "}"))
             .map { it.value }
             .toList()
@@ -79,11 +78,6 @@ object MenuLink {
         return text.getSpans(offset, offset, MenuQuoteSpan::class.java).firstOrNull()
     }
 
-    private fun priceRegex(context: Context): Regex {
-        val buy = Regex.escape(context.getString(R.string.price_quote_buy))
-        val sell = Regex.escape(context.getString(R.string.price_quote_sell))
-        return Regex("$buy\\s*[0-9]+(?:-[0-9]+)?|$sell\\s*[0-9]+(?:-[0-9]+)?")
-    }
 }
 
 /**

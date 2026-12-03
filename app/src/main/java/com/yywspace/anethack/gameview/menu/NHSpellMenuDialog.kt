@@ -13,14 +13,15 @@ import androidx.core.content.ContextCompat
 import com.yywspace.anethack.R
 import com.yywspace.anethack.entity.NHSpell
 import com.yywspace.anethack.gameapi.menu.NHMenuRequest
+import com.yywspace.anethack.gamedata.CoreText
 import com.yywspace.anethack.window.NHEmbeddedDialog
 
 /** 法术菜单的请求式 UI。 */
 object NHSpellMenuDialog {
     const val TAG = "spell_menu"
 
-    fun isSpellMenu(context: Context, title: String): Boolean =
-        Regex(context.getString(R.string.menu_header_spells)).matches(title)
+    fun isSpellMenu(title: String): Boolean =
+        CoreText.spellMenuRegex().matches(title)
 
     fun show(
         context: Context,

@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.View
 import android.widget.TextView
 import com.yywspace.anethack.R
+import com.yywspace.anethack.gamedata.CoreText
 import com.yywspace.anethack.window.NHEmbeddedDialog
 
 /** 只读文本弹窗，供 text window 和菜单文本共用。 */
@@ -85,8 +86,7 @@ object NHTextDialog {
 
     private fun looksLikeListEntry(line: String): Boolean {
         val t = line.trim()
-        if (t.startsWith("a ") || t.startsWith("an ") ||
-            t.startsWith("the "))
+        if (CoreText.isListArticle(t))
             return true
         if (t[0].isDigit())
             return true

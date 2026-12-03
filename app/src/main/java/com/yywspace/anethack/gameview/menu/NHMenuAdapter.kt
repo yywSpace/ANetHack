@@ -125,7 +125,7 @@ class NHMenuAdapter(
                 spannable.append(" ${menuItem.priceQuote}") // priceQuote 已带大括号（如 "{buy 267 sell 67}"）
                 // 价格鉴定关掉时只显示原文，不加链接样式（避免出现下划线却点不动）
                 if (priceIdEnabled)
-                    MenuLink.highlightPriceQuote(itemView.context, spannable, menuItem.priceQuote)
+                    MenuLink.highlightPriceQuote(spannable, menuItem.priceQuote)
             }
             return spannable
         }

@@ -2,6 +2,7 @@ package com.yywspace.anethack.gameview.menu
 
 import androidx.core.text.isDigitsOnly
 import com.yywspace.anethack.entity.NHString
+import com.yywspace.anethack.gamedata.CoreText
 import com.yywspace.anethack.gameapi.menu.NHMenuEntry
 
 /**
@@ -63,7 +64,7 @@ fun NHMenuEntry.toRow(): NHMenuRow {
 
     val first = title.split(" ").firstOrNull().orEmpty()
     val count = when {
-        first == "a" || first == "an" -> 1
+        CoreText.isSingularArticle(first) -> 1
         first.isNotEmpty() && first.isDigitsOnly() -> first.toInt()
         else -> -1
     }
