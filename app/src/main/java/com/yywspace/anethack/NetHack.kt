@@ -225,6 +225,8 @@ class NetHack(
                 this, rows, queued, NHMenuSelectMode.fromHow(how)
             )?.let {
                 AppLog.d(TAG, "selectMenu(auto, wid:$wid, how:$how) -> ${it.joinToString()}")
+                // 自动选择不会走 UI 的 select()，这里按旧逻辑结束这次菜单。
+                menuWindow.clear()
                 return it
             }
         }
