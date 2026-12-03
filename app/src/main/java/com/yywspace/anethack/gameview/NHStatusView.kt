@@ -82,6 +82,14 @@ class NHStatusView @JvmOverloads constructor(
         lastRow?.addView(movementModeView)
     }
 
+    /** 从任意线程更新移动模式；状态栏内部负责切到主线程。 */
+    fun updateMovementMode(mode: NHMovementMode) {
+        post {
+            movementMode = mode
+            requestRedraw()
+        }
+    }
+
     fun initStatus(store: NHStatusStore) {
         this.store = store
         store.onStatusChanged = { requestRedraw() }

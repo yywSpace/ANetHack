@@ -289,9 +289,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
             NHMovementMode.WALK
         if (nh.session.movementMode != newMovementMode) {
             nh.session.movementMode = newMovementMode
-            // movementMode 显示在状态栏里，变化时刷新状态栏，
-            nh.binding.statusView.movementMode = newMovementMode
-            nh.binding.statusView.requestRedraw()
+            nh.binding.statusView.updateMovementMode(newMovementMode)
         }
     }
 
