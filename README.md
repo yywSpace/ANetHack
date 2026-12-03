@@ -32,6 +32,68 @@ connects to the NetHack C core through JNI.
 - Minimum supported version: Android 10 (API 29)
 - Target SDK: 34
 
+## Repository layout
+
+- `app/src/main/cpp/NetHack` — NetHack core fork.
+- `app/src/main/cpp/Lua/lua` — Lua submodule used by the core.
+- `app/src/main/cpp/android` — Android window, sound, and JNI integration.
+- `app/src/main/java` — Kotlin Android UI.
+- `app/src/main/assets/nethackdir` — runtime data copied into the APK.
+
+Initialize the core and Lua submodules with:
+
+```text
+git submodule update --init app/src/main/cpp/NetHack app/src/main/cpp/Lua
+```
+
+## Core branches
+
+The fork keeps the Android and Chinese changes separate:
+
+```text
+NetHack-5.0          upstream NetHack
+NetHack-5.0-and      Android integration
+NetHack-5.0-cn       Chinese translation
+NetHack-5.0-and-cn   Android integration on top of the Chinese branch
+```
+
+`NetHack-5.0-and-cn` is the branch used by the Chinese build. It should contain
+the CN history plus one Android integration commit, not repeated cherry-picks.
+
+## Updating the Android core
+
+Update the upstream branch first, then rebase the Android integration commit
+onto it:
+
+```text
+git -C app/src/main/cpp/NetHack fetch upstream
+git -C app/src/main/cpp/NetHack switch NetHack-5.0
+git -C app/src/main/cpp/NetHack merge --ff-only upstream/NetHack-5.0
+git -C app/src/main/cpp/NetHack switch NetHack-5.0-and
+git -C app/src/main/cpp/NetHack rebase upstream/NetHack-5.0
+```
+
+Resolve conflicts in the Android integration files if prompted and continue
+the rebase. If `NetHack-5.0-and` has already been pushed, update the remote
+with `--force-with-lease` after a successful rebase.
+
+The combined `NetHack-5.0-and-cn` branch should then be updated from CN with
+the following procedure, not by merging `NetHack-5.0-and` into it.
+
+## Updating the CN core
+
+Fetch the CN remote and rebase the Android commit onto the latest CN history:
+
+```text
+git -C app/src/main/cpp/NetHack fetch cn
+git -C app/src/main/cpp/NetHack switch NetHack-5.0-and-cn
+git -C app/src/main/cpp/NetHack rebase cn/Nethack-CN-5.0.0
+```
+
+Resolve conflicts in the Android integration files if prompted, then continue
+with `git rebase --continue`. The Gradle asset task regenerates the bundled
+data on the next build, so do not copy `nhdat` or `tile.c` by hand.
+
 ## Bundled NetHack data
 
 The game data archive is generated from the current NetHack submodule by the
@@ -41,11 +103,21 @@ The game data archive is generated from the current NetHack submodule by the
 from the core `dat/` directory before `preBuild`.
 
 The task also runs `tilemap` and writes
-`app/src/main/cpp/generated/tile.c`. It runs `tile2bmp` to create the default
+`app/src/main/cpp/tile.c`. It runs `tile2bmp` to create the default
 tile sheet and converts it to
 `app/src/main/assets/tiles/default_tiles_16x16.png`. The custom tile sheets
 (`nevanda_32x32.png`, `pixelhack_32x32.png`, and overlays) are separate assets
 and are not handled by this task.
+
+These generated files are ignored by Git and must not be edited by hand:
+
+```text
+app/src/main/assets/nethackdir/nhdat
+app/src/main/assets/nethackdir/symbols
+app/src/main/assets/nethackdir/license
+app/src/main/cpp/tile.c
+app/src/main/assets/tiles/default_tiles_16x16.png
+```
 
 Requirements on the build machine:
 
@@ -79,3 +151,57 @@ testing a rebuilt `nhdat` with the same versionCode, clear the app data or bump
 - Android SDK 34
 - Android NDK 28.2.13676358
 - CMake 3.22.1
+- MSYS2 with `mingw32-make` and `gcc`, installed at
+  `D:/MySoftware/mysys64` or pointed to by `MSYS2_ROOT`
+- Initialized `app/src/main/cpp/Lua/lua` submodule
+
+## Building from source
+
+Clone the repository and initialize the required submodules:
+
+```text
+git clone <repository-url>
+cd ANetHack
+git submodule update --init app/src/main/cpp/NetHack app/src/main/cpp/Lua
+```
+
+For the Chinese build, select the combined core branch:
+
+```text
+git -C app/src/main/cpp/NetHack switch NetHack-5.0-and-cn
+```
+
+If MSYS2 is not installed at the default path, point the build at it:
+
+```powershell
+$env:MSYS2_ROOT = "D:\path\to\msys64"
+```
+
+Build the debug APK:
+
+```powershell
+.\gradlew.bat :app:assembleDebug
+```
+
+`generateNetHackAssets` runs before the build and generates `nhdat`,
+`symbols`, `license`, `tile.c`, and the default tile sheet from the current
+core checkout. To run only that step:
+
+```powershell
+.\gradlew.bat :app:generateNetHackAssets
+```
+
+The APK is written to:
+
+```text
+app/build/outputs/apk/debug/ANetHack-5.0.0-app3.4.0.apk
+```
+
+Install it on a connected device with:
+
+```powershell
+adb install -r -t app/build/outputs/apk/debug/ANetHack-5.0.0-app3.4.0.apk
+```
+
+Use `:app:assembleMinified` or `:app:assembleRelease` for the other variants.
+
