@@ -95,7 +95,7 @@ object NHTextDialog {
 
     private fun isTitle(line: String): Boolean {
         val t = line.trim()
-        return t.endsWith(":") && t.firstOrNull()?.isUpperCase() == true
+        return t.endsWith(":") || t.endsWith("：")
     }
 
     private fun isPreformatted(line: String): Boolean {
