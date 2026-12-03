@@ -40,9 +40,10 @@ The game data archive is generated from the current NetHack submodule by the
 `app/src/main/assets/nethackdir/nhdat`, and copies `symbols` and `license`
 from the core `dat/` directory before `preBuild`.
 
-The tile data (`app/src/main/cpp/generated/tile.c`) and tile sheets
-(`app/src/main/assets/tiles/*.png`) are separate generated assets and are not
-handled by this task.
+The task also runs `tilemap` and writes
+`app/src/main/cpp/generated/tile.c`. Tile sheets
+(`app/src/main/assets/tiles/*.png`) are separate assets and are not handled by
+this task.
 
 Requirements on the build machine:
 

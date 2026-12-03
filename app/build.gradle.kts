@@ -1,3 +1,6 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+
 plugins {
     id("com.android.application")
 }
@@ -63,6 +66,32 @@ kotlin {
 
 val appVersionName = android.defaultConfig.versionName
 
+androidComponents {
+    onVariants { variant ->
+        variant.outputs.forEach { output ->
+            output.outputFileName.set("ANetHack-$appVersionName.apk")
+        }
+    }
+}
+
+
+
+dependencies {
+
+    implementation("androidx.core:core-ktx:1.13.0")
+    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("com.google.android.material:material:1.10.0")
+    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation("androidx.preference:preference-ktx:1.2.1")
+    implementation("androidx.preference:preference:1.2.1")
+    implementation("com.github.getActivity:XXPermissions:20.0")
+    implementation("com.google.code.gson:gson:2.15.0")
+
+    testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+}
+
 val netHackDir = layout.projectDirectory.dir("src/main/cpp/NetHack")
 val netHackAssetsDir = layout.projectDirectory.dir("src/main/assets/nethackdir")
 
@@ -71,9 +100,11 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
     description = "Generate NetHack game data and copy core data files"
     inputs.dir(netHackDir.dir("dat"))
     inputs.dir(netHackDir.dir("src"))
+    inputs.dir(netHackDir.dir("win/share"))
     outputs.file(netHackAssetsDir.file("nhdat"))
     outputs.file(netHackAssetsDir.file("symbols"))
     outputs.file(netHackAssetsDir.file("license"))
+    outputs.file(layout.projectDirectory.file("src/main/cpp/generated/tile.c"))
 
     val core = netHackDir.asFile
     val stage = core.resolve(".nhdat-build")
@@ -88,7 +119,7 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
     }
 
     workingDir = stage
-    commandLine(makeExe.absolutePath, "-f", "GNUmakefile", "dlb")
+    commandLine(makeExe.absolutePath, "-f", "GNUmakefile", "dlb", "tilemap")
     environment(
         "PATH",
         "$msysRoot/usr/bin;$msysRoot/mingw64/bin;" + System.getenv("PATH")
@@ -124,36 +155,16 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
             netHackAssetsDir.file("license").asFile,
             overwrite = true
         )
+        // tilemap writes into core src/, which CMake also globs; move it out.
+        Files.move(
+            core.resolve("src/tile.c").toPath(),
+            layout.projectDirectory.file("src/main/cpp/generated/tile.c").asFile.toPath(),
+            StandardCopyOption.REPLACE_EXISTING
+        )
         stage.deleteRecursively()
     }
 }
 
 tasks.named("preBuild") {
     dependsOn(generateNetHackAssets)
-}
-
-androidComponents {
-    onVariants { variant ->
-        variant.outputs.forEach { output ->
-            output.outputFileName.set("ANetHack-$appVersionName.apk")
-        }
-    }
-}
-
-
-
-dependencies {
-
-    implementation("androidx.core:core-ktx:1.13.0")
-    implementation("androidx.appcompat:appcompat:1.6.1")
-    implementation("com.google.android.material:material:1.10.0")
-    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-    implementation("androidx.preference:preference-ktx:1.2.1")
-    implementation("androidx.preference:preference:1.2.1")
-    implementation("com.github.getActivity:XXPermissions:20.0")
-    implementation("com.google.code.gson:gson:2.15.0")
-
-    testImplementation("junit:junit:4.13.2")
-    androidTestImplementation("androidx.test.ext:junit:1.1.5")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 }

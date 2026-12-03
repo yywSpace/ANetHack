@@ -15,3 +15,4 @@ local.properties
 app/src/main/assets/nethackdir/nhdat
 app/src/main/assets/nethackdir/symbols
 app/src/main/assets/nethackdir/license
+app/src/main/cpp/generated/tile.c
