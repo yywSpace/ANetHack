@@ -12,13 +12,12 @@ import android.util.TypedValue
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.yywspace.anethack.R
-import com.yywspace.anethack.gameapi.NHMovementMode
-import com.yywspace.anethack.gameapi.status.NHStatus
 import com.yywspace.anethack.entity.NHColor
 import com.yywspace.anethack.entity.NHString
-import com.yywspace.anethack.gameapi.status.NHStatusStore
-import com.yywspace.anethack.gameview.RefreshCoalescer
+import com.yywspace.anethack.gameapi.NHMovementMode
+import com.yywspace.anethack.gameapi.status.NHStatus
 import com.yywspace.anethack.gameapi.status.NHStatusField
+import com.yywspace.anethack.gameapi.status.NHStatusStore
 
 
 /**
@@ -100,7 +99,7 @@ class NHStatusView @JvmOverloads constructor(
             rowFields.forEach { field ->
                 val textView = fieldViews[field] ?: return@forEach
                 val spannable = fieldSpannable(field)
-                if (spannable.isEmpty()) {
+                if (spannable.isBlank()) {
                     textView.visibility = GONE
                     return@forEach
                 }
