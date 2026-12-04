@@ -156,21 +156,11 @@ class NHMenuAdapter(
         }
     }
 
-    inner class TextViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+    class TextViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val itemText : TextView = view.findViewById(R.id.item_text)
 
-        fun bind(position: Int, menuItem: NHMenuRow) {
+        fun bind(menuItem: NHMenuRow) {
             itemText.text = menuItem.title.toString()
-            // 只有 PICK_NONE 的第一条需要额外顶部间距
-            val extraTop = if (position == 0
-                && selectMode == NHMenuSelectMode.NONE)
-                (16 * itemView.resources.displayMetrics.density).toInt()
-            else 0
-            val lp = itemView.layoutParams as? RecyclerView.LayoutParams
-            if (lp != null && lp.topMargin != extraTop) {
-                lp.topMargin = extraTop
-                itemView.layoutParams = lp
-            }
         }
     }
 
@@ -216,7 +206,7 @@ class NHMenuAdapter(
                 (viewHolder as HeaderViewHolder).bind(position, menuItem)
             }
             TEXT -> {
-                (viewHolder as TextViewHolder).bind(position, menuItem)
+                (viewHolder as TextViewHolder).bind(menuItem)
             }
         }
 

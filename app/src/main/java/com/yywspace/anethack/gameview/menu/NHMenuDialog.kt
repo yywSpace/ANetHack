@@ -34,14 +34,14 @@ object NHMenuDialog {
         request: NHMenuRequest
     ) {
         val view = View.inflate(context, R.layout.dialog_menu, null)
-        view.findViewById<TextView>(R.id.menu_title).apply {
-            val title = buildString {
-                append(request.menu.title)
-                request.menu.text.forEach {
-                    if (isNotEmpty()) append('\n')
-                    append(it.text)
-                }
+        val title = buildString {
+            append(request.menu.title)
+            request.menu.text.forEach {
+                if (isNotEmpty()) append('\n')
+                append(it.text)
             }
+        }
+        view.findViewById<TextView>(R.id.menu_title).apply {
             text = title
             visibility = if (title.isEmpty()) View.GONE else View.VISIBLE
         }
@@ -50,6 +50,10 @@ object NHMenuDialog {
         val adapter = NHMenuAdapter(rows, request.mode, nh.tileSet, nh.prefs.priceId)
         view.findViewById<RecyclerView>(R.id.menu_item_list).apply {
             layoutManager = LinearLayoutManager(context)
+            if (title.isEmpty()) {
+                val top = (16 * resources.displayMetrics.density).toInt()
+                setPadding(paddingLeft, top, paddingRight, paddingBottom)
+            }
             this.adapter = adapter
         }
 
