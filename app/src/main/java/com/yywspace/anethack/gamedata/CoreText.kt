@@ -20,9 +20,6 @@ object CoreText {
     val choiceSeparator: String
         get() = if (isCn) "或" else "or"
 
-    fun isSingularArticle(word: String): Boolean =
-        !isCn && (word == "a" || word == "an")
-
     fun isListArticle(text: String): Boolean =
         !isCn && (text.startsWith("a ") || text.startsWith("an ") ||
             text.startsWith("the "))
