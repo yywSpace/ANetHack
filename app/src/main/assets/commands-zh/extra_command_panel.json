@@ -1,0 +1,150 @@
+[
+  {
+    "enabled": true,
+    "commands": [
+      {
+        "label": "持握",
+        "command": "w"
+      },
+      {
+        "label": "穿戴",
+        "command": "W"
+      },
+      {
+        "label": "脱下",
+        "command": "T"
+      },
+      {
+        "label": "戴上",
+        "command": "P"
+      },
+      {
+        "label": "移除",
+        "command": "R"
+      },
+      {
+        "label": "刻写",
+        "command": "#engrave"
+      },
+      {
+        "label": "献祭",
+        "command": "#offer"
+      },
+      {
+        "label": "祈祷",
+        "command": "#pray"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "commands": [
+      {
+        "label": "使用",
+        "command": "a"
+      },
+      {
+        "label": "饮用",
+        "command": "q"
+      },
+      {
+        "label": "进食",
+        "command": "e"
+      },
+      {
+        "label": "阅读",
+        "command": "r"
+      },
+      {
+        "label": "付款",
+        "command": "p"
+      },
+      {
+        "label": "丢弃",
+        "command": "d"
+      },
+      {
+        "label": "地图",
+        "command": "#overview"
+      },
+      {
+        "label": "搜刮",
+        "command": "#loot"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "commands": [
+      {
+        "label": "施法",
+        "command": "Z"
+      },
+      {
+        "label": "准备",
+        "command": "#ready"
+      },
+      {
+        "label": "射击",
+        "command": "f"
+      },
+      {
+        "label": "投掷",
+        "command": "t"
+      },
+      {
+        "label": "释放",
+        "command": "z"
+      },
+      {
+        "label": "重复",
+        "command": "#repeat"
+      },
+      {
+        "label": "踢击",
+        "command": "#kick"
+      },
+      {
+        "label": "Elber",
+        "command": "#engrave#-L\"Elbereth\""
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "commands": [
+      {
+        "label": "取消",
+        "command": "27"
+      },
+      {
+        "label": "上楼",
+        "command": "<"
+      },
+      {
+        "label": "下楼",
+        "command": ">"
+      },
+      {
+        "label": "搜索",
+        "command": "20s"
+      },
+      {
+        "label": "等待",
+        "command": "."
+      },
+      {
+        "label": "拾取",
+        "command": ","
+      },
+      {
+        "label": "保存",
+        "command": "S"
+      },
+      {
+        "label": "退出",
+        "command": "#quit"
+      }
+    ]
+  }
+]

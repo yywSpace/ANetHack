@@ -16,7 +16,6 @@ import com.yywspace.anethack.BuildConfig
 object AppLanguage {
     private const val KEY_LANGUAGE = "uiLanguage"
 
-    const val SYSTEM = "system"
     const val CHINESE = "zh"
     const val ENGLISH = "en"
 
@@ -34,6 +33,10 @@ object AppLanguage {
         }
         AppCompatDelegate.setApplicationLocales(locales)
     }
+
+    /** 当前实际生效的 UI 语言是否中文；供 assets 等非资源内容选择语言。 */
+    fun usesChinese(context: Context): Boolean =
+        context.resources.configuration.locales[0].language == "zh"
 
     private fun defaultLanguage(): String =
         if (BuildConfig.IS_CN_CORE) CHINESE else ENGLISH

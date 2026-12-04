@@ -1,0 +1,34 @@
+[
+  {
+    "label": "保存",
+    "command": "S"
+  },
+  {
+    "label": "照明",
+    "command": "aM\"烛|灯\""
+  },
+  {
+    "label": "挖掘",
+    "command": "aM\"鹤嘴锄|宽阔锄头\""
+  },
+  {
+    "label": "恢复",
+    "command": "aM\"独角兽的角\""
+  },
+  {
+    "label": "恐吓",
+    "command": "aM\"号角|加工号角|军号\"y"
+  },
+  {
+    "label": "Elber",
+    "command": "#engrave#-nL\"Elbereth\":"
+  },
+  {
+    "label": "搜索",
+    "command": "20s"
+  },
+  {
+    "label": "退出",
+    "command": "#quit"
+  }
+]

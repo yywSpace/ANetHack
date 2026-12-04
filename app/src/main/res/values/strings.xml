@@ -247,6 +247,9 @@
     <string name="command_editor_exported">Commands exported to the selected file</string>
     <string name="command_editor_import_failed">Import failed: the file is not a valid command config</string>
     <string name="command_editor_export_failed">Export failed: could not write the selected file</string>
+    <string name="command_editor_reset_defaults">Reset to defaults</string>
+    <string name="command_editor_reset_defaults_message">Replace the command bar, extra panel, and custom keyboard rows with the defaults for the current UI language?</string>
+    <string name="command_editor_reset_done">Commands reset to defaults</string>
     <string name="unsaved_changes">Save changes?</string>
     <string name="unsaved_changes_message">Unsaved changes will be lost. Saved changes will take effect in the next game.</string>
     <string name="unsaved_changes_discard">Discard</string>

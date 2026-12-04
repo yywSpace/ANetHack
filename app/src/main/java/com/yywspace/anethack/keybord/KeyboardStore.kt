@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.yywspace.anethack.AssetsUtils
+import com.yywspace.anethack.i18n.AppLanguage
 import java.io.File
 import java.lang.reflect.Type
 
@@ -16,7 +17,6 @@ object KeyboardStore {
 
     private const val ROWS_DIR = "commands"
     private const val ROWS_FILE = "custom_keyboard_rows.json"
-    private const val ASSET_ROWS = "commands/custom_keyboard_rows.json"
     private const val CUSTOM_LAYOUT = "keyboard_custom.json"
 
     private const val LETTER = "keyboard_letter.json"
@@ -63,6 +63,10 @@ object KeyboardStore {
         return runCatching { gson.fromJson<List<List<CommandEntry>>>(json, type) }.getOrNull().orEmpty()
     }
 
+    /** 当前 UI 语言对应的自定义键盘默认值 */
+    fun readDefaultCustomRows(context: Context): List<List<CommandEntry>> =
+        parseRows(readRowsAsset(context))
+
     fun writeCustomRows(context: Context, rows: List<List<CommandEntry>>) {
         writeRowsJson(context, gson.toJson(rows, type))
     }
@@ -70,7 +74,7 @@ object KeyboardStore {
     private fun readRowsJson(context: Context): String {
         val file = rowsFile(context)
         if (!file.exists()) {
-            val asset = AssetsUtils.readText(context, ASSET_ROWS).orEmpty()
+            val asset = readRowsAsset(context)
             runCatching {
                 file.parentFile?.mkdirs()
                 file.writeText(asset)
@@ -78,6 +82,17 @@ object KeyboardStore {
             return asset
         }
         return runCatching { file.readText() }.getOrDefault("")
+    }
+
+    private fun readRowsAsset(context: Context): String {
+        val dir = if (AppLanguage.usesChinese(context)) "commands-zh" else "commands"
+        return AssetsUtils.readText(context, "$dir/$ROWS_FILE").orEmpty()
+    }
+
+    private fun parseRows(json: String): List<List<CommandEntry>> {
+        if (json.isBlank()) return emptyList()
+        return runCatching { gson.fromJson<List<List<CommandEntry>>>(json, type) }
+            .getOrNull().orEmpty()
     }
 
     private fun writeRowsJson(context: Context, json: String) {

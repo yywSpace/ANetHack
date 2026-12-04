@@ -1,0 +1,68 @@
+[
+  [
+    {
+      "label": "保存",
+      "command": "S"
+    },
+    {
+      "label": "退出",
+      "command": "#quit"
+    },
+    {
+      "label": "怪物",
+      "command": "Monster"
+    },
+    {
+      "label": "物品",
+      "command": "Item"
+    },
+    {
+      "label": "价格",
+      "command": "PriceID"
+    },
+    {
+      "label": "300s",
+      "command": "300s"
+    }
+  ],
+  [
+    {
+      "label": "鉴定",
+      "command": "ZM\"鉴定\""
+    },
+    {
+      "label": "魔法地图",
+      "command": "ZM\"魔法地图\""
+    },
+    {
+      "label": "探测宝藏",
+      "command": "ZM\"探测宝藏\""
+    },
+    {
+      "label": "探测怪物",
+      "command": "ZM\"探测怪物\""
+    },
+    {
+      "label": "解除诅咒",
+      "command": "ZM\"解除诅咒\""
+    }
+  ],
+  [
+    {
+      "label": "魔法飞弹",
+      "command": "ZM\"魔法飞弹\""
+    },
+    {
+      "label": "沉睡",
+      "command": "ZM\"沉睡\""
+    },
+    {
+      "label": "治愈",
+      "command": "ZM\"治愈\""
+    },
+    {
+      "label": "强力治愈",
+      "command": "ZM\"强力治愈\""
+    }
+  ]
+]

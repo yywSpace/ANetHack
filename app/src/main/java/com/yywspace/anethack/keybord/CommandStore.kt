@@ -5,6 +5,7 @@ import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import com.yywspace.anethack.AssetsUtils
+import com.yywspace.anethack.i18n.AppLanguage
 import java.io.File
 import java.lang.reflect.Type
 
@@ -34,6 +35,8 @@ data class CommandConfig(
 object CommandStore {
 
     private const val DIR = "commands"
+    private const val ENGLISH_ASSET_DIR = "commands"
+    private const val CHINESE_ASSET_DIR = "commands-zh"
     private const val BAR_FILE = "bottom_command_bar.json"
     private const val EXTRA_FILE = "extra_command_panel.json"
 
@@ -45,24 +48,43 @@ object CommandStore {
     private val extraType: Type = object : TypeToken<List<CommandRow>>() {}.type
 
     /** 底部命令栏的命令 */
-    fun readBar(context: Context): List<CommandEntry> {
-        val text = readText(context, BAR_FILE) ?: return emptyList()
-        if (text.isBlank()) return emptyList()
-        return runCatching { gson.fromJson<List<CommandEntry>>(text, barType) }
-            .getOrNull().orEmpty()
-    }
+    fun readBar(context: Context): List<CommandEntry> =
+        parseBar(readText(context, BAR_FILE))
+
+    /** 当前 UI 语言对应的底部命令栏默认值 */
+    fun readDefaultBar(context: Context): List<CommandEntry> =
+        parseBar(readDefaultAsset(context, BAR_FILE))
 
     fun writeBar(context: Context, entries: List<CommandEntry>) {
         writeText(context, BAR_FILE, gson.toJson(entries, barType))
     }
 
     /** 扩展面板的分组命令 */
-    fun readExtra(context: Context): List<CommandRow> {
-        val text = readText(context, EXTRA_FILE) ?: return emptyList()
-        if (text.isBlank()) return emptyList()
+    fun readExtra(context: Context): List<CommandRow> =
+        parseExtra(readText(context, EXTRA_FILE))
+
+    /** 当前 UI 语言对应的扩展面板默认值 */
+    fun readDefaultExtra(context: Context): List<CommandRow> =
+        parseExtra(readDefaultAsset(context, EXTRA_FILE))
+
+    private fun parseBar(text: String?): List<CommandEntry> {
+        if (text.isNullOrBlank()) return emptyList()
+        return runCatching { gson.fromJson<List<CommandEntry>>(text, barType) }
+            .getOrNull().orEmpty()
+    }
+
+    private fun parseExtra(text: String?): List<CommandRow> {
+        if (text.isNullOrBlank()) return emptyList()
         return runCatching { gson.fromJson<List<CommandRow>>(text, extraType) }
             .getOrNull().orEmpty()
     }
+
+    /** 命令默认资源所在目录；命令标签属于 UI，跟随 UI 语言。 */
+    private fun assetDir(context: Context): String =
+        if (AppLanguage.usesChinese(context)) CHINESE_ASSET_DIR else ENGLISH_ASSET_DIR
+
+    private fun readDefaultAsset(context: Context, name: String): String? =
+        AssetsUtils.readText(context, "${assetDir(context)}/$name")
 
     /** 把命令栏、扩展面板、自定义键盘三份配置导出成一段格式化（带缩进）的 JSON 文本 */
     fun exportJson(
@@ -83,7 +105,7 @@ object CommandStore {
     private fun readText(context: Context, name: String): String? {
         val target = file(context, name)
         if (!target.exists()) {
-            val default = AssetsUtils.readText(context, "$DIR/$name") ?: return null
+            val default = readDefaultAsset(context, name) ?: return null
             runCatching {
                 target.parentFile?.mkdirs()
                 target.writeText(default)

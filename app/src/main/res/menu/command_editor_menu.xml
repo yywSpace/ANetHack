@@ -13,4 +13,8 @@
         android:id="@+id/command_editor_export"
         android:title="@string/command_editor_export"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/command_editor_reset_defaults"
+        android:title="@string/command_editor_reset_defaults"
+        app:showAsAction="never" />
 </menu>

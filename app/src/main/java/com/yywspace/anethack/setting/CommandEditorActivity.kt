@@ -117,6 +117,7 @@ class CommandEditorActivity : AppCompatActivity() {
                 arrayOf("application/json", "text/plain", "*/*")
             )
             R.id.command_editor_export -> createDocument.launch("anh_command_panels.json")
+            R.id.command_editor_reset_defaults -> confirmResetDefaults()
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -127,6 +128,28 @@ class CommandEditorActivity : AppCompatActivity() {
 
     private fun toast(text: CharSequence) =
         Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
+
+    private fun confirmResetDefaults() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.command_editor_reset_defaults)
+            .setMessage(R.string.command_editor_reset_defaults_message)
+            .setNegativeButton(R.string.dialog_cancel, null)
+            .setPositiveButton(R.string.dialog_confirm) { _, _ -> resetToDefaults() }
+            .show()
+    }
+
+    private fun resetToDefaults() {
+        bar.clear()
+        bar.addAll(CommandStore.readDefaultBar(this))
+        panel.clear()
+        panel.addAll(CommandStore.readDefaultExtra(this).ifEmpty { listOf(CommandRow()) })
+        keyboardRows.clear()
+        KeyboardStore.readDefaultCustomRows(this).forEach { keyboardRows.add(it.toMutableList()) }
+        while (keyboardRows.size < keyboardRowCount) keyboardRows.add(mutableListOf())
+        writeFiles()
+        render()
+        toast(R.string.command_editor_reset_done)
+    }
 
     /** 导出：先落盘，再把底部命令栏、扩展面板、自定义键盘三份配置写成一段 JSON */
     private fun exportTo(uri: android.net.Uri) {

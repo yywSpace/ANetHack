@@ -247,6 +247,9 @@
     <string name="command_editor_exported">命令已导出到所选文件</string>
     <string name="command_editor_import_failed">导入失败：文件不是有效的命令配置</string>
     <string name="command_editor_export_failed">导出失败：无法写入所选文件</string>
+    <string name="command_editor_reset_defaults">恢复默认</string>
+    <string name="command_editor_reset_defaults_message">用当前界面语言的默认值替换底部命令栏、扩展面板和自定义键盘行？</string>
+    <string name="command_editor_reset_done">命令已恢复默认</string>
     <string name="unsaved_changes">保存更改？</string>
     <string name="unsaved_changes_message">未保存的更改会丢失。保存的更改将在下一局游戏中生效。</string>
     <string name="unsaved_changes_discard">放弃</string>
