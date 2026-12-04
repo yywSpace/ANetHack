@@ -19,10 +19,10 @@ import com.yywspace.anethack.gameview.menu.NHMenuCommandResolver
 import com.yywspace.anethack.gameview.menu.toRow
 import com.yywspace.anethack.log.AppLog
 import com.yywspace.anethack.sound.NHSound
-import com.yywspace.anethack.window.NHEmbeddedDialog
-import com.yywspace.anethack.window.NHExtendChoose
-import com.yywspace.anethack.window.NHPlayerChoose
-import com.yywspace.anethack.window.NHQuestion
+import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
+import com.yywspace.anethack.gameview.choose.NHExtendChoose
+import com.yywspace.anethack.gameview.choose.NHPlayerChoose
+import com.yywspace.anethack.gameview.question.NHQuestion
 
 
 // 大量方法是被 native 层（JNI）回调的，Kotlin 侧看不到调用点

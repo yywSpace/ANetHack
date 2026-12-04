@@ -11,8 +11,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import com.yywspace.anethack.R
-import com.yywspace.anethack.window.NHDialog
-import com.yywspace.anethack.window.NHDialogButton
+import com.yywspace.anethack.gameview.dialog.NHDialog
+import com.yywspace.anethack.gameview.dialog.NHDialogButton
 
 /**
  * 命令按钮的公共 UI：按钮、横向滚动行、编辑弹窗。

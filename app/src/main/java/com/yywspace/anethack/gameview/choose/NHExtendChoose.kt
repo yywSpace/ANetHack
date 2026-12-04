@@ -1,4 +1,4 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameview.choose
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
@@ -12,6 +12,8 @@ import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
 import com.yywspace.anethack.command.NHExtendCommand
 import com.yywspace.anethack.entity.NHExtCmd
+import com.yywspace.anethack.gameview.dialog.NHDialog
+import com.yywspace.anethack.gameview.dialog.NHDialogButton
 
 
 class NHExtendChoose(val nh: NetHack) {

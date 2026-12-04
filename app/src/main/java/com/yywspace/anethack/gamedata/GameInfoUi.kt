@@ -22,8 +22,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.chip.ChipGroup
 import com.yywspace.anethack.R
-import com.yywspace.anethack.window.NHDialog
-import com.yywspace.anethack.window.NHDialogButton
+import com.yywspace.anethack.gameview.dialog.NHDialog
+import com.yywspace.anethack.gameview.dialog.NHDialogButton
 
 /**
  * 怪物/物品资料卡共用的基础 View 构建器。

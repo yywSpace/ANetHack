@@ -6,8 +6,8 @@ import android.widget.HorizontalScrollView
 import androidx.core.graphics.drawable.toDrawable
 import com.yywspace.anethack.R
 import com.yywspace.anethack.gameapi.map.NHMapStore
-import com.yywspace.anethack.window.NHDialog
-import com.yywspace.anethack.window.NHDialogButton
+import com.yywspace.anethack.gameview.dialog.NHDialog
+import com.yywspace.anethack.gameview.dialog.NHDialogButton
 
 /**
  * 长按小地图后显示的整图弹窗。

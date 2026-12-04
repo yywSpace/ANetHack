@@ -1,4 +1,4 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameview.choose
 
 import android.text.InputFilter
 import android.view.LayoutInflater
@@ -16,6 +16,7 @@ import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
 import com.yywspace.anethack.command.NHPlayerChooseCommand
 import com.yywspace.anethack.entity.NHPlayer
+import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
 import com.yywspace.anethack.log.AppLog
 
 

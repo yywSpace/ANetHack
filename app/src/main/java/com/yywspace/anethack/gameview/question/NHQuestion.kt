@@ -1,4 +1,4 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameview.question
 
 import android.content.Context
 import android.view.View
@@ -15,6 +15,8 @@ import com.yywspace.anethack.command.NHAnswerCommand
 import com.yywspace.anethack.command.NHKeyCommand
 import com.yywspace.anethack.command.NHLineCommand
 import com.yywspace.anethack.gamedata.CoreText
+import com.yywspace.anethack.gameview.dialog.NHDialog
+import com.yywspace.anethack.gameview.dialog.NHDialogButton
 
 
 class NHQuestion(val nh: NetHack) {

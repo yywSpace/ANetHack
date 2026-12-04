@@ -14,7 +14,7 @@ import com.yywspace.anethack.R
 import com.yywspace.anethack.entity.NHSpell
 import com.yywspace.anethack.gameapi.menu.NHMenuRequest
 import com.yywspace.anethack.gamedata.CoreText
-import com.yywspace.anethack.window.NHEmbeddedDialog
+import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
 
 /** 法术菜单的请求式 UI。 */
 object NHSpellMenuDialog {

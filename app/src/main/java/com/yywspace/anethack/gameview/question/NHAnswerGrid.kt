@@ -1,4 +1,4 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameview.question
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -167,7 +167,7 @@ class NHAnswerGrid(context: Context, attrs: AttributeSet? = null) : View(context
     private fun cellRect(index: Int): RectF {
         val column = index % columns
         val row = index / columns
-        val width = (getWidth() - paddingLeft - paddingRight) / columns.toFloat()
+        val width = (width - paddingLeft - paddingRight) / columns.toFloat()
         val left = paddingLeft + column * width
         val top = paddingTop + row * cellHeight
         cellRect.set(left + cellGap, top + cellGap,

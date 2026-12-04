@@ -19,9 +19,9 @@ import com.yywspace.anethack.gameapi.menu.NHMenuSelectMode
 import com.yywspace.anethack.gamedata.CoreText
 import com.yywspace.anethack.gamedata.GameData
 import com.yywspace.anethack.gamedata.MenuLink
-import com.yywspace.anethack.window.NHDialog
-import com.yywspace.anethack.window.NHDialogButton
-import com.yywspace.anethack.window.NHEmbeddedDialog
+import com.yywspace.anethack.gameview.dialog.NHDialog
+import com.yywspace.anethack.gameview.dialog.NHDialogButton
+import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
 
 /** 菜单请求 UI，复用旧菜单布局和 Adapter。 */
 object NHMenuDialog {

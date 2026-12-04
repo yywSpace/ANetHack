@@ -12,8 +12,8 @@ import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
 import com.yywspace.anethack.databinding.DialogPriceIdentifyBinding
 import com.yywspace.anethack.gameview.menu.NHMenuRow
-import com.yywspace.anethack.window.NHDialog
-import com.yywspace.anethack.window.NHDialogButton
+import com.yywspace.anethack.gameview.dialog.NHDialog
+import com.yywspace.anethack.gameview.dialog.NHDialogButton
 
 class NHPriceIDialog(val context: Context, val nh: NetHack) {
 

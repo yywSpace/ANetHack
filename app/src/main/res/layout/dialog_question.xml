@@ -24,7 +24,7 @@
         android:layout_marginEnd="20dp"
         android:scrollbars="none">
 
-        <com.yywspace.anethack.window.NHAnswerGrid
+        <com.yywspace.anethack.gameview.question.NHAnswerGrid
             android:id="@+id/dialog_question_answer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />

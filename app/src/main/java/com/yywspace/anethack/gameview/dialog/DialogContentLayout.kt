@@ -1,4 +1,4 @@
-package com.yywspace.anethack.window
+package com.yywspace.anethack.gameview.dialog
 
 import android.content.Context
 import android.util.AttributeSet

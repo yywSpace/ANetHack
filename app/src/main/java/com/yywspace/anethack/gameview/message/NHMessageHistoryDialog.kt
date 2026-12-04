@@ -9,8 +9,8 @@ import com.yywspace.anethack.entity.NHColor
 import com.yywspace.anethack.gamedata.ItemMatch
 import com.yywspace.anethack.gamedata.MonsterMatch
 import com.yywspace.anethack.gameapi.message.NHMessageStore
-import com.yywspace.anethack.window.NHDialog
-import com.yywspace.anethack.window.NHDialogButton
+import com.yywspace.anethack.gameview.dialog.NHDialog
+import com.yywspace.anethack.gameview.dialog.NHDialogButton
 
 /** 新 API 的消息历史弹窗，行为对齐旧 NHMessageWindow.displayWindow。 */
 object NHMessageHistoryDialog {
