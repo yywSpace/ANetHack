@@ -11,7 +11,6 @@ import android.widget.TableRow
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.yywspace.anethack.R
-import com.yywspace.anethack.entity.NHSpell
 import com.yywspace.anethack.gameapi.menu.NHMenuRequest
 import com.yywspace.anethack.gamedata.CoreText
 import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog

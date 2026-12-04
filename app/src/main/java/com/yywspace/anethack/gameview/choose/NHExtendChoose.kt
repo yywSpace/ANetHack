@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
 import com.yywspace.anethack.command.NHExtendCommand
-import com.yywspace.anethack.entity.NHExtCmd
 import com.yywspace.anethack.gameview.dialog.NHDialog
 import com.yywspace.anethack.gameview.dialog.NHDialogButton
 

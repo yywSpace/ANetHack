@@ -1,4 +1,4 @@
-package com.yywspace.anethack.entity
+package com.yywspace.anethack.gameview.menu
 
 /**
  * 法术菜单的一行。
