@@ -224,7 +224,11 @@ class NHPlayerChoose(val nh: NetHack) {
                     val player = players[position]
                     (holder as PlayerViewHolder).apply {
                         itemPlayer.text = player.player
-                        itemPlayMod.text = player.playMod
+                        itemPlayMod.text = when (player.playMod) {
+                            PLAY_MOD_WIZARD -> itemPlayMod.context.getString(R.string.play_mod_wizard)
+                            PLAY_MOD_DISCOVER -> itemPlayMod.context.getString(R.string.play_mod_discover)
+                            else -> itemPlayMod.context.getString(R.string.play_mod_normal)
+                        }
                         itemCheckbox.isChecked = player.isSelected
                         itemView.setOnClickListener {
                             for((i, p) in players.withIndex()) {

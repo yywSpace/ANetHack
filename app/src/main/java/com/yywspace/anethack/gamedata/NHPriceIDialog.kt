@@ -89,9 +89,6 @@ class NHPriceIDialog(val context: Context, val nh: NetHack) {
     private fun modeOf(value: String?): PriceMode? =
         PriceMode.entries.firstOrNull {
             it.quoteKey == value ||
-                it.quoteRes?.let { res ->
-                    context.getString(res).equals(value, ignoreCase = true)
-                } == true ||
                 context.getString(it.labelRes).equals(value, ignoreCase = true)
         }
 

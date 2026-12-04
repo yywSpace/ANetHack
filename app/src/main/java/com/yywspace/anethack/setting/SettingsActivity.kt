@@ -18,6 +18,7 @@ import com.hjq.permissions.OnPermissionCallback
 import com.hjq.permissions.Permission
 import com.hjq.permissions.XXPermissions
 import com.yywspace.anethack.R
+import com.yywspace.anethack.i18n.AppLanguage
 import com.yywspace.anethack.log.AppLog
 import com.yywspace.anethack.log.CrashLog
 import com.yywspace.anethack.log.DumpLog
@@ -134,6 +135,12 @@ class SettingsActivity : AppCompatActivity() {
                     // 先把新值写进内存再切换主题，然后重建本页让配色立刻生效
                     AppTheme.applyTheme(requireContext(), newValue as String)
                     activity?.recreate()
+                    true
+                }
+            }
+            findPreference<ListPreference>("uiLanguage")?.apply {
+                setOnPreferenceChangeListener { _, newValue ->
+                    AppLanguage.apply(requireContext(), newValue as String)
                     true
                 }
             }

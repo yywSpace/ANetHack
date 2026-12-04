@@ -6,13 +6,13 @@
     <string name="player_select">Select save data to load</string>
     <string name="player_input">Input player name</string>
     <string name="player_add">Click to start new game</string>
-    <string name="player_name_too_long">Player %s name too long.</string>
-    <string name="ext_cmd_select">Extended command.</string>
-    <string name="message_history">Message history.</string>
+    <string name="player_name_too_long">Player name %s is too long.</string>
+    <string name="ext_cmd_select">Extended command</string>
+    <string name="message_history">Message history</string>
     <string name="item_amount_select">Select the amount of %s</string>
     <string name="minimap_desc">Minimap</string>
     <string name="map_title">Map</string>
-    <string name="number_select">Please input the quantity.</string>
+    <string name="number_select">Please input the quantity</string>
     <string name="menu_long_press_amount">Select amount</string>
     <string name="menu_item_count">×%1$d</string>
     <string name="menu_long_press_info">View item info</string>
@@ -32,8 +32,6 @@
     <string name="run_mode_walk">Walk</string>
 
     <string name="settings_title">Settings</string>
-    <string name="activity_settings_title">SettingsActivity</string>
-    <string name="activity_config_edit_title">Config</string>
     <string name="config_menu_save">Save</string>
     <string name="config_menu_import">Import</string>
     <string name="config_menu_export">Export</string>
@@ -60,21 +58,38 @@
     <string name="price_id_mode_sell">Sell</string>
     <string name="price_id_mode_buy">Buy</string>
     <string name="price_id_mode_base">Base</string>
-    <!-- 价格段关键词：匹配游戏端文本（{buy 267 sell 67}），本地化时与游戏端保持一致 -->
-    <string name="price_quote_buy">buy</string>
-    <string name="price_quote_sell">sell</string>
 
     <!-- Preference UI -->
     <string name="pref_ui_header">UI</string>
+    <string name="pref_ui_language">Language</string>
+    <string name="pref_ui_language_system">Follow system</string>
+    <string name="language_english">English</string>
+    <string name="language_chinese">简体中文</string>
     <string name="pref_ui_theme_mode">Theme</string>
     <string name="pref_ui_theme_system">Follow system</string>
     <string name="pref_ui_theme_light">Light</string>
     <string name="pref_ui_theme_dark">Dark</string>
     <string name="pref_ui_immersive_mode">Immersive mode</string>
-    <string name="pref_ui_immersive_mode_desc">Hide system ui.</string>
+    <string name="pref_ui_immersive_mode_desc">Hide the system UI.</string>
     <string name="asset_loading">Loading game resources…</string>
     <string name="asset_loading_failed">Failed to prepare game resources</string>
     <string name="pref_ui_message_color">New message color</string>
+    <string name="color_name_black">Black</string>
+    <string name="color_name_red">Red</string>
+    <string name="color_name_green">Green</string>
+    <string name="color_name_brown">Brown</string>
+    <string name="color_name_blue">Blue</string>
+    <string name="color_name_magenta">Magenta</string>
+    <string name="color_name_cyan">Cyan</string>
+    <string name="color_name_gray">Gray</string>
+    <string name="color_name_orange">Orange</string>
+    <string name="color_name_bright_green">Bright green</string>
+    <string name="color_name_yellow">Yellow</string>
+    <string name="color_name_bright_blue">Bright blue</string>
+    <string name="color_name_bright_magenta">Bright magenta</string>
+    <string name="color_name_bright_cyan">Bright cyan</string>
+    <string name="color_name_white">White</string>
+
     <string name="pref_ui_message_color_sample">Do you want your possessions identified?</string>
     <string name="pref_ui_text_reflow">Reflow text</string>
     <string name="pref_ui_text_reflow_desc">Join lines that were wrapped for a terminal so paragraphs flow with the screen width.</string>
@@ -99,22 +114,22 @@
     <string name="pref_log_cleared">Dump logs cleared</string>
     <string name="pref_log_dump_empty">No dump logs</string>
     <string name="pref_log_dump">Dump log</string>
-    <string name="pref_log_dump_summery">The log that records game state at the end of a game.</string>
+    <string name="pref_log_dump_summery">The log that records the game state at the end of a game.</string>
 
     <!-- Preference Sound -->
     <string name="pref_sound_header">Sound</string>
     <string name="pref_sound_user">User sound</string>
-    <string name="pref_sound_user_summery">Play your own sound files, see the user sound part in the config file.</string>
+    <string name="pref_sound_user_summery">Play your own sound files; see the user sound section in the config file.</string>
     <string name="pref_sound_internal">Internal sound</string>
-    <string name="pref_sound_internal_summery">Play internal sound that NetHack provided.</string>
+    <string name="pref_sound_internal_summery">Play the internal sounds provided by NetHack.</string>
 
     <string name="item_label_damage_small">Damage (S)</string>
     <string name="item_label_damage_large">Damage (L)</string>
 
     <string name="item_label_skill">Skill</string>
-    <string name="item_label_strike">Strike</string>
-    <string name="item_label_to_hit">To hit</string>
-    <string name="item_label_handed">Handed</string>
+    <string name="item_label_strike">Attack type</string>
+    <string name="item_label_to_hit">To-hit</string>
+    <string name="item_label_handed">Handedness</string>
 
     <string name="item_label_armor_type">Type</string>
     <string name="item_label_ac">AC</string>
@@ -126,11 +141,11 @@
     <string name="item_label_nutrition">Nutrition</string>
     <string name="item_label_price">Price</string>
     <string name="item_label_weight">Weight</string>
-    <string name="item_label_probability">Probability</string>
+    <string name="item_label_probability">Spawn probability</string>
     <string name="item_section_weapon">Weapon</string>
     <string name="item_section_armor">Armor</string>
     <string name="item_section_effect">Effect</string>
-    <string name="item_section_spellbook">Spell</string>
+    <string name="item_section_spellbook">Spellbook</string>
     <string name="item_section_writing">Writing</string>
     <string name="item_writing_ink">Magic marker ink: %1$d–%2$d charges</string>
     <string name="item_section_flags">Flags</string>
@@ -156,13 +171,13 @@
 
     <!-- Preference PriceID -->
     <string name="pref_price_id_enable">Price identification</string>
-    <string name="pref_price_id_enable_desc">Tap a buy/sell price, or long-press a menu item, to identify it by price.</string>
+    <string name="pref_price_id_enable_desc">Tap a buy or sell price, or long-press a menu item and choose a price, to open price identification.</string>
 
     <string name="pref_monster_info_enable">Monster information</string>
-    <string name="pref_monster_info_enable_desc">Highlight monster names in the message list.</string>
+    <string name="pref_monster_info_enable_desc">Highlight monster names in messages. Tap a highlighted name to view monster information.</string>
 
     <string name="pref_item_info_enable">Item information</string>
-    <string name="pref_item_info_enable_desc">Long-press a menu item to view item or category details, and highlight item names in messages.</string>
+    <string name="pref_item_info_enable_desc">Highlight item names in messages. Tap a highlighted name, or long-press a menu item, to view item details.</string>
 
     <!-- Preference Map -->
     <string name="pref_map_header">Map</string>
@@ -171,7 +186,7 @@
     <string name="pref_map_tile_nevanda">Nevanda</string>
     <string name="pref_map_tile_pixelhack">PixelHack</string>
     <string name="pref_map_tile_custom">Custom</string>
-    <string name="pref_map_tile_ascii">Ascii</string>
+    <string name="pref_map_tile_ascii">ASCII</string>
     <string name="custom_tileset_title">Custom tileset</string>
     <string name="custom_tileset_choose_image">Choose image</string>
     <string name="custom_tileset_tile_width">Tile width</string>
@@ -184,7 +199,7 @@
     <string name="pref_map_animations_desc">Show small effects such as the step arrow when tapping the map</string>
     <string name="pref_map_indicator">Show indicator</string>
     <string name="pref_map_last_travel_indicator">Show last travel indicator</string>
-    <string name="pref_map_indicator_desc">Show map symbol indicator.</string>
+    <string name="pref_map_indicator_desc">Show map symbol indicators.</string>
     <string name="pref_map_indicator_symbols">Indicator symbols</string>
     <string name="map_popup_look">Look</string>
     <string name="map_popup_run">Run</string>
@@ -240,12 +255,9 @@
     <string name="permission_audio">Audio permission</string>
     <string name="permission_granted">Permission has been granted. </string>
     <string name="permission_denied">The audio permission is blocked. You need to grant it manually in the app settings.</string>
-    <string name="permission_denied_hint">NetHack need permission to play user sound.</string>
+    <string name="permission_denied_hint">NetHack needs permission to play user sounds.</string>
     <string name="permission_open_settings">Open settings</string>
 
-    <!-- special menu header   -->
-    <string name="menu_header_direction">In what direction</string>
-    <string name="menu_header_spells">(?:Currently known spells|Choose which spell to cast)</string>
 
     <!-- menu match command (M"regex") -->
     <string name="menu_match_not_found">No menu entry matches \"%1$s\"</string>
@@ -261,12 +273,12 @@
     <string name="monster_field_speed">Speed</string>
     <string name="monster_field_ac">AC</string>
     <string name="monster_field_mr">MR</string>
-    <string name="monster_field_frequency">Freq</string>
+    <string name="monster_field_frequency">Frequency</string>
     <string name="monster_field_weight">Weight</string>
     <string name="monster_field_nutrition">Nutrition</string>
     <string name="monster_field_resistances">Resistances</string>
     <string name="monster_conveyed_line">Conveyed: %1$s</string>
     <string name="monster_field_attributes">Attributes</string>
-    <string name="monster_genocidable_yes">genocidable</string>
+    <string name="monster_genocidable_yes">Genocidable</string>
 
 </resources>

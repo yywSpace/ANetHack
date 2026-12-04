@@ -131,8 +131,26 @@ class NewMessageColorPreference @JvmOverloads constructor(
         sample.setTextColor(selected.toColor())
     }
 
-    private fun NHColor.displayName(): String =
-        name.removePrefix("CLR_").replace('_', ' ').lowercase()
+    private fun NHColor.displayName(): String {
+        val res = when (this) {
+            NHColor.CLR_BLACK -> R.string.color_name_black
+            NHColor.CLR_RED -> R.string.color_name_red
+            NHColor.CLR_GREEN -> R.string.color_name_green
+            NHColor.CLR_BROWN -> R.string.color_name_brown
+            NHColor.CLR_BLUE -> R.string.color_name_blue
+            NHColor.CLR_MAGENTA -> R.string.color_name_magenta
+            NHColor.CLR_CYAN -> R.string.color_name_cyan
+            NHColor.CLR_GRAY -> R.string.color_name_gray
+            NHColor.CLR_ORANGE -> R.string.color_name_orange
+            NHColor.CLR_BRIGHT_GREEN -> R.string.color_name_bright_green
+            NHColor.CLR_YELLOW -> R.string.color_name_yellow
+            NHColor.CLR_BRIGHT_BLUE -> R.string.color_name_bright_blue
+            NHColor.CLR_BRIGHT_MAGENTA -> R.string.color_name_bright_magenta
+            NHColor.CLR_BRIGHT_CYAN -> R.string.color_name_bright_cyan
+            else -> R.string.color_name_white
+        }
+        return context.getString(res)
+    }
 
     private fun contrastColor(color: Int): Int =
         if (Color.luminance(color) > 0.55f) Color.BLACK else Color.WHITE

@@ -13,6 +13,15 @@
             app:entries="@array/theme_mode_array"
             app:entryValues="@array/theme_mode_value"/>
 
+        <ListPreference
+            app:key="uiLanguage"
+            app:title="@string/pref_ui_language"
+            app:iconSpaceReserved="false"
+            app:useSimpleSummaryProvider="true"
+            app:defaultValue="system"
+            app:entries="@array/ui_language_array"
+            app:entryValues="@array/ui_language_value"/>
+
         <com.yywspace.anethack.setting.NewMessageColorPreference
             app:key="messageNewColor"
             app:title="@string/pref_ui_message_color"

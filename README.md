@@ -95,6 +95,13 @@ Resolve conflicts in the Android integration files if prompted, then continue
 with `git rebase --continue`. The Gradle asset task regenerates the bundled
 data on the next build, so do not copy `nhdat` or `tile.c` by hand.
 
+## UI language
+
+The UI language defaults to the installed build: the Chinese package starts in
+Simplified Chinese and the English package starts in English. The setting also
+offers Follow system, English, and 简体中文. Changing it only affects Android
+resources, not the game core language.
+
 ## Bundled NetHack data
 
 The game data archive is generated from the current NetHack submodule by the

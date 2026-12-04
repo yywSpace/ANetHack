@@ -5,6 +5,7 @@ import com.yywspace.anethack.log.AppLog
 import com.yywspace.anethack.log.CrashHandler
 import com.yywspace.anethack.log.CrashLog
 import com.yywspace.anethack.log.DumpLog
+import com.yywspace.anethack.i18n.AppLanguage
 import com.yywspace.anethack.theme.AppTheme
 
 /**
@@ -17,6 +18,7 @@ import com.yywspace.anethack.theme.AppTheme
 class NHApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        AppLanguage.apply(this)
         AppTheme.applyTheme(this)
         AppLog.init(this)
         CrashLog.init(this)

@@ -5,13 +5,12 @@ import com.yywspace.anethack.R
 /** 价格鉴定的查询模式；业务逻辑只比较枚举，不比较界面文字。 */
 enum class PriceMode(
     val labelRes: Int,
-    val quoteRes: Int?,
-    /** 内部解析键，只用于 TradeInfo.mode；界面文字用 quoteRes/labelRes。 */
+    /** 内部解析键，只用于 TradeInfo.mode；界面文字用 labelRes。 */
     val quoteKey: String?
 ) {
-    BASE(R.string.price_id_mode_base, null, null),
-    BUY(R.string.price_id_mode_buy, R.string.price_quote_buy, "buy"),
-    SELL(R.string.price_id_mode_sell, R.string.price_quote_sell, "sell");
+    BASE(R.string.price_id_mode_base, null),
+    BUY(R.string.price_id_mode_buy, "buy"),
+    SELL(R.string.price_id_mode_sell, "sell");
 }
 
 /** 价格鉴定的附加条件。 */

@@ -16,6 +16,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_nh_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_nh_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ANetHack"
@@ -35,12 +36,12 @@
             android:name=".setting.SettingsActivity"
             android:exported="false"
             android:parentActivityName=".NetHackActivity"
-            android:label="@string/activity_settings_title" />
+            android:label="@string/settings_title" />
         <activity
             android:name=".setting.ConfigEditActivity"
             android:exported="false"
             android:parentActivityName=".setting.SettingsActivity"
-            android:label="@string/activity_config_edit_title" />
+            android:label="@string/config_edit_title" />
         <activity
             android:name=".NetHackActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"

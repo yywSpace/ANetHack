@@ -1,0 +1,284 @@
+<resources>
+    <string name="app_name">ANetHack</string>
+    <string name="play_mod_normal">普通模式</string>
+    <string name="play_mod_discover">探索模式</string>
+    <string name="play_mod_wizard">巫师模式</string>
+    <string name="player_select">选择要载入的存档</string>
+    <string name="player_input">请输入玩家名称</string>
+    <string name="player_add">点击开始新游戏</string>
+    <string name="player_name_too_long">玩家名称 %s 过长。</string>
+    <string name="ext_cmd_select">扩展命令</string>
+    <string name="message_history">消息记录</string>
+    <string name="item_amount_select">选择 %s 的数量</string>
+    <string name="minimap_desc">小地图</string>
+    <string name="map_title">地图</string>
+    <string name="number_select">请输入数量</string>
+    <string name="menu_long_press_amount">选择数量</string>
+    <string name="menu_item_count">×%1$d</string>
+    <string name="menu_long_press_info">查看物品信息</string>
+    <string name="menu_long_press_category">查看全部 %1$s 物品</string>
+    <string name="menu_long_press_price_buy">查看买入价格 %1$s</string>
+    <string name="menu_long_press_price_sell">查看卖出价格 %1$s</string>
+    <string name="menu_long_press_price">查看价格 %1$s</string>
+    <string name="menu_item_info_not_found">没有找到物品信息。</string>
+    <string name="dialog_confirm">确认</string>
+    <string name="dialog_cancel">取消</string>
+    <string name="dialog_select_all">全选</string>
+    <string name="dialog_clear_all">全部清除</string>
+    <string name="key_dot_status_desc">状态点图标</string>
+    <string name="menu_item_tile_desc">菜单图块图标</string>
+    <string name="run_mode_run">跑步</string>
+    <string name="run_mode_travel">旅行</string>
+    <string name="run_mode_walk">行走</string>
+
+    <string name="settings_title">设置</string>
+    <string name="config_menu_save">保存</string>
+    <string name="config_menu_import">导入</string>
+    <string name="config_menu_export">导出</string>
+    <string name="config_imported">已从所选文件导入配置</string>
+    <string name="config_exported">已将配置导出到所选文件</string>
+    <string name="config_import_failed">导入失败：无法读取文件</string>
+    <string name="config_export_failed">导出失败：无法写入所选文件</string>
+    <string name="config_edit_title">配置</string>
+    <string name="config_save_dialog_title">保存配置？</string>
+    <string name="config_save_dialog_msg">要保存配置文件吗？更改将在下一局游戏中生效。</string>
+
+    <!-- Price identification -->
+    <string name="pride_id_title">价格鉴定</string>
+    <string name="pride_id_charisma_label">魅力</string>
+    <string name="pride_id_price_label">价格</string>
+    <string name="pride_id_surcharge_label">附加费</string>
+    <string name="pride_id_type_label">物品种类</string>
+    <string name="pride_id_mode_label">模式</string>
+    <string name="price_id_surcharge_none">无</string>
+    <string name="price_id_surcharge_tourist">经验低于 15 的游客</string>
+    <string name="price_id_surcharge_shirt">穿着外露的衬衫</string>
+    <string name="price_id_surcharge_cap">戴着傻瓜帽</string>
+    <string name="price_id_search">搜索</string>
+    <string name="price_id_mode_sell">卖出</string>
+    <string name="price_id_mode_buy">买入</string>
+    <string name="price_id_mode_base">基础</string>
+
+    <!-- Preference UI -->
+    <string name="pref_ui_header">界面</string>
+    <string name="pref_ui_language">语言</string>
+    <string name="pref_ui_language_system">跟随系统</string>
+    <string name="language_english">English</string>
+    <string name="language_chinese">简体中文</string>
+    <string name="pref_ui_theme_mode">主题</string>
+    <string name="pref_ui_theme_system">跟随系统</string>
+    <string name="pref_ui_theme_light">浅色</string>
+    <string name="pref_ui_theme_dark">深色</string>
+    <string name="pref_ui_immersive_mode">沉浸模式</string>
+    <string name="pref_ui_immersive_mode_desc">隐藏系统界面。</string>
+    <string name="asset_loading">正在加载游戏资源…</string>
+    <string name="asset_loading_failed">游戏资源准备失败</string>
+    <string name="pref_ui_message_color">新消息颜色</string>
+    <string name="color_name_black">黑色</string>
+    <string name="color_name_red">红色</string>
+    <string name="color_name_green">绿色</string>
+    <string name="color_name_brown">棕色</string>
+    <string name="color_name_blue">蓝色</string>
+    <string name="color_name_magenta">品红色</string>
+    <string name="color_name_cyan">青色</string>
+    <string name="color_name_gray">灰色</string>
+    <string name="color_name_orange">橙色</string>
+    <string name="color_name_bright_green">亮绿色</string>
+    <string name="color_name_yellow">黄色</string>
+    <string name="color_name_bright_blue">亮蓝色</string>
+    <string name="color_name_bright_magenta">亮品红色</string>
+    <string name="color_name_bright_cyan">亮青色</string>
+    <string name="color_name_white">白色</string>
+
+    <string name="pref_ui_message_color_sample">要鉴定你的财产吗？</string>
+    <string name="pref_ui_text_reflow">文本重排</string>
+    <string name="pref_ui_text_reflow_desc">将原本按终端宽度折行的文本重新合并，让段落按屏幕宽度重新排版。</string>
+
+    <!-- Preference Log -->
+    <string name="pref_log_app">应用日志</string>
+    <string name="pref_log_app_summary">最近的应用消息</string>
+    <string name="pref_log_crash">上次崩溃</string>
+    <string name="pref_log_crash_summary">最近的崩溃报告</string>
+    <string name="pref_log_export">导出日志</string>
+    <string name="pref_log_export_summary">分享应用日志和崩溃报告</string>
+    <string name="pref_log_clear_logs">清除日志</string>
+    <string name="pref_log_clear_logs_summary">删除应用日志和崩溃报告</string>
+    <string name="pref_log_clear_logs_confirm">删除应用日志和所有崩溃报告？</string>
+    <string name="pref_log_no_crash">没有崩溃报告</string>
+    <string name="pref_log_no_app">暂无应用日志</string>
+    <string name="pref_dump_header">转储日志</string>
+    <string name="pref_log_header">日志</string>
+    <string name="pref_log_clear">清除转储日志</string>
+    <string name="pref_log_clear_desc">删除所有已保存的转储日志</string>
+    <string name="pref_log_clear_confirm">删除全部 %1$d 个转储日志？</string>
+    <string name="pref_log_cleared">转储日志已清除</string>
+    <string name="pref_log_dump_empty">没有转储日志</string>
+    <string name="pref_log_dump">转储日志</string>
+    <string name="pref_log_dump_summery">记录游戏结束时状态的日志。</string>
+
+    <!-- Preference Sound -->
+    <string name="pref_sound_header">声音</string>
+    <string name="pref_sound_user">用户音效</string>
+    <string name="pref_sound_user_summery">播放自定义音效文件；详见配置文件的用户音效部分。</string>
+    <string name="pref_sound_internal">内置音效</string>
+    <string name="pref_sound_internal_summery">播放 NetHack 提供的内置音效。</string>
+
+    <string name="item_label_damage_small">伤害（小）</string>
+    <string name="item_label_damage_large">伤害（大）</string>
+
+    <string name="item_label_skill">技能</string>
+    <string name="item_label_strike">攻击方式</string>
+    <string name="item_label_to_hit">命中</string>
+    <string name="item_label_handed">持握方式</string>
+
+    <string name="item_label_armor_type">护甲类型</string>
+    <string name="item_label_ac">护甲</string>
+    <string name="item_label_mc">魔法防护</string>
+    <string name="item_label_spell_level">法术等级</string>
+    <string name="item_label_school">学派</string>
+    <string name="item_label_pw_cost">能量消耗</string>
+    <string name="item_label_direction">方向</string>
+    <string name="item_label_nutrition">营养</string>
+    <string name="item_label_price">价格</string>
+    <string name="item_label_weight">重量</string>
+    <string name="item_label_probability">生成概率</string>
+    <string name="item_section_weapon">武器</string>
+    <string name="item_section_armor">护甲</string>
+    <string name="item_section_effect">效果</string>
+    <string name="item_section_spellbook">法术书</string>
+    <string name="item_section_writing">书写</string>
+    <string name="item_writing_ink">魔笔墨水：%1$d–%2$d 点</string>
+    <string name="item_section_flags">标志</string>
+    <string name="item_lookup_title">物品</string>
+    <string name="item_lookup_hint">搜索物品</string>
+    <string name="item_lookup_search">搜索</string>
+    <string name="item_value_na">—</string>
+
+    <!-- Preference Config -->
+    <string name="pref_config_header">配置</string>
+    <string name="pref_config_edit">编辑配置文件</string>
+    <string name="pref_config_wizard_kit">编辑巫师装备</string>
+
+    <!-- Preference Information lookups -->
+    <string name="pref_info_lookups">信息查询</string>
+    <string name="pref_info_lookups_desc">配置价格、怪物和物品信息。</string>
+
+    <string name="pref_menu_actions">菜单操作</string>
+    <string name="pref_menu_actions_desc">选择长按菜单项时显示的操作。</string>
+    <string name="pref_menu_action_amount">数量</string>
+    <string name="pref_menu_action_item">物品信息</string>
+    <string name="pref_menu_action_price">价格信息</string>
+
+    <!-- Preference PriceID -->
+    <string name="pref_price_id_enable">价格鉴定</string>
+    <string name="pref_price_id_enable_desc">点击买入或卖出价格，或长按菜单项并选择价格，打开价格鉴定。</string>
+
+    <string name="pref_monster_info_enable">怪物信息</string>
+    <string name="pref_monster_info_enable_desc">在消息中高亮怪物名称；点击高亮名称可查看怪物信息。</string>
+
+    <string name="pref_item_info_enable">物品信息</string>
+    <string name="pref_item_info_enable_desc">在消息中高亮物品名称；点击高亮名称，或长按菜单项，可查看物品详情。</string>
+
+    <!-- Preference Map -->
+    <string name="pref_map_header">地图</string>
+    <string name="pref_map_tileset">图块集</string>
+    <string name="pref_map_tile_default">默认</string>
+    <string name="pref_map_tile_nevanda">Nevanda</string>
+    <string name="pref_map_tile_pixelhack">PixelHack</string>
+    <string name="pref_map_tile_custom">自定义</string>
+    <string name="pref_map_tile_ascii">ASCII</string>
+    <string name="custom_tileset_title">自定义图块集</string>
+    <string name="custom_tileset_choose_image">选择图片</string>
+    <string name="custom_tileset_tile_width">图块宽度</string>
+    <string name="custom_tileset_tile_height">图块高度</string>
+    <string name="custom_tileset_no_image">请先选择图块图片</string>
+    <string name="custom_tileset_invalid_size">图块尺寸与图片不匹配</string>
+    <string name="custom_tileset_saved">自定义图块集已保存</string>
+    <string name="custom_tileset_invalid_image">无法载入自定义图块集，已使用默认图块集。</string>
+    <string name="pref_map_animations">播放动画</string>
+    <string name="pref_map_animations_desc">点击地图时显示脚步箭头等小动画。</string>
+    <string name="pref_map_indicator">显示指示符</string>
+    <string name="pref_map_last_travel_indicator">显示上次旅行目的地指示符</string>
+    <string name="pref_map_indicator_desc">显示地图上的符号指示符。</string>
+    <string name="pref_map_indicator_symbols">指示符号</string>
+    <string name="map_popup_look">查看</string>
+    <string name="map_popup_run">跑步</string>
+    <string name="map_popup_travel">旅行</string>
+    <string name="pref_map_smooth_camera">平滑镜头</string>
+    <string name="pref_map_minimap">显示小地图</string>
+    <string name="pref_map_minimap_desc">在右上角显示小地图。</string>
+    <string name="pref_map_smooth_camera_desc">跟随玩家时平滑移动镜头。</string>
+    <string name="pref_map_dead_zone">跟随缓冲范围</string>
+    <string name="pref_map_dead_zone_desc">玩家离开该缓冲范围（%）后，镜头开始跟随。</string>
+    <string name="pref_map_travel_after_panned">拖动地图后旅行</string>
+    <string name="pref_map_travel_after_panned_desc">地图被拖动且玩家在跟随缓冲区外时，点击地图会开始旅行。</string>
+
+    <!-- Preference Keyboard -->
+    <string name="pref_keyboard_header">键盘</string>
+    <string name="pref_keyboard_vibrate">键盘震动</string>
+    <string name="pref_keyboard_command_panel">编辑命令</string>
+    <string name="pref_keyboard_command_panel_desc">底部命令栏、扩展面板和自定义键盘行</string>
+    <string name="command_bar_keyboard_switch">显示或隐藏键盘</string>
+    <string name="command_bar_extra">更多命令</string>
+    <string name="command_bar_settings_switch">打开设置</string>
+    <string name="command_bar_add">+</string>
+    <string name="command_editor_keyboard">自定义键盘</string>
+    <string name="command_editor_group">第 %1$d 组</string>
+    <string name="command_editor_enabled">启用</string>
+    <string name="command_editor_delete">删除</string>
+    <string name="command_editor_delete_row_msg">这一行有 %1$d 个命令。</string>
+    <string name="command_editor_delete_row">删除第 %1$d 组？</string>
+    <string name="command_editor_add_group">添加组</string>
+    <string name="command_editor_bar">底部命令栏</string>
+    <string name="command_editor_extra">扩展命令面板</string>
+    <string name="command_edit_title">编辑命令</string>
+    <string name="command_add_title">添加命令</string>
+    <string name="command_delete">删除</string>
+    <string name="command_delete_confirm">删除这个命令？</string>
+    <string name="command_delete_confirm_msg">标签：%1$s\n命令：%2$s</string>
+    <string name="command_edit_label">标签</string>
+    <string name="command_edit_value">命令</string>
+    <string name="command_edit_invalid">标签和命令不能为空</string>
+    <string name="command_editor_save">保存</string>
+    <string name="command_editor_import">导入</string>
+    <string name="command_editor_export">导出</string>
+    <string name="command_editor_saved">命令已保存</string>
+    <string name="command_editor_imported">已导入底部命令 %1$d 个、扩展面板 %2$d 行、键盘命令 %3$d 行</string>
+    <string name="command_editor_exported">命令已导出到所选文件</string>
+    <string name="command_editor_import_failed">导入失败：文件不是有效的命令配置</string>
+    <string name="command_editor_export_failed">导出失败：无法写入所选文件</string>
+    <string name="unsaved_changes">保存更改？</string>
+    <string name="unsaved_changes_message">未保存的更改会丢失。保存的更改将在下一局游戏中生效。</string>
+    <string name="unsaved_changes_discard">放弃</string>
+
+    <!-- Permission -->
+    <string name="permission_audio">音频权限</string>
+    <string name="permission_granted">已授予权限。</string>
+    <string name="permission_denied">音频权限被阻止。你需要在应用设置中手动授予权限。</string>
+    <string name="permission_denied_hint">NetHack 需要权限才能播放用户音效。</string>
+    <string name="permission_open_settings">打开设置</string>
+
+
+    <!-- menu match command (M"regex") -->
+    <string name="menu_match_not_found">没有匹配“%1$s”的菜单项</string>
+
+    <!-- monster lookup -->
+    <string name="monster_lookup_title">怪物信息</string>
+    <string name="monster_lookup_hint">怪物名称</string>
+    <string name="monster_lookup_search">搜索</string>
+    <string name="monster_field_difficulty">难度</string>
+    <string name="monster_field_attacks">攻击</string>
+    <string name="monster_field_level">等级</string>
+    <string name="monster_field_experience">经验</string>
+    <string name="monster_field_speed">速度</string>
+    <string name="monster_field_ac">护甲</string>
+    <string name="monster_field_mr">魔法抗性</string>
+    <string name="monster_field_frequency">出现频率</string>
+    <string name="monster_field_weight">重量</string>
+    <string name="monster_field_nutrition">营养</string>
+    <string name="monster_field_resistances">抗性</string>
+    <string name="monster_conveyed_line">食用后可获得：%1$s</string>
+    <string name="monster_field_attributes">特性</string>
+    <string name="monster_genocidable_yes">可灭绝</string>
+
+</resources>
