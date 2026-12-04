@@ -1,0 +1,110 @@
+# Android NetHack 示例配置
+#
+# 以 # 开头的行是注释。
+# 部分选项必须在这里设置，部分可在游戏中切换。
+# 这里设置的值会覆盖设置界面的对应选项。
+#
+# Android 版没有支持全部 NetHack 选项，未知选项会被静默忽略。
+# 修改时，注释掉不需要的行，取消注释需要的行即可。
+
+# *** 选项 ***
+#
+# *** 个人偏好 ***
+#
+# 可设置角色名、职业、种族、阵营、宠物名和水果等。
+# 取消注释后按需要修改。
+#
+#OPTIONS=name:Eir,role:Valkyrie,race:Human,align:lawful
+#OPTIONS=dogname:Fido,catname:Morris,fruit:guava
+#OPTIONS=horsename:Silver
+#
+# *** 通用选项 ***
+#
+OPTIONS=!tutorial,!legacy
+OPTIONS=!cmdassist,!implicit_uncursed,!bones
+OPTIONS=scores:10 top/2 around/own
+
+OPTIONS=autounlock:apply-key + kick + force
+OPTIONS=autopickup,pickup_types:$"=/!?+
+OPTIONS=IBMgraphics,boulder:0
+
+OPTIONS=price_quotes,whatis_menu,force_invmenu,mention_walls,quick_farsight
+OPTIONS=rest_on_space,runmode:walk
+OPTIONS=lit_corridor,showexp,time,toptenwin
+OPTIONS=pile_limit:2,hilite_pile,hilite_pet
+
+# *** 按键绑定 ***
+#
+# 可修改特殊按键、菜单快捷键、扩展命令或鼠标按键。
+# 格式为“按键:命令”，可以写多行。
+#
+# therecmdmenu 是 mouse1 的默认绑定，会打开点击位置的操作菜单。
+#BINDINGS=mouse1:therecmdmenu
+#
+# mouseaction 会直接执行点击位置最可能的操作：
+# 行走、攻击、打开、拾取、使用楼梯或休息。
+#BINDINGS=mouse1:mouseaction
+
+# *** 菜单颜色 ***
+#
+# 用正则表达式匹配菜单文字并着色。
+# 这里的正则必须匹配核心实际输出的语言。
+# http://nethackwiki.com/wiki/Menucolors
+OPTIONS=color,menucolors
+MENUCOLOR="受祝福的|被祝福的"=cyan&bold
+MENUCOLOR="被诅咒的"=orange&bold
+MENUCOLOR="无诅咒的|未诅咒的"=green
+MENUCOLOR="圣水"=cyan&bold
+MENUCOLOR="邪水"=orange&bold
+MENUCOLOR="被诅咒的.*\(已穿戴\)"=orange&underline
+MENUCOLOR="消除魔杖|负重石"=red&underline
+MENUCOLOR="岩德护身符"=magenta
+MENUCOLOR="金币"=yellow
+
+# *** 状态高亮 ***
+#
+# 高亮效果保持指定回合数。
+OPTIONS=statushilites:10
+
+# 其他状态
+OPTIONS=hilite_status:gold/always/yellow
+OPTIONS=hilite_status:characteristics/up/green/down/red
+OPTIONS=hilite_status:experience-level/up/green/down/red
+
+# 生命值
+OPTIONS=hilite_status:hitpoints/100%/green/<100%/green/<70%/yellow
+OPTIONS=hilite_status:hitpoints/<50%/orange/<30%/red&bold
+OPTIONS=hilite_status:hitpoints/<15%/red&inverse
+
+# 能量
+OPTIONS=hilite_status:power/100%/blue/<100%/blue/<70%/yellow
+OPTIONS=hilite_status:power/<50%/orange/<30%/red&bold
+
+# 状态
+OPTIONS=hilite_status:condition/movement/green
+OPTIONS=hilite_status:condition/minor_troubles/orange
+OPTIONS=hilite_status:condition/major_troubles/red&inverse
+OPTIONS=hilite_status:condition/blind/red/stun/red
+
+# 饥饿
+OPTIONS=hilite_status:hunger/satiated/yellow/hungry/orange
+OPTIONS=hilite_status:hunger/weak/red&bold/fainting/red&inverse
+OPTIONS=hilite_status:hunger/fainted/red&inverse
+
+# 负重
+OPTIONS=hilite_status:carrying-capacity/burdened/yellow/stressed/orange
+OPTIONS=hilite_status:carrying-capacity/strained/red&bold
+OPTIONS=hilite_status:carrying-capacity/overtaxed/red&inverse
+OPTIONS=hilite_status:carrying-capacity/overloaded/red&inverse
+
+# *** 用户音效 ***
+#
+# 在 Android 上需要先在设置中启用用户音效，并授予音频权限。
+# SOUNDDIR 指向 Music 或 Download 等媒体目录。
+# SOUND 把消息文本映射到音频文件，匹配文本需与核心输出语言一致。
+#
+#SOUNDDIR=/sdcard/Music/NetHack
+#SOUNDDIR=/sdcard/Download/NetHack
+#SOUND=MESG "门锁住了" "lock.wav" 100
+#SOUND=MESG "你听到门打开的声音" "door_open.wav" 80
+#SOUND=MESG hide "^你挥空了" "swing.mp3" 75

@@ -55,17 +55,22 @@ class AssetsLoader(
 
     /** 用户配置只在不存在时从模板初始化，资源更新不覆盖用户修改 */
     private fun ensureUserConfig() {
-        val template = File(baseDir, "nethackdir/nethackrc.default")
+        val suffix = if (BuildConfig.IS_CN_CORE) ".zh" else ""
+        val template = File(baseDir, "nethackdir/nethackrc.default$suffix")
+            .takeIf { it.exists() }
+            ?: File(baseDir, "nethackdir/nethackrc.default")
         val userConf = File(baseDir, "nethackdir/.nethackrc")
         if (!userConf.exists() && template.exists()) {
-            AppLog.i(TAG, "initialize user config from template")
+            AppLog.i(TAG, "initialize user config from template: ${template.name}")
             template.copyTo(userConf)
         }
 
-        val kitTemplate = File(baseDir, "nethackdir/wizkit.default")
+        val kitTemplate = File(baseDir, "nethackdir/wizkit.default$suffix")
+            .takeIf { it.exists() }
+            ?: File(baseDir, "nethackdir/wizkit.default")
         val wizkit = File(baseDir, "nethackdir/wizkit")
         if (!wizkit.exists() && kitTemplate.exists()) {
-            AppLog.i(TAG, "initialize wizard kit from template")
+            AppLog.i(TAG, "initialize wizard kit from template: ${kitTemplate.name}")
             kitTemplate.copyTo(wizkit)
         }
 

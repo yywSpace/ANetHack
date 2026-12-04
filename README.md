@@ -102,6 +102,13 @@ Simplified Chinese and the English package starts in English. The setting also
 offers Follow system, English, and 简体中文. Changing it only affects Android
 resources, not the game core language.
 
+## Default config templates
+
+A fresh install initializes `.nethackrc` and `wizkit` from the template for
+the installed core. The Chinese core uses `nethackrc.default.zh` and
+`wizkit.default.zh`; other cores use the base templates. Existing user files
+are never overwritten.
+
 ## Bundled NetHack data
 
 The game data archive is generated from the current NetHack submodule by the
