@@ -53,7 +53,7 @@ OPTIONS=pile_limit:2,hilite_pile,hilite_pet
 #BINDINGS=mouse1:therecmdmenu
 # mouseaction performs the most likely action for the clicked spot directly:
 # walk, attack, open, pick up, use stairs, or rest.
-#BINDINGS=mouse1:mouseaction
+BINDINGS=mouse1:mouseaction
 
 # *** Menu Color ***
 #

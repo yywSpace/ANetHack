@@ -43,7 +43,7 @@ OPTIONS=pile_limit:2,hilite_pile,hilite_pet
 #
 # mouseaction 会直接执行点击位置最可能的操作：
 # 行走、攻击、打开、拾取、使用楼梯或休息。
-#BINDINGS=mouse1:mouseaction
+BINDINGS=mouse1:mouseaction
 
 # *** 菜单颜色 ***
 #
