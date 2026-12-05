@@ -20,9 +20,9 @@ android {
         applicationId = if (isCn) "com.yywspace.anethack.cn" else "com.yywspace.anethack"
         minSdk = 29
         targetSdk = 34
-        versionCode = 12
+        versionCode = 13
         // 版本格式：<native版本>-app<主版本>.<次版本>.<修订版本>
-        versionName = "5.0.0-app3.5.0"
+        versionName = "5.0.0-app3.5.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "IS_CN_CORE", isCn.toString())
