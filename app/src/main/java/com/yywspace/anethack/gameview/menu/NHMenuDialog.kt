@@ -49,7 +49,9 @@ object NHMenuDialog {
         val adapter = NHMenuAdapter(rows, request.mode, nh.tileSet, nh.prefs.priceId)
         view.findViewById<RecyclerView>(R.id.menu_item_list).apply {
             layoutManager = LinearLayoutManager(context)
-            if (title.isEmpty()) {
+            val firstIsHeader = request.mode != NHMenuSelectMode.NONE &&
+                rows.firstOrNull()?.isHeader() == true
+            if (title.isEmpty() && !firstIsHeader) {
                 val top = (16 * resources.displayMetrics.density).toInt()
                 setPadding(paddingLeft, top, paddingRight, paddingBottom)
             }
