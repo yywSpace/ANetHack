@@ -22,6 +22,7 @@ data class NHMenuRow(
 
     val glyph get() = entry.glyph
     val flags get() = entry.flags
+    val isObject get() = entry.isObject
     val identifier get() = entry.identifier
     val accelerator get() = entry.accelerator
 

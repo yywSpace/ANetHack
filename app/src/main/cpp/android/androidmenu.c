@@ -38,6 +38,7 @@ void and_add_menu(winid window, const glyph_info * glyph, const union any * iden
         char groupacc, int attr, int clr, const char *str, unsigned int itemflags)
 {
     boolean preselected = (boolean) ((itemflags & MENU_ITEMFLAGS_SELECTED) != 0);
+    boolean is_object = glyph_is_object(glyph->glyph);
     int tile = glyph->gm.tileidx;
     int glyph_flags = (int) glyph->gm.glyphflags;
     int menu_color = clr, menu_attr = attr;
@@ -55,7 +56,7 @@ void and_add_menu(winid window, const glyph_info * glyph, const union any * iden
     if(menu_attr)
         menu_attr = 1<<menu_attr;
     jstring jstr = char2Jstring(jEnv, str);
-    JNICallV(jAddMenu, window, tile, glyph_flags, (long long )identifier->a_lptr, accelerator, groupacc, menu_attr, menu_color, jstr, preselected)
+    JNICallV(jAddMenu, window, tile, glyph_flags, (long long )identifier->a_lptr, accelerator, groupacc, menu_attr, menu_color, jstr, preselected, is_object)
     if (jstr) (*jEnv)->DeleteLocalRef(jEnv, jstr);
 }
 

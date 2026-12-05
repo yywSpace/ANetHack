@@ -73,7 +73,8 @@ class NHMenuAdapter(
                 true
             }
             itemView.setOnLongClickListener {
-                onItemLongClick?.invoke(it, position, menuItem)
+                if (menuItem.isObject)
+                    onItemLongClick?.invoke(it, position, menuItem)
                 true
             }
             itemView.setOnClickListener {

@@ -10,5 +10,6 @@ data class NHMenuEntry(
     val text: String,
     val attr: Int,
     val color: Int,
-    val preselected: Boolean
+    val preselected: Boolean,
+    val isObject: Boolean
 )

@@ -201,13 +201,14 @@ class NetHack(
         attr: Int,
         clr:Int,
         text: String,
-        preselected: Boolean
+        preselected: Boolean,
+        isObject: Boolean
     ) {
         // winid window,  const glyph_info * glyph, const union any * identifier, char accelerator, char groupacc, int attr, int clr, const char *str, unsigned int itemflags
         session.windows.menuWindow(window)?.add(
             NHMenuEntry(
                 glyph, flags, identifier, accelerator, groupAcc,
-                text, attr, clr, preselected
+                text, attr, clr, preselected, isObject
             )
         )
     }
