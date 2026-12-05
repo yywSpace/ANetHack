@@ -44,56 +44,11 @@ connects to the NetHack C core through JNI.
 Initialize the core and Lua submodules with:
 
 ```text
-git submodule update --init app/src/main/cpp/NetHack app/src/main/cpp/Lua
+git submodule update --init --recursive app/src/main/cpp/NetHack app/src/main/cpp/Lua
 ```
 
-## Core branches
-
-The fork keeps the Android and Chinese changes separate:
-
-```text
-NetHack-5.0          upstream NetHack
-NetHack-5.0-and      Android integration
-NetHack-5.0-cn       Chinese translation
-NetHack-5.0-and-cn   Android integration on top of the Chinese branch
-```
-
-`NetHack-5.0-and-cn` is the branch used by the Chinese build. It should contain
-the CN history plus one Android integration commit, not repeated cherry-picks.
-
-## Updating the Android core
-
-Update the upstream branch first, then rebase the Android integration commit
-onto it:
-
-```text
-git -C app/src/main/cpp/NetHack fetch upstream
-git -C app/src/main/cpp/NetHack switch NetHack-5.0
-git -C app/src/main/cpp/NetHack merge --ff-only upstream/NetHack-5.0
-git -C app/src/main/cpp/NetHack switch NetHack-5.0-and
-git -C app/src/main/cpp/NetHack rebase upstream/NetHack-5.0
-```
-
-Resolve conflicts in the Android integration files if prompted and continue
-the rebase. If `NetHack-5.0-and` has already been pushed, update the remote
-with `--force-with-lease` after a successful rebase.
-
-The combined `NetHack-5.0-and-cn` branch should then be updated from CN with
-the following procedure, not by merging `NetHack-5.0-and` into it.
-
-## Updating the CN core
-
-Fetch the CN remote and rebase the Android commit onto the latest CN history:
-
-```text
-git -C app/src/main/cpp/NetHack fetch cn
-git -C app/src/main/cpp/NetHack switch NetHack-5.0-and-cn
-git -C app/src/main/cpp/NetHack rebase cn/Nethack-CN-5.0.0
-```
-
-Resolve conflicts in the Android integration files if prompted, then continue
-with `git rebase --continue`. The Gradle asset task regenerates the bundled
-data on the next build, so do not copy `nhdat` or `tile.c` by hand.
+Branch layout, remotes, syncing, and the Chinese upstream pull request flow are
+documented in [docs/core-workflow.md](docs/core-workflow.md).
 
 ## UI language
 
@@ -178,13 +133,17 @@ Clone the repository and initialize the required submodules:
 ```text
 git clone <repository-url>
 cd ANetHack
-git submodule update --init app/src/main/cpp/NetHack app/src/main/cpp/Lua
+git submodule update --init --recursive app/src/main/cpp/NetHack app/src/main/cpp/Lua
 ```
+
+The core submodule is left on a detached HEAD at the commit recorded by this
+repository. Switch to a buildable branch before building; the branch list and
+remote setup are described in [docs/core-workflow.md](docs/core-workflow.md).
 
 For the Chinese build, select the combined core branch and build normally:
 
 ```text
-git -C app/src/main/cpp/NetHack switch NetHack-5.0-and-cn
+git -C app/src/main/cpp/NetHack switch --recurse-submodules NetHack-5.0-and-cn
 ```
 
 ```powershell
