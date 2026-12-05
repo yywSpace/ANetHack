@@ -41,23 +41,8 @@ class InfoLookupsFragment : PreferenceFragmentCompat() {
     }
 
     private fun updateMenuActionsState() {
-        val itemInfo = findPreference<CheckBoxPreference>("itemInfo")
-        val priceId = findPreference<CheckBoxPreference>("priceId")
         val menuActions = findPreference<Preference>("menuActions")
-        val itemEnabled = itemInfo?.isChecked == true
-        val priceEnabled = priceId?.isChecked == true
-
-        // 外层查询关掉后，对应 action 从已保存集合中移除，并保持不可选。
-        val prefs = SharedPreferencesUtils(requireContext())
-        val cleaned = prefs.menuActions.filter { key ->
-            key == MenuActionKey.AMOUNT.key
-                || (key == MenuActionKey.ITEM.key && itemEnabled)
-                || (key == MenuActionKey.PRICE.key && priceEnabled)
-        }.toMutableSet()
-        if (cleaned != prefs.menuActions)
-            prefs.menuActions = cleaned
-
-        menuActions?.isEnabled = itemEnabled || priceEnabled
+        menuActions?.isEnabled = true
         menuActions?.summary = menuActionsSummary()
     }
 

@@ -63,14 +63,17 @@ class NHMenuAdapter(
                 }
             }
             itemCheckBox.setOnLongClickListener {
-                if (menuItem.count >= 0)
+                if (menuItem.count > 1) {
                     onItemAmountLongClick?.invoke(it, position, menuItem)
+                } else {
+                    menuItem.isSelected = true
+                    itemCheckBox.isChecked = true
+                    notifyItemChanged(getHeaderPosition(position))
+                }
                 true
             }
             itemView.setOnLongClickListener {
-                // 只有可计数/物品菜单项才需要长按操作；普通选项不弹操作列表。
-                if (menuItem.count >= 0)
-                    onItemLongClick?.invoke(it, position, menuItem)
+                onItemLongClick?.invoke(it, position, menuItem)
                 true
             }
             itemView.setOnClickListener {

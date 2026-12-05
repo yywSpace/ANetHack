@@ -7,7 +7,6 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.NumberPicker
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -135,7 +134,7 @@ object NHMenuDialog {
         val actions = mutableListOf<MenuAction>()
         val enabledActions = nh.prefs.menuActions
 
-        if (menuItem.count >= 0) {
+        if (menuItem.count > 1) {
             actions += MenuAction(context.getString(R.string.menu_long_press_amount)) {
                 showAmountPickerDialog(context, nh, menuItem, position, adapter, mode)
             }
@@ -146,10 +145,16 @@ object NHMenuDialog {
         else
             null
         if (lookup != null && MenuActionKey.ITEM.key in enabledActions) {
-            val items = lookup.specific.ifEmpty { lookup.category }
-            if (items.isNotEmpty()) {
+            if (lookup.specific.isNotEmpty()) {
                 actions += MenuAction(context.getString(R.string.menu_long_press_info)) {
-                    showItemGroup(nh, items)
+                    showItemGroup(nh, lookup.specific)
+                }
+            }
+            if (lookup.category.isNotEmpty()) {
+                actions += MenuAction(
+                    context.getString(R.string.menu_long_press_category, lookup.type)
+                ) {
+                    showItemGroup(nh, lookup.category)
                 }
             }
         }
@@ -162,10 +167,8 @@ object NHMenuDialog {
             }
         }
 
-        if (actions.isEmpty()) {
-            Toast.makeText(context, R.string.menu_item_info_not_found, Toast.LENGTH_SHORT).show()
+        if (actions.isEmpty())
             return
-        }
         if (actions.size == 1) {
             actions.first().action()
             return
@@ -223,7 +226,7 @@ object NHMenuDialog {
         parentAdapter: NHMenuAdapter,
         mode: NHMenuSelectMode
     ) {
-        if (parentItem.count < 0) return
+        if (parentItem.count <= 1) return
         val dialogView = View.inflate(context, R.layout.dialog_amount_selecter, null)
         val amountPicker = dialogView.findViewById<NumberPicker>(R.id.item_amount_picker).apply {
             minValue = 1
