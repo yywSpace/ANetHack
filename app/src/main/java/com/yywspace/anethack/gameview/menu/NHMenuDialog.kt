@@ -52,7 +52,7 @@ object NHMenuDialog {
             val firstIsHeader = request.mode != NHMenuSelectMode.NONE &&
                 rows.firstOrNull()?.isHeader() == true
             if (title.isEmpty() && !firstIsHeader) {
-                val top = (16 * resources.displayMetrics.density).toInt()
+                val top = resources.getDimensionPixelSize(R.dimen.menu_list_top_inset)
                 setPadding(paddingLeft, top, paddingRight, paddingBottom)
             }
             this.adapter = adapter

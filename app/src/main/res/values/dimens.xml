@@ -21,4 +21,14 @@
     <dimen name="dialog_title_padding_horizontal">24dp</dimen>
     <dimen name="dialog_title_padding_vertical">18dp</dimen>
 
+    <!-- Menu rows and surrounding spacing -->
+    <dimen name="menu_item_min_height">40dp</dimen>
+    <dimen name="menu_item_checkbox_size">44dp</dimen>
+    <dimen name="menu_header_height">44dp</dimen>
+    <dimen name="menu_item_horizontal_padding">10dp</dimen>
+    <dimen name="menu_title_horizontal_padding">10dp</dimen>
+    <dimen name="menu_title_padding_top">20dp</dimen>
+    <dimen name="menu_title_padding_bottom">8dp</dimen>
+    <dimen name="menu_list_top_inset">16dp</dimen>
+
 </resources>

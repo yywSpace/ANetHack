@@ -4,12 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="10dp"
-    android:paddingEnd="10dp"
+    android:paddingStart="@dimen/menu_item_horizontal_padding"
+    android:paddingEnd="@dimen/menu_item_horizontal_padding"
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:background="?android:attr/selectableItemBackground"
-    android:minHeight="40dp">
+    android:minHeight="@dimen/menu_item_min_height">
 
     <TextView
         android:id="@+id/item_accelerator"
@@ -76,9 +76,9 @@
     <CheckBox
         android:id="@+id/item_checkbox"
         android:layout_width="wrap_content"
-        android:layout_height="44dp"
+        android:layout_height="@dimen/menu_item_checkbox_size"
         android:minWidth="0dp"
-        android:minHeight="44dp"
+        android:minHeight="@dimen/menu_item_checkbox_size"
         android:focusable="false"
         android:clickable="true"/>
 </LinearLayout>
