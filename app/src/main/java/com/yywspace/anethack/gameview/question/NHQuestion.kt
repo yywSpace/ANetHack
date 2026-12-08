@@ -3,12 +3,10 @@ package com.yywspace.anethack.gameview.question
 import android.content.Context
 import android.view.View
 import android.widget.ArrayAdapter
-import android.widget.Button
 import android.widget.EditText
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatAutoCompleteTextView
-import com.google.android.material.button.MaterialButton
 import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
 import com.yywspace.anethack.command.NHAnswerCommand
@@ -16,6 +14,7 @@ import com.yywspace.anethack.command.NHKeyCommand
 import com.yywspace.anethack.command.NHLineCommand
 import com.yywspace.anethack.gamedata.CoreText
 import com.yywspace.anethack.gameview.dialog.NHDialog
+import com.yywspace.anethack.gameview.dialog.NHDialogButtons
 import com.yywspace.anethack.gameview.dialog.NHDialogButton
 
 
@@ -77,18 +76,21 @@ class NHQuestion(val nh: NetHack) {
                 setAdapter(adapter)
             }
 
-            view.findViewById<Button>(R.id.input_btn_1).apply {
-                setText(R.string.dialog_cancel)
-                setOnClickListener {
-                    // cancel naming attempt
-                    finishLine(27.toChar().toString())
-                    nh.dialogs.dismiss(TAG_INPUT)
+            view.findViewById<NHDialogButtons>(R.id.question_input_buttons).apply {
+                visibility = View.VISIBLE
+                leftButton.apply {
+                    visibility = View.VISIBLE
+                    text = context.getString(R.string.dialog_cancel)
+                    setOnClickListener {
+                        // cancel naming attempt
+                        finishLine(27.toChar().toString())
+                        nh.dialogs.dismiss(TAG_INPUT)
+                    }
                 }
-            }
-            view.findViewById<Button>(R.id.input_btn_2).visibility = View.GONE
-            view.findViewById<Button>(R.id.input_btn_3).apply {
-                setText(R.string.dialog_confirm)
-                setOnClickListener {
+                rightButton.apply {
+                    visibility = View.VISIBLE
+                    text = context.getString(R.string.dialog_confirm)
+                    setOnClickListener {
                     val inputText =
                         view.findViewById<AppCompatAutoCompleteTextView>(R.id.dialog_question_input)
                     // cancel name
@@ -102,7 +104,8 @@ class NHQuestion(val nh: NetHack) {
                         finishLine(inputText.text.substring(0, currentBufSize))
                     else
                         finishLine(inputText.text.toString())
-                    nh.dialogs.dismiss(TAG_INPUT)
+                        nh.dialogs.dismiss(TAG_INPUT)
+                    }
                 }
             }
 
@@ -180,11 +183,16 @@ class NHQuestion(val nh: NetHack) {
             val view = View.inflate(context, R.layout.dialog_question, null)
             view.findViewById<TextView>(R.id.dialog_question).text = question
             view.findViewById<ScrollView>(R.id.dialog_question_scroll).scrollTo(0, 0)
-            view.findViewById<MaterialButton>(R.id.dialog_question_cancel).apply {
-                setOnClickListener {
-                    // 取消时使用用默认答案
-                    finishAnswer(def, -1)
-                    nh.dialogs.dismiss(TAG_QUESTION)
+            view.findViewById<NHDialogButtons>(R.id.dialog_question_buttons).apply {
+                visibility = View.VISIBLE
+                leftButton.apply {
+                    visibility = View.VISIBLE
+                    text = context.getString(R.string.dialog_cancel)
+                    setOnClickListener {
+                        // 取消时使用默认答案
+                        finishAnswer(def, -1)
+                        nh.dialogs.dismiss(TAG_QUESTION)
+                    }
                 }
             }
             view.findViewById<NHAnswerGrid>(R.id.dialog_question_answer).apply {

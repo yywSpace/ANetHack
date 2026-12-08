@@ -20,6 +20,11 @@
     <dimen name="dialog_content_padding">24dp</dimen>
     <dimen name="dialog_title_padding_horizontal">24dp</dimen>
     <dimen name="dialog_title_padding_vertical">18dp</dimen>
+    <dimen name="dialog_button_min_height">48dp</dimen>
+    <dimen name="dialog_button_padding">8dp</dimen>
+    <dimen name="dialog_button_horizontal_padding">8dp</dimen>
+    <dimen name="dialog_button_gap">8dp</dimen>
+    <dimen name="dialog_button_min_width">76dp</dimen>
 
     <!-- Menu rows and surrounding spacing -->
     <dimen name="menu_item_min_height">40dp</dimen>

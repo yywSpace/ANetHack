@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.yywspace.anethack.NetHack
+import com.yywspace.anethack.gameview.dialog.NHDialogButtons
 import com.yywspace.anethack.R
 import com.yywspace.anethack.command.NHPlayerChooseCommand
 import com.yywspace.anethack.entity.NHPlayer
@@ -79,16 +80,27 @@ class NHPlayerChoose(val nh: NetHack) {
                     }
                 }
             }
-            findViewById<MaterialButton>(R.id.player_choose_confirm).setOnClickListener {
-                val first = players.firstOrNull { item -> item.isSelected }
-                    ?: return@setOnClickListener
-                nh.dialogs.dismiss(TAG_PLAYER_LIST)
-                finishPlayerChoose(first)
-            }
-            findViewById<MaterialButton>(R.id.player_choose_cancel).setOnClickListener {
-                // 交给游戏线程退出，避免 UI 线程直接 nh_terminate
-                nh.dialogs.dismiss(TAG_PLAYER_LIST)
-                nh.command.sendCommand(NHPlayerChooseCommand(NHPlayer("", "")))
+            findViewById<NHDialogButtons>(R.id.player_choose_buttons).apply {
+                visibility = View.VISIBLE
+                leftButton.apply {
+                    visibility = View.VISIBLE
+                    text = context.getString(R.string.dialog_cancel)
+                    setOnClickListener {
+                        // 交给游戏线程退出，避免 UI 线程直接 nh_terminate
+                        nh.dialogs.dismiss(TAG_PLAYER_LIST)
+                        nh.command.sendCommand(NHPlayerChooseCommand(NHPlayer("", "")))
+                    }
+                }
+                rightButton.apply {
+                    visibility = View.VISIBLE
+                    text = context.getString(R.string.dialog_confirm)
+                    setOnClickListener {
+                        val first = players.firstOrNull { item -> item.isSelected }
+                            ?: return@setOnClickListener
+                        nh.dialogs.dismiss(TAG_PLAYER_LIST)
+                        finishPlayerChoose(first)
+                    }
+                }
             }
         }
 
@@ -156,8 +168,14 @@ class NHPlayerChoose(val nh: NetHack) {
             }
         }
 
-        view.findViewById<MaterialButton>(R.id.player_input_confirm).setOnClickListener {
-            val playMod = when (playModG.checkedRadioButtonId) {
+        val inputButtons = view.findViewById<NHDialogButtons>(R.id.player_input_buttons).apply {
+            visibility = View.VISIBLE
+        }
+        inputButtons.rightButton.apply {
+            visibility = View.VISIBLE
+            text = context.getString(R.string.dialog_confirm)
+            setOnClickListener {
+                val playMod = when (playModG.checkedRadioButtonId) {
                 R.id.play_mod_normal -> PLAY_MOD_NORMAL
                 R.id.play_mod_discover -> PLAY_MOD_DISCOVER
                 R.id.play_mod_wizard -> PLAY_MOD_WIZARD
@@ -174,10 +192,13 @@ class NHPlayerChoose(val nh: NetHack) {
                 ).show()
                 return@setOnClickListener
             }
-            onConfirm(NHPlayer(player, playMod))
+                onConfirm(NHPlayer(player, playMod))
+            }
         }
-        view.findViewById<MaterialButton>(R.id.player_input_cancel).setOnClickListener {
-            onCancel()
+        inputButtons.leftButton.apply {
+            visibility = View.VISIBLE
+            text = context.getString(R.string.dialog_cancel)
+            setOnClickListener { onCancel() }
         }
         return view
     }

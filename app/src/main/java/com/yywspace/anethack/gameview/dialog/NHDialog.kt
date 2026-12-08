@@ -6,14 +6,12 @@ import android.graphics.Color
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.google.android.material.button.MaterialButton
 import com.yywspace.anethack.R
 
 data class NHDialogButton(
@@ -63,8 +61,6 @@ class NHDialog(
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)
         val horizontalMargin = context.resources.getDimensionPixelSize(R.dimen.dialog_horizontal_margin)
-        val density = context.resources.displayMetrics.density
-        fun dp(value: Int) = (value * density).toInt()
         val contentView = content
         val contentPadding = context.resources.getDimensionPixelSize(R.dimen.dialog_content_padding)
         contentView.setPadding(contentPadding, 0, contentPadding, 0)
@@ -88,34 +84,18 @@ class NHDialog(
 
         container.addView(contentView, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
 
-        if (leftButton != null || middleButton != null || rightButton != null) {
-            val row = LinearLayout(context).apply {
-                orientation = LinearLayout.HORIZONTAL
-                setPadding(dp(8), dp(8), dp(8), dp(8))
+        val buttons = NHDialogButtons(context).apply {
+            setButtons(
+                this@NHDialog.leftButton,
+                this@NHDialog.middleButton,
+                this@NHDialog.rightButton
+            ) { button ->
+                button.onClick?.invoke()
+                if (button.dismissOnClick)
+                    dismiss()
             }
-            fun addButton(button: NHDialogButton?, gravity: Int) {
-                val slot = LinearLayout(context).apply {
-                    this.gravity = gravity
-                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                }
-                button?.let { btn ->
-                    slot.addView(MaterialButton(
-                        context, null, androidx.appcompat.R.attr.buttonBarButtonStyle
-                    ).apply {
-                        text = btn.text
-                        setOnClickListener {
-                            btn.onClick?.invoke()
-                            if (btn.dismissOnClick) dismiss()
-                        }
-                    })
-                }
-                row.addView(slot)
-            }
-            addButton(leftButton, android.view.Gravity.START)
-            addButton(middleButton, android.view.Gravity.CENTER)
-            addButton(rightButton, android.view.Gravity.END)
-            container.addView(row)
         }
+        container.addView(buttons)
 
         setContentView(container)
         window?.apply {

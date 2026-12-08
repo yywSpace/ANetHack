@@ -10,7 +10,6 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.button.MaterialButton
 import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
 import com.yywspace.anethack.gameapi.menu.NHMenuRequest
@@ -19,6 +18,7 @@ import com.yywspace.anethack.gamedata.CoreText
 import com.yywspace.anethack.gamedata.GameData
 import com.yywspace.anethack.gamedata.MenuLink
 import com.yywspace.anethack.gameview.dialog.NHDialog
+import com.yywspace.anethack.gameview.dialog.NHDialogButtons
 import com.yywspace.anethack.gameview.dialog.NHDialogButton
 import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
 
@@ -80,13 +80,15 @@ object NHMenuDialog {
             nh.priceIDialog?.showFromQuote(row, quote)
         }
 
-        view.findViewById<MaterialButton>(R.id.menu_btn_1).apply {
+        val buttons = view.findViewById<NHDialogButtons>(R.id.menu_buttons)
+        buttons.visibility = View.VISIBLE
+        buttons.leftButton.apply {
             visibility = View.VISIBLE
             text = context.getString(R.string.dialog_cancel)
             setOnClickListener { finish { request.cancel() } }
         }
         var selectedAll = false
-        view.findViewById<MaterialButton>(R.id.menu_btn_2).apply {
+        buttons.middleButton.apply {
             if (request.mode == NHMenuSelectMode.ANY) {
                 visibility = View.VISIBLE
                 text = context.getString(R.string.dialog_select_all)
@@ -105,7 +107,7 @@ object NHMenuDialog {
                 visibility = View.GONE
             }
         }
-        view.findViewById<MaterialButton>(R.id.menu_btn_3).apply {
+        buttons.rightButton.apply {
             if (request.mode == NHMenuSelectMode.ANY) {
                 visibility = View.VISIBLE
                 text = context.getString(R.string.dialog_confirm)

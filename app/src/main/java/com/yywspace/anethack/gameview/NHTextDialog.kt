@@ -20,8 +20,13 @@ object NHTextDialog {
     ) {
         val view = View.inflate(context, R.layout.dialog_text, null)
         view.findViewById<TextView>(R.id.text_view).text = content
-        view.findViewById<View>(R.id.text_confirm).setOnClickListener {
-            dialogs.dismiss(TAG_TEXT)
+        view.findViewById<com.yywspace.anethack.gameview.dialog.NHDialogButtons>(R.id.text_buttons).apply {
+            visibility = View.VISIBLE
+            rightButton.apply {
+                visibility = View.VISIBLE
+                text = context.getString(R.string.dialog_confirm)
+                setOnClickListener { dialogs.dismiss(TAG_TEXT) }
+            }
         }
         dialogs.show(
             TAG_TEXT, view,

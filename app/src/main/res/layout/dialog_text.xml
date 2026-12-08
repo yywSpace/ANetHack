@@ -24,14 +24,9 @@
             android:textIsSelectable="true" />
     </ScrollView>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/text_confirm"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
-        android:layout_width="wrap_content"
+    <com.yywspace.anethack.gameview.dialog.NHDialogButtons
+        android:id="@+id/text_buttons"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="end"
-        android:layout_marginEnd="15dp"
-        android:layout_marginBottom="10dp"
-        android:text="@string/dialog_confirm"
-        android:textAllCaps="true" />
+        android:layout_marginBottom="10dp" />
 </LinearLayout>
