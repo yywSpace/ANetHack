@@ -333,8 +333,11 @@ class NetHackActivity : AppCompatActivity() {
             }
             onSpecialKeyLongPress = {
                 when(it.label) {
-                    // 长按空格：发送 ESC，当作"取消"
-                    "Space" -> processKeyPress("27")
+                    // 长按空格：取消当前操作，并回到普通行走状态
+                    "Space" -> {
+                        binding.mapView.resetMovementMode()
+                        processKeyPress("27")
+                    }
                     "Meta", "Ctrl" ->
                         processKeyPress("#")
                 }

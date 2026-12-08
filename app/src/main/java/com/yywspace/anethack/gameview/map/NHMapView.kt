@@ -271,6 +271,14 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
             deadZonePercent
         )
 
+    /** 长按空格等取消操作：强制回到普通行走，并清除 travel 预备状态。 */
+    fun resetMovementMode() {
+        travelArmed = false
+        mapTranslated = false
+        nh.session.movementMode = NHMovementMode.WALK
+        nh.binding.statusView.updateMovementMode(NHMovementMode.WALK)
+    }
+
     /**
      * 刷新运行模式（WALK/TRAVEL）。点指示符、拖动视图后立即调用，不等线程绘制下一帧。
      *
