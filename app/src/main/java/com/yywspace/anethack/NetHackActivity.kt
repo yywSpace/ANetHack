@@ -39,12 +39,15 @@ class NetHackActivity : AppCompatActivity() {
     private var isKeyboardShow = false
     /** 当前明暗模式（uiMode），用来判断配置变化是否来自主题切换 */
     private var uiMode = Configuration.UI_MODE_NIGHT_NO
+    /** 当前 UI locale，用来判断配置变化是否来自语言切换 */
+    private var localeTag = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AppTheme.applyTheme(this)
         super.onCreate(savedInstanceState)
         uiMode = if (AppTheme.isDark(this)) Configuration.UI_MODE_NIGHT_YES
                 else Configuration.UI_MODE_NIGHT_NO
+        localeTag = resources.configuration.locales[0].toLanguageTag()
         binding = ActivityNethackBinding.inflate(layoutInflater)
         setContentView(binding.root)
         handler = Handler(Looper.getMainLooper())
@@ -283,11 +286,16 @@ class NetHackActivity : AppCompatActivity() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         val newUiMode = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
-        if (newUiMode != uiMode) {
+        val newLocaleTag = newConfig.locales[0].toLanguageTag()
+        if (newUiMode != uiMode || newLocaleTag != localeTag) {
+            val themeChanged = newUiMode != uiMode
             uiMode = newUiMode
-            AppLog.d("NetHackActivity", "theme changed: $newUiMode")
-            // 换主题：applyThemeColors() 里键盘、命令栏、对话框各自刷新
-            applyThemeColors()
+            localeTag = newLocaleTag
+            AppLog.d(
+                "NetHackActivity",
+                "appearance changed: theme=$themeChanged locale=$newLocaleTag"
+            )
+            applyAppearanceChanges()
         } else if (isKeyboardShow) {
             // 旋转/键盘弹出等非主题变化：只重放按键标签
             binding.keyboardView.apply {
@@ -299,11 +307,11 @@ class NetHackActivity : AppCompatActivity() {
     }
 
     /**
-     * 明暗主题切换（uiMode）不重建 Activity，避免游戏重开：手动刷新受影响的颜色和缓存。
+     * 主题或语言变化不重建 Activity，避免游戏重开：手动刷新受影响的颜色、文案和缓存。
      * 注意：布局里的 @color 是在 inflate 时解析的，本 Activity 不重建就不会自动更新，
      * 所以下面这些"再设一次"是必要的；能整体 inflate 的（按键、命令栏）走重建。
      */
-    private fun applyThemeColors() {
+    private fun applyAppearanceChanges() {
         AppTheme.applyTheme(this)
         // setTheme 让之后创建的对话框按新的（night）主题解析
         setTheme(R.style.Theme_ANetHack)
@@ -314,7 +322,7 @@ class NetHackActivity : AppCompatActivity() {
         // 键盘和命令栏各自按新主题刷新（背景、键帽、按钮、图标都在各自类里处理）
         binding.keyboardView.applyTheme()
         initControlPanel()
-        nethack.onThemeChanged()
+        nethack.onAppearanceChanged()
         // 价格鉴定弹窗的视图是构造时 inflate 的，按新配色重建一份
         priceIDialog = NHPriceIDialog(this, nethack)
         nethack.priceIDialog = priceIDialog

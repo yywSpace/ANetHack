@@ -49,9 +49,9 @@ class NetHack(
     /** Activity 内嵌对话框统一入口 */
     val dialogs = NHEmbeddedDialog(binding.dialogContainer)
 
-    /** 明暗主题切换，丢弃按旧配色创建并缓存的对话框 */
-    fun onThemeChanged() {
-        playerChoose.onThemeChanged()
+    /** 主题或 UI 语言变化，重建受影响的弹窗。 */
+    fun onAppearanceChanged() {
+        playerChoose.onAppearanceChanged()
         // 仍打开的菜单按新配色重建
     }
 

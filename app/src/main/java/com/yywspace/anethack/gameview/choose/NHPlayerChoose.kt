@@ -104,8 +104,8 @@ class NHPlayerChoose(val nh: NetHack) {
             }
         }
 
-    /** 明暗主题切换：由本类按当前状态重建 */
-    fun onThemeChanged() {
+    /** 主题或 UI 语言变化：由本类按当前状态重建。 */
+    fun onAppearanceChanged() {
         if (!nh.dialogs.isShowing(TAG_PLAYER_LIST) &&
             !nh.dialogs.isShowing(TAG_NAME_INPUT))
             return

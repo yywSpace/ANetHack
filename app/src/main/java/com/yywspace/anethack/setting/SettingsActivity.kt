@@ -147,9 +147,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             findPreference<Preference>("themeMode")?.apply {
                 setOnPreferenceChangeListener { _, newValue ->
-                    // 先把新值写进内存再切换主题，然后重建本页让配色立刻生效
                     AppTheme.applyTheme(requireContext(), newValue as String)
-                    activity?.recreate()
                     true
                 }
             }
