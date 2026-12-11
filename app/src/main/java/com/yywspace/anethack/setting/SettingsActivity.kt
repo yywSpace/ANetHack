@@ -80,6 +80,10 @@ class SettingsActivity : AppCompatActivity() {
             setPreferencesFromResource(R.xml.root_preferences, rootKey)
             findPreference<Preference>("infoLookups")?.setOnPreferenceClickListener {
                 parentFragmentManager.beginTransaction()
+                    .setCustomAnimations(
+                        R.anim.settings_slide_in_right,
+                        0, 0, 0
+                    )
                     .replace(R.id.settings, InfoLookupsFragment())
                     .addToBackStack("infoLookups")
                     .commit()
