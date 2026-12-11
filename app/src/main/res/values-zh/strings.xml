@@ -211,8 +211,21 @@
     <string name="pref_map_smooth_camera_desc">跟随玩家时平滑移动镜头。</string>
     <string name="pref_map_dead_zone">跟随缓冲范围</string>
     <string name="pref_map_dead_zone_desc">玩家离开该缓冲范围（%）后，镜头开始跟随。设为 0 时每一步都跟随。</string>
-    <string name="pref_map_travel_after_panned">拖动地图后旅行</string>
-    <string name="pref_map_travel_after_panned_desc">地图被拖动且玩家在跟随缓冲区外时，点击地图会开始旅行。</string>
+
+    <string name="pref_map_operations">地图交互与跟随</string>
+    <string name="pref_map_operations_desc">长按、拖动地图后点击和镜头跟随行为</string>
+    <string name="pref_map_camera_header">镜头跟随</string>
+    <string name="pref_map_pan_header">拖动地图后点击</string>
+    <string name="pref_map_long_press_header">长按操作</string>
+    <string name="pref_map_after_pan_action">拖动后点击行为</string>
+    <string name="pref_map_after_pan_action_desc">地图被拖动且玩家在跟随缓冲范围外时，点击地图执行的动作。</string>
+    <string name="pref_map_long_press_far">长按远处格子</string>
+    <string name="pref_map_long_press_far_desc">选择长按远处格子时执行的动作。</string>
+    <string name="pref_map_long_press_look">物品/怪物优先查看</string>
+    <string name="pref_map_long_press_look_desc">开启时，长按物品或怪物直接发送查看指令；关闭时使用正常的坐标菜单。</string>
+    <string name="pref_map_system_bindings">长按自己与周围格子</string>
+    <string name="pref_map_system_bindings_desc">长按自己或相邻一圈时使用核心 mouse1 动作；详见配置文件的 BINDINGS（按键绑定）部分。</string>
+    <string name="map_action_popup">动作弹窗</string>
 
     <!-- Preference Keyboard -->
     <string name="pref_keyboard_header">键盘</string>

@@ -89,6 +89,17 @@ class SettingsActivity : AppCompatActivity() {
                     .commit()
                 true
             }
+            findPreference<Preference>("mapOperations")?.setOnPreferenceClickListener {
+                parentFragmentManager.beginTransaction()
+                    .setCustomAnimations(
+                        R.anim.settings_slide_in_right,
+                        0, 0, 0
+                    )
+                    .replace(R.id.settings, MapOperationsFragment())
+                    .addToBackStack("mapOperations")
+                    .commit()
+                true
+            }
             findPreference<Preference>("dumpLog")?.setOnPreferenceClickListener {
                 context?.let { ctx ->
                     DumpLogDialog.show(ctx) { name ->

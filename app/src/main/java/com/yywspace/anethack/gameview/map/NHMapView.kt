@@ -42,8 +42,8 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
     /**
      * 地图是否被平移过（拖动视口、点指示符跳转）。
      *
-     * 设置 travelAfterPanned 打开时，只有它为 true 才把点地图解释成 travel，
-     * 否则一直是 walk；发过一次 travel 后复位，回到"正常走"的状态。
+     * 拖动地图后按 mapAfterPanAction 解释点击：walk / run / travel；
+     * 执行过一次动作后复位，回到"正常走"的状态。
      */
     private var mapTranslated = false
     private val mapReady = CountDownLatch(1)
@@ -124,7 +124,10 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
                 )
                 playerMove(direction, true)
             },
-            onTravel = ::travelTo
+            onTravel = { point ->
+                travelTo(point)
+                finishMapAction()
+            }
         )
     }
 
@@ -143,16 +146,12 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
                 PointF(e.x, e.y)
             )
             showArrow(direction.dx, direction.dy)
-            if (nh.session.movementMode == NHMovementMode.TRAVEL) {
-                travelTo(point)
-            } else {
-                val curseBorder = getTileBorder(store.curse.x, store.curse.y)
-                val moveDirection = getMoveDirection(
-                    PointF(curseBorder.centerX(), curseBorder.centerY()),
-                    PointF(e.x, e.y)
-                )
-                playerMove(moveDirection, false)
+            when (nh.session.movementMode) {
+                NHMovementMode.TRAVEL -> travelTo(point)
+                NHMovementMode.RUN -> runTo(point)
+                NHMovementMode.WALK -> playerMove(direction, false)
             }
+            finishMapAction()
         }
         requestRedraw()
     }
@@ -168,18 +167,27 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
 
             when {
                 isSelf ->
-                    // 自己：核心 here 动作菜单
+                    // 自己：交给核心 mouse1 绑定处理
                     nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_1))
-                !isAdjacent -> {
-                    // 远处：Look / Run / Travel
-                    val border = getTileBorder(point.x, point.y)
-                    showPopupWindow(border.centerX(), border.centerY())
-                }
-                store.getTile(point.x, point.y).isLookTarget ->
-                    // 相邻普通怪物/物品：直接 Look
+                nh.prefs.mapLongPressLook && store.getTile(point.x, point.y).isLookTarget ->
+                    // 物品/怪物：按设置强制 Look
                     nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
+                !isAdjacent -> when (nh.prefs.mapLongPressFar) {
+                    "look" ->
+                        nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
+                    "run" -> runTo(point)
+                    "travel" -> {
+                        travelTo(point)
+                        finishMapAction()
+                    }
+                    else -> {
+                        // 远处：Look / Run / Travel 弹窗
+                        val border = getTileBorder(point.x, point.y)
+                        showPopupWindow(border.centerX(), border.centerY())
+                    }
+                }
                 else ->
-                    // 相邻其它：核心 there 动作菜单
+                    // 相邻其它：交给核心 mouse1 绑定处理（默认 therecmdmenu）
                     nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_1))
             }
         }
@@ -288,13 +296,19 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
      * 但只要没拖动过地图，[mapTranslated] 仍是 false，所以点击还是 walk。
      */
     private fun updateMovementMode() {
-        val newMovementMode = if (travelArmed
-            || (nh.prefs.travelAfterPanned && mapTranslated &&
+        // afterPan = true 表示应该按“拖动地图后的动作”处理
+        val afterPan = travelArmed
+            || (mapTranslated &&
                     !cameraAnimator.isAnimating &&
-                    !playerInDeadZone(nh.prefs.deadZonePercent)))
-            NHMovementMode.TRAVEL
-        else
-            NHMovementMode.WALK
+                    !playerInDeadZone(nh.prefs.deadZonePercent))
+        // 决定下一次地图点击操作是何种行为
+        val newMovementMode = when {
+            !afterPan -> NHMovementMode.WALK // 非afterPan默认WALK
+            travelArmed -> NHMovementMode.TRAVEL // 点指示符或整图选格强制 TRAVEL
+            nh.prefs.mapAfterPanAction == "run" -> NHMovementMode.RUN // 其他按设置里的行为来
+            nh.prefs.mapAfterPanAction == "travel" -> NHMovementMode.TRAVEL
+            else -> NHMovementMode.WALK
+        }
         if (nh.session.movementMode != newMovementMode) {
             nh.session.movementMode = newMovementMode
             nh.binding.statusView.updateMovementMode(newMovementMode)
@@ -442,17 +456,39 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         return tb.right > 0 && tb.left < width && tb.bottom > 0 && tb.top < height
     }
 
-    /** 统一的 travel 入口：人物不在屏幕里时先居中，发完指令记录目的地并退出 travel 模式 */
+    /** 统一的 travel 入口：人物不在屏幕里时先居中，发完指令并记录目的地。 */
     private fun travelTo(point: Point) {
         if (!playerOnScreen())
             centerPlayerInScreen()
         nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_1))
         if (point.x in 1 until store.width && point.y in 1 until store.height)
             lastTravelTile = Pair(nh.session.status.dungeonLevel.realText, point)
+    }
+
+    /**
+     * 结束一次地图动作的临时状态，不发送任何游戏指令。
+     *
+     * 清理两类一次性标记：
+     * - travelArmed：指示符/整图选格要求下一次点击强制 Travel；
+     * - mapTranslated：地图被拖动或平移，点击需要按 After-pan action 处理。
+     *
+     * 清理后重新计算 movement mode，使下一次地图点击回到正常行为。
+     * 地图点击、长按远处 Travel、弹窗 Travel 等一次性动作完成后调用。
+     */
+    private fun finishMapAction() {
         travelArmed = false
-        // travel 已经发出，地图平移带来的"点即 travel"意图用完就清掉，回到 walk
         mapTranslated = false
         updateMovementMode()
+    }
+
+    private fun runTo(point: Point) {
+        val origin = getTileBorder(store.curse.x, store.curse.y)
+        val target = getTileBorder(point.x, point.y)
+        val direction = getMoveDirection(
+            PointF(origin.centerX(), origin.centerY()),
+            PointF(target.centerX(), target.centerY())
+        )
+        playerMove(direction, true)
     }
 
     fun centerView(x: Int, y: Int) {

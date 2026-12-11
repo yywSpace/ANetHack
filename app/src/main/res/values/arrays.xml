@@ -35,4 +35,26 @@
         <item>zh</item>
     </string-array>
 
+    <string-array name="map_after_pan_entries">
+        <item>@string/run_mode_walk</item>
+        <item>@string/map_popup_run</item>
+        <item>@string/map_popup_travel</item>
+    </string-array>
+    <string-array name="map_after_pan_values">
+        <item>walk</item>
+        <item>run</item>
+        <item>travel</item>
+    </string-array>
+    <string-array name="map_long_press_far_entries">
+        <item>@string/map_action_popup</item>
+        <item>@string/map_popup_look</item>
+        <item>@string/map_popup_run</item>
+        <item>@string/map_popup_travel</item>
+    </string-array>
+    <string-array name="map_long_press_far_values">
+        <item>popup</item>
+        <item>look</item>
+        <item>run</item>
+        <item>travel</item>
+    </string-array>
 </resources>

@@ -211,8 +211,21 @@
     <string name="pref_map_smooth_camera_desc">Smoothly move the camera when following the player.</string>
     <string name="pref_map_dead_zone">Follow buffer</string>
     <string name="pref_map_dead_zone_desc">When the player moves outside this buffer (%), the camera follows. Set to 0 to follow every step.</string>
-    <string name="pref_map_travel_after_panned">Travel after map panned</string>
-    <string name="pref_map_travel_after_panned_desc">Travel when you touch the map, if the map has been moved and the player is outside the follow buffer.</string>
+
+    <string name="pref_map_operations">Map interactions &amp; follow</string>
+    <string name="pref_map_operations_desc">Long-press, tap-after-pan and camera follow behavior</string>
+    <string name="pref_map_camera_header">Camera follow</string>
+    <string name="pref_map_pan_header">Tap after moving the map</string>
+    <string name="pref_map_long_press_header">Long-press actions</string>
+    <string name="pref_map_after_pan_action">After-pan tap behavior</string>
+    <string name="pref_map_after_pan_action_desc">Action when the map has been moved and the player is outside the follow buffer.</string>
+    <string name="pref_map_long_press_far">Long-press distant tile</string>
+    <string name="pref_map_long_press_far_desc">Choose what a long press on a distant tile does.</string>
+    <string name="pref_map_long_press_look">Prefer Look for items/monsters</string>
+    <string name="pref_map_long_press_look_desc">When enabled, long-pressing an item or monster sends Look command; otherwise the normal position menu is used.</string>
+    <string name="pref_map_system_bindings">Long-press self &amp; nearby</string>
+    <string name="pref_map_system_bindings_desc">Long-pressing yourself or an adjacent tile uses the core mouse1 action. See the BINDINGS section in the config file.</string>
+    <string name="map_action_popup">Action popup</string>
 
     <!-- Preference Keyboard -->
     <string name="pref_keyboard_header">Keyboard</string>

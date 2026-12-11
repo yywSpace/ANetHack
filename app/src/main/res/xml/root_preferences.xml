@@ -73,13 +73,6 @@
             app:summary="@string/pref_map_animations_desc"/>
 
         <CheckBoxPreference
-            app:key="smoothCamera"
-            app:title="@string/pref_map_smooth_camera"
-            app:iconSpaceReserved="false"
-            app:defaultValue="false"
-            app:summary="@string/pref_map_smooth_camera_desc"/>
-
-        <CheckBoxPreference
             app:key="showMinimap"
             app:title="@string/pref_map_minimap"
             app:iconSpaceReserved="false"
@@ -108,23 +101,12 @@
             app:defaultValue="&#060;&#062;"
             app:iconSpaceReserved="false"/>
 
-        <SeekBarPreference
-            app:key="deadZonePercent"
-            app:title="@string/pref_map_dead_zone"
-            android:max="100"
-            app:min="0"
-            app:defaultValue="70"
-            app:showSeekBarValue="true"
-            app:iconSpaceReserved="false"
-            app:summary="@string/pref_map_dead_zone_desc"/>
-
-        <CheckBoxPreference
-            app:key="travelAfterPanned"
-            app:title="@string/pref_map_travel_after_panned"
-            app:iconSpaceReserved="false"
-            app:defaultValue="true"
-            app:summary="@string/pref_map_travel_after_panned_desc"/>
-
+        <Preference
+            app:key="mapOperations"
+            app:title="@string/pref_map_operations"
+            app:summary="@string/pref_map_operations_desc"
+            app:layout="@layout/preference_subpage"
+            app:iconSpaceReserved="false" />
 
     </PreferenceCategory>
 

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        app:title="@string/pref_map_camera_header"
+        app:iconSpaceReserved="false">
+
+        <SeekBarPreference
+            app:key="deadZonePercent"
+            app:title="@string/pref_map_dead_zone"
+            android:max="100"
+            app:min="0"
+            app:defaultValue="70"
+            app:showSeekBarValue="true"
+            app:iconSpaceReserved="false"
+            app:summary="@string/pref_map_dead_zone_desc" />
+
+        <CheckBoxPreference
+            app:key="smoothCamera"
+            app:title="@string/pref_map_smooth_camera"
+            app:iconSpaceReserved="false"
+            app:defaultValue="false"
+            app:summary="@string/pref_map_smooth_camera_desc" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:title="@string/pref_map_pan_header"
+        app:iconSpaceReserved="false">
+
+        <ListPreference
+            app:key="mapAfterPanAction"
+            app:title="@string/pref_map_after_pan_action"
+            app:summary="@string/pref_map_after_pan_action_desc"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false"
+            app:defaultValue="walk"
+            app:entries="@array/map_after_pan_entries"
+            app:entryValues="@array/map_after_pan_values" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:title="@string/pref_map_long_press_header"
+        app:iconSpaceReserved="false">
+
+        <ListPreference
+            app:key="mapLongPressFar"
+            app:title="@string/pref_map_long_press_far"
+            app:summary="@string/pref_map_long_press_far_desc"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false"
+            app:defaultValue="popup"
+            app:entries="@array/map_long_press_far_entries"
+            app:entryValues="@array/map_long_press_far_values" />
+
+        <Preference
+            app:key="mapSystemBindings"
+            app:title="@string/pref_map_system_bindings"
+            app:summary="@string/pref_map_system_bindings_desc"
+            app:iconSpaceReserved="false" />
+
+        <CheckBoxPreference
+            app:key="mapLongPressLook"
+            app:title="@string/pref_map_long_press_look"
+            app:iconSpaceReserved="false"
+            app:defaultValue="true"
+            app:summary="@string/pref_map_long_press_look_desc" />
+    </PreferenceCategory>
+
+</PreferenceScreen>
