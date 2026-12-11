@@ -210,7 +210,7 @@
     <string name="pref_map_minimap_desc">在右上角显示小地图。</string>
     <string name="pref_map_smooth_camera_desc">跟随玩家时平滑移动镜头。</string>
     <string name="pref_map_dead_zone">跟随缓冲范围</string>
-    <string name="pref_map_dead_zone_desc">玩家离开该缓冲范围（%）后，镜头开始跟随。</string>
+    <string name="pref_map_dead_zone_desc">玩家离开该缓冲范围（%）后，镜头开始跟随。设为 0 时每一步都跟随。</string>
     <string name="pref_map_travel_after_panned">拖动地图后旅行</string>
     <string name="pref_map_travel_after_panned_desc">地图被拖动且玩家在跟随缓冲区外时，点击地图会开始旅行。</string>
 

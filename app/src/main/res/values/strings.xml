@@ -210,7 +210,7 @@
     <string name="pref_map_minimap_desc">Display a small map in the top-right corner.</string>
     <string name="pref_map_smooth_camera_desc">Smoothly move the camera when following the player.</string>
     <string name="pref_map_dead_zone">Follow buffer</string>
-    <string name="pref_map_dead_zone_desc">When the player moves outside this buffer (%), the camera follows.</string>
+    <string name="pref_map_dead_zone_desc">When the player moves outside this buffer (%), the camera follows. Set to 0 to follow every step.</string>
     <string name="pref_map_travel_after_panned">Travel after map panned</string>
     <string name="pref_map_travel_after_panned_desc">Travel when you touch the map, if the map has been moved and the player is outside the follow buffer.</string>
 
