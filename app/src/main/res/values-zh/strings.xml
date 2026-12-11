@@ -5,8 +5,8 @@
     <string name="play_mod_wizard">巫师模式</string>
     <string name="player_select">选择要载入的存档</string>
     <string name="player_input">请输入玩家名称</string>
-    <string name="player_add">点击开始新游戏</string>
-    <string name="player_name_too_long">玩家名称 %s 过长。</string>
+    <string name="player_start_new">新游戏</string>
+    <string name="player_name_too_long">玩家名称 %1$s 过长。</string>
     <string name="ext_cmd_select">扩展命令</string>
     <string name="message_history">消息记录</string>
     <string name="item_amount_select">选择 %s 的数量</string>

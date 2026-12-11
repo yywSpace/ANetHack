@@ -11,12 +11,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.button.MaterialButton
 import com.yywspace.anethack.NetHack
-import com.yywspace.anethack.gameview.dialog.NHDialogButtons
 import com.yywspace.anethack.R
 import com.yywspace.anethack.command.NHPlayerChooseCommand
 import com.yywspace.anethack.entity.NHPlayer
+import com.yywspace.anethack.gameview.dialog.NHDialogButtons
 import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
 import com.yywspace.anethack.log.AppLog
 
@@ -74,11 +73,7 @@ class NHPlayerChoose(val nh: NetHack) {
         View.inflate(context, R.layout.dialog_player_choose, null).apply {
             findViewById<RecyclerView>(R.id.player_choose_list).apply {
                 layoutManager = LinearLayoutManager(context)
-                adapter = NHPlayerChooseAdapter(players).apply {
-                    onPlayerAddClick = {
-                        showNewPlayer()
-                    }
-                }
+                adapter = NHPlayerChooseAdapter(players)
             }
             findViewById<NHDialogButtons>(R.id.player_choose_buttons).apply {
                 visibility = View.VISIBLE
@@ -90,6 +85,11 @@ class NHPlayerChoose(val nh: NetHack) {
                         nh.dialogs.dismiss(TAG_PLAYER_LIST)
                         nh.command.sendCommand(NHPlayerChooseCommand(NHPlayer("", "")))
                     }
+                }
+                middleButton.apply {
+                    visibility = View.VISIBLE
+                    text = context.getString(R.string.player_start_new)
+                    setOnClickListener { showNewPlayer() }
                 }
                 rightButton.apply {
                     visibility = View.VISIBLE
@@ -203,83 +203,48 @@ class NHPlayerChoose(val nh: NetHack) {
         return view
     }
 
-    private class NHPlayerChooseAdapter(val players:List<NHPlayer>): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-        var onItemClick:((view: View, index:Int, item:NHPlayer)->Unit)? = null
-        var onPlayerAddClick:((view: View)->Unit)? = null
+    private class NHPlayerChooseAdapter(val players: List<NHPlayer>) :
+        RecyclerView.Adapter<NHPlayerChooseAdapter.PlayerViewHolder>() {
+
+        var onItemClick: ((view: View, index: Int, item: NHPlayer) -> Unit)? = null
 
         class PlayerViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-            val itemPlayer : TextView = view.findViewById(R.id.item_player)
-            val itemPlayMod : TextView = view.findViewById(R.id.item_play_mod)
-            val itemCheckbox : CheckBox = view.findViewById(R.id.item_checkbox)
+            val itemPlayer: TextView = view.findViewById(R.id.item_player)
+            val itemPlayMod: TextView = view.findViewById(R.id.item_play_mod)
+            val itemCheckbox: CheckBox = view.findViewById(R.id.item_checkbox)
         }
 
-        class PlayerAddViewHolder(view: View) : RecyclerView.ViewHolder(view)
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-
-            return if(viewType == ITEM_PLAYER) {
-                val view = LayoutInflater.from(parent.context)
-                    .inflate(R.layout.dialog_player_choose_item, parent, false)
-                PlayerViewHolder(view)
-            }else {
-                val view = LayoutInflater.from(parent.context)
-                    .inflate(R.layout.dialog_player_choose_item_add, parent, false)
-                PlayerAddViewHolder(view)
-            }
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PlayerViewHolder {
+            val view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.dialog_player_choose_item, parent, false)
+            return PlayerViewHolder(view)
         }
 
-        override fun getItemViewType(position: Int): Int {
-            return if(position == players.size)
-                ITEM_ADD
-            else
-                ITEM_PLAYER
-        }
+        override fun getItemCount(): Int = players.size
 
-        override fun getItemCount(): Int {
-            return players.size + 1
-        }
-
-        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-
-            when(getItemViewType(position)) {
-                ITEM_PLAYER -> {
-                    val player = players[position]
-                    (holder as PlayerViewHolder).apply {
-                        itemPlayer.text = player.player
-                        itemPlayMod.text = when (player.playMod) {
-                            PLAY_MOD_WIZARD -> itemPlayMod.context.getString(R.string.play_mod_wizard)
-                            PLAY_MOD_DISCOVER -> itemPlayMod.context.getString(R.string.play_mod_discover)
-                            else -> itemPlayMod.context.getString(R.string.play_mod_normal)
-                        }
-                        itemCheckbox.isChecked = player.isSelected
-                        itemView.setOnClickListener {
-                            for((i, p) in players.withIndex()) {
-                                if (p.isSelected) {
-                                    p.isSelected = false
-                                    notifyItemChanged(i)
-                                    break
-                                }
-                            }
-                            itemCheckbox.isChecked = true
-                            player.isSelected = true
-                            onItemClick?.invoke(it, position, player)
+        override fun onBindViewHolder(holder: PlayerViewHolder, position: Int) {
+            val player = players[position]
+            holder.apply {
+                itemPlayer.text = player.player
+                itemPlayMod.text = when (player.playMod) {
+                    PLAY_MOD_WIZARD -> itemPlayMod.context.getString(R.string.play_mod_wizard)
+                    PLAY_MOD_DISCOVER -> itemPlayMod.context.getString(R.string.play_mod_discover)
+                    else -> itemPlayMod.context.getString(R.string.play_mod_normal)
+                }
+                itemCheckbox.isChecked = player.isSelected
+                itemView.setOnClickListener {
+                    for ((i, p) in players.withIndex()) {
+                        if (p.isSelected) {
+                            p.isSelected = false
+                            notifyItemChanged(i)
+                            break
                         }
                     }
-                }
-                ITEM_ADD -> {
-                    (holder as PlayerAddViewHolder).apply {
-                        itemView.setOnClickListener {
-                            onPlayerAddClick?.invoke(it)
-                        }
-                    }
-
+                    itemCheckbox.isChecked = true
+                    player.isSelected = true
+                    onItemClick?.invoke(it, position, player)
                 }
             }
-
-        }
-        companion object {
-            const val ITEM_ADD = 0
-            const val ITEM_PLAYER = 1
         }
     }
 
@@ -291,5 +256,4 @@ class NHPlayerChoose(val nh: NetHack) {
         const val PLAY_MOD_DISCOVER = "discover"
         const val PLAY_MOD_NORMAL = "normal"
     }
-
 }
