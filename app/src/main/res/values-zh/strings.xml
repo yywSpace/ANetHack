@@ -165,6 +165,7 @@
 
     <string name="pref_menu_actions">菜单操作</string>
     <string name="pref_menu_actions_desc">选择长按菜单项时显示的操作。</string>
+    <string name="pref_menu_actions_active">长按菜单项时显示的操作: %1$s</string>
     <string name="pref_menu_action_amount">数量</string>
     <string name="pref_menu_action_item">物品信息</string>
     <string name="pref_menu_action_price">价格信息</string>

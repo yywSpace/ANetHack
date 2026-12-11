@@ -53,10 +53,10 @@ class InfoLookupsFragment : PreferenceFragmentCompat() {
             labels.add(getString(R.string.pref_menu_action_item))
         if (MenuActionKey.PRICE.key in selected)
             labels.add(getString(R.string.pref_menu_action_price))
-        return buildString {
-            append("Actions shown when long-pressing a menu item: ")
-            append(labels.joinToString(", "))
-        }
+        return getString(
+            R.string.pref_menu_actions_active,
+            labels.joinToString(", ")
+        )
     }
 
     private fun showMenuActionsDialog() {
