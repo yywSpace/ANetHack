@@ -160,6 +160,9 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         if (indicatorController.onIndicatorLongPress(e))
             return
         lastTouchTile = getTileLocation(e.x, e.y).also { point ->
+            // 长按地图外时夹到最近的边缘格子，让长按行为继续生效
+            point.x = point.x.coerceIn(1, store.width - 1)
+            point.y = point.y.coerceIn(0, store.height - 1)
             val dx = abs(store.curse.x - point.x)
             val dy = abs(store.curse.y - point.y)
             val isSelf = dx == 0 && dy == 0
