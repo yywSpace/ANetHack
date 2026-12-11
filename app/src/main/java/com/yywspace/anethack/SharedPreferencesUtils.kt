@@ -31,7 +31,7 @@ class SharedPreferencesUtils(val context: Context) {
     var smoothCamera by SharedPreferenceDelegates.boolean(false)
     var mapLongPressFar by SharedPreferenceDelegates.string("popup")
     var mapLongPressLook by SharedPreferenceDelegates.boolean(true)
-    var mapAfterPanAction by SharedPreferenceDelegates.string("walk")
+    var mapAfterPanAction by SharedPreferenceDelegates.string("travel")
     var showMinimap by SharedPreferenceDelegates.boolean(true)
     var priceId by SharedPreferenceDelegates.boolean(false)
     var monsterInfo by SharedPreferenceDelegates.boolean(false)

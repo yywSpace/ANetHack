@@ -34,7 +34,7 @@
             app:summary="@string/pref_map_after_pan_action_desc"
             app:useSimpleSummaryProvider="true"
             app:iconSpaceReserved="false"
-            app:defaultValue="walk"
+            app:defaultValue="travel"
             app:entries="@array/map_after_pan_entries"
             app:entryValues="@array/map_after_pan_values" />
     </PreferenceCategory>
