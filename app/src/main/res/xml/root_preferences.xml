@@ -49,6 +49,7 @@
         app:key="infoLookups"
         app:title="@string/pref_info_lookups"
         app:iconSpaceReserved="false"
+        app:layout="@layout/preference_subpage"
         app:summary="@string/pref_info_lookups_desc" />
 
     <PreferenceCategory
