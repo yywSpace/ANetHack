@@ -1,28 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
-    <CheckBoxPreference
-        app:key="monsterInfo"
-        app:title="@string/pref_monster_info_enable"
-        app:iconSpaceReserved="false"
-        app:defaultValue="false"
-        app:summary="@string/pref_monster_info_enable_desc" />
-    <CheckBoxPreference
-        app:key="itemInfo"
-        app:title="@string/pref_item_info_enable"
-        app:iconSpaceReserved="false"
-        app:defaultValue="false"
-        app:summary="@string/pref_item_info_enable_desc" />
 
-    <CheckBoxPreference
-        app:key="priceId"
-        app:title="@string/pref_price_id_enable"
-        app:iconSpaceReserved="false"
-        app:defaultValue="false"
-        app:summary="@string/pref_price_id_enable_desc" />
+    <PreferenceCategory
+        app:title="@string/pref_info_highlight_header"
+        app:iconSpaceReserved="false">
 
-    <Preference
-        app:key="menuActions"
-        app:title="@string/pref_menu_actions"
-        app:summary="@string/pref_menu_actions_desc"
-        app:iconSpaceReserved="false" />
+        <CheckBoxPreference
+            app:key="monsterInfo"
+            app:title="@string/pref_monster_info_enable"
+            app:iconSpaceReserved="false"
+            app:defaultValue="false"
+            app:summary="@string/pref_monster_info_enable_desc" />
+
+        <CheckBoxPreference
+            app:key="itemInfo"
+            app:title="@string/pref_item_info_enable"
+            app:iconSpaceReserved="false"
+            app:defaultValue="false"
+            app:summary="@string/pref_item_info_enable_desc" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:title="@string/pref_info_actions_header"
+        app:iconSpaceReserved="false">
+
+        <CheckBoxPreference
+            app:key="priceId"
+            app:title="@string/pref_price_id_enable"
+            app:iconSpaceReserved="false"
+            app:defaultValue="false"
+            app:summary="@string/pref_price_id_enable_desc" />
+
+        <Preference
+            app:key="menuActions"
+            app:title="@string/pref_menu_actions"
+            app:summary="@string/pref_menu_actions_desc"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

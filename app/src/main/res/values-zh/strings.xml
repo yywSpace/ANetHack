@@ -162,6 +162,8 @@
     <!-- Preference Information lookups -->
     <string name="pref_info_lookups">信息查询</string>
     <string name="pref_info_lookups_desc">配置价格、怪物和物品信息。</string>
+    <string name="pref_info_highlight_header">消息高亮</string>
+    <string name="pref_info_actions_header">价格与长按操作</string>
 
     <string name="pref_menu_actions">菜单操作</string>
     <string name="pref_menu_actions_desc">选择长按菜单项时显示的操作。</string>

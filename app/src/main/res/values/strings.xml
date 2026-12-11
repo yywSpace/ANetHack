@@ -162,6 +162,8 @@
     <!-- Preference Information lookups -->
     <string name="pref_info_lookups">Information lookups</string>
     <string name="pref_info_lookups_desc">Configure price, monster, and item information.</string>
+    <string name="pref_info_highlight_header">Message highlights</string>
+    <string name="pref_info_actions_header">Price &amp; long-press actions</string>
 
     <string name="pref_menu_actions">Menu actions</string>
     <string name="pref_menu_actions_desc">Choose the actions shown when long-pressing a menu item.</string>
