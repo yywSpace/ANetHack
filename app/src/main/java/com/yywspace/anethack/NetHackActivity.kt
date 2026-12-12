@@ -1,69 +1,71 @@
 package com.yywspace.anethack
 
 import android.content.Intent
-import android.content.res.Configuration
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import com.yywspace.anethack.command.NHCommandParser
 import com.yywspace.anethack.command.NHKeyCommand
 import com.yywspace.anethack.databinding.ActivityNethackBinding
 import com.yywspace.anethack.entity.NHColor
+import com.yywspace.anethack.gameapi.GameSessionViewModel
+import com.yywspace.anethack.gameapi.menu.NHMenuWindow
+import com.yywspace.anethack.gameapi.NHInteraction
 import com.yywspace.anethack.gameapi.message.NHMessageWindow
 import com.yywspace.anethack.gamedata.GameData
 import com.yywspace.anethack.gamedata.NHItemDialog
 import com.yywspace.anethack.gamedata.NHMonsterDialog
 import com.yywspace.anethack.gamedata.NHPriceIDialog
+import com.yywspace.anethack.gameview.NHTextDialog
+import com.yywspace.anethack.gameview.choose.NHExtendChoose
+import com.yywspace.anethack.gameview.choose.NHPlayerChoose
+import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
 import com.yywspace.anethack.gameview.map.NHMapDialog
 import com.yywspace.anethack.gameview.menu.NHMenuDialog
 import com.yywspace.anethack.gameview.menu.NHSpellMenuDialog
 import com.yywspace.anethack.gameview.message.NHMessageHistoryDialog
-import com.yywspace.anethack.gameview.NHTextDialog
+import com.yywspace.anethack.gameview.question.NHQuestion
 import com.yywspace.anethack.keybord.KeyboardVibrate
-import com.yywspace.anethack.log.AppLog
 import com.yywspace.anethack.setting.SettingsActivity
 import com.yywspace.anethack.theme.AppTheme
 
 
 class NetHackActivity : AppCompatActivity() {
-
+    private val gameSession: GameSessionViewModel by viewModels()
     private lateinit var nethack:NetHack
     private lateinit var handler:Handler
     private lateinit var binding: ActivityNethackBinding
     private lateinit var priceIDialog: NHPriceIDialog
     private lateinit var monsterDialog: NHMonsterDialog
     private lateinit var itemDialog: NHItemDialog
+    private lateinit var dialogs: NHEmbeddedDialog
     private var isKeyboardShow = false
-    /** 当前明暗模式（uiMode），用来判断配置变化是否来自主题切换 */
-    private var uiMode = Configuration.UI_MODE_NIGHT_NO
-    /** 当前 UI locale，用来判断配置变化是否来自语言切换 */
-    private var localeTag = ""
+    private lateinit var playerChoose: NHPlayerChoose
+    private lateinit var question: NHQuestion
+    private lateinit var extCmdChoose: NHExtendChoose
+    private lateinit var menuDialog: NHMenuDialog
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AppTheme.applyTheme(this)
         super.onCreate(savedInstanceState)
-        uiMode = if (AppTheme.isDark(this)) Configuration.UI_MODE_NIGHT_YES
-                else Configuration.UI_MODE_NIGHT_NO
-        localeTag = resources.configuration.locales[0].toLanguageTag()
         binding = ActivityNethackBinding.inflate(layoutInflater)
         setContentView(binding.root)
         handler = Handler(Looper.getMainLooper())
-        nethack = NetHack(handler, this, binding,"${filesDir.path}/nethackdir")
-        initNHMessageWindow()
-        initStatusWindow()
-        initMenuWindow()
-        initTextWindow()
-        initMapWindow()
-        AppTheme.applyGameBars(this, nethack.prefs.immersiveMode)
-        priceIDialog = NHPriceIDialog(this, nethack)
-        nethack.priceIDialog = priceIDialog
-        monsterDialog = NHMonsterDialog(this,nethack)
-        nethack.monsterDialog = monsterDialog
+        dialogs = NHEmbeddedDialog(binding.dialogContainer)
+        nethack = gameSession.game
+        playerChoose = NHPlayerChoose(nethack, dialogs)
+        question = NHQuestion(nethack, dialogs)
+        extCmdChoose = NHExtendChoose(nethack, dialogs)
         itemDialog = NHItemDialog(this, nethack)
-        nethack.itemDialog = itemDialog
+        priceIDialog = NHPriceIDialog(this, nethack, itemDialog)
+        monsterDialog = NHMonsterDialog(this, nethack)
+        menuDialog = NHMenuDialog(priceIDialog, itemDialog)
+        initWindowCallbacks()
+        restoreSessionUi()
+        AppTheme.applyGameBars(this, nethack.prefs.immersiveMode)
         // 后台预热资料（monsters.json 约 400KB），避免第一次弹窗/消息列表卡在主线程
         Thread { GameData.ensureLoaded(applicationContext) }.start()
         initKeyboard()
@@ -77,16 +79,85 @@ class NetHackActivity : AppCompatActivity() {
         }.start()
     }
 
+    /** 当前 Activity 的 UI Host、会话回调和窗口回调统一在这里初始化。 */
+    private fun bindSessionCallbacks() {
+        val interactionListener: (NHInteraction?) -> Unit = { interaction ->
+            when (interaction) {
+                is NHInteraction.PlayerChoose ->
+                    playerChoose.askName(interaction.nameSize, interaction.saves.toTypedArray())
+                is NHInteraction.Question ->
+                    if (interaction.input != null)
+                        question.showInput(
+                            interaction.question, interaction.input, interaction.bufSize
+                        )
+                    else
+                        question.showSelect(
+                            interaction.question, interaction.choices,
+                            interaction.ynNumber.toLongArray(), interaction.def
+                        )
+                is NHInteraction.ExtCmd ->
+                    extCmdChoose.show(interaction.commands.toTypedArray())
+                null -> Unit
+            }
+        }
+
+        nethack.session.bindCallbacks(
+            onInteraction = interactionListener,
+            onMovementModeChanged = { mode ->
+                binding.statusView.updateMovementMode(mode)
+            },
+            onFinished = {
+                if (!isFinishing) finish()
+            }
+        )
+    }
+
+    private fun initWindowCallbacks() {
+        initNHMessageWindow()
+        initStatusWindow()
+        initMenuWindow()
+        initTextWindow()
+        initMapWindow()
+    }
+
+    /** Activity 重建后统一恢复窗口绑定和当前 interaction。 */
+    private fun restoreSessionUi() {
+        replaySessionWindows()
+        bindSessionCallbacks()
+    }
+
+    /** Activity 重建后，把仍然存在的窗口重新绑定到新的 View。 */
+    private fun replaySessionWindows() {
+        nethack.session.windows.mapWindow?.let { window ->
+            binding.mapView.initMap(nethack, window.store)
+            binding.minimapView.bind(window.store)
+        }
+        nethack.session.windows.statusWindow?.let { window ->
+            binding.statusView.initStatus(window.store)
+        }
+        nethack.session.windows.messageWindow?.let { window ->
+            binding.messageView.initMessage(
+                window.store,
+                NHColor.fromInt(nethack.prefs.messageNewColor)
+            )
+        }
+        nethack.session.windows.menuWindows.forEach { bindMenuWindow(it) }
+    }
+
+    private fun bindMenuWindow(window: NHMenuWindow) {
+        window.onMenuRequest = { request ->
+            runOnUiThread {
+                if (NHSpellMenuDialog.isSpellMenu(request.menu.title))
+                    NHSpellMenuDialog.show(this, dialogs, request)
+                else
+                    menuDialog.show(nethack, this, dialogs, request)
+            }
+        }
+    }
+
     private fun initMenuWindow() {
         nethack.session.windows.onMenuWindowCreated = { window ->
-            window.onMenuRequest = { request ->
-                runOnUiThread {
-                    if (NHSpellMenuDialog.isSpellMenu(request.menu.title))
-                        NHSpellMenuDialog.show(this, nethack.dialogs, request)
-                    else
-                        NHMenuDialog.show(nethack, this, nethack.dialogs, request)
-                }
-            }
+            bindMenuWindow(window)
         }
 
         nethack.session.windows.onMenuWindowDisplayed = { window, blocking ->
@@ -94,7 +165,7 @@ class NetHackActivity : AppCompatActivity() {
                 runOnUiThread {
                     NHTextDialog.show(
                         this,
-                        nethack.dialogs,
+                        dialogs,
                         NHTextDialog.buildContent(
                             window.menu.text.map { it.text },
                             nethack.prefs.textReflow
@@ -111,7 +182,7 @@ class NetHackActivity : AppCompatActivity() {
             runOnUiThread {
                 NHTextDialog.show(
                     this,
-                    nethack.dialogs,
+                    dialogs,
                     NHTextDialog.buildContent(
                         window.snapshot().map { it.text },
                         nethack.prefs.textReflow
@@ -259,12 +330,13 @@ class NetHackActivity : AppCompatActivity() {
             store = store,
             immersive = nethack.prefs.immersiveMode
         ) { x, y ->
-            nethack.binding.mapView.focusTile(x, y)
+            binding.mapView.focusTile(x, y)
         }.show()
     }
 
     override fun onDestroy() {
-        nethack.dialogs.clear()
+        nethack.session.clearCallbacks()
+        dialogs.clear()
         super.onDestroy()
     }
 
@@ -281,56 +353,6 @@ class NetHackActivity : AppCompatActivity() {
         initControlPanel()
         // 从设置返回：贴图/视口可能已变化，主动重绘一次
         binding.mapView.requestRedraw()
-    }
-
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-        val newUiMode = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
-        val newLocaleTag = newConfig.locales[0].toLanguageTag()
-        if (newUiMode != uiMode || newLocaleTag != localeTag) {
-            val themeChanged = newUiMode != uiMode
-            uiMode = newUiMode
-            localeTag = newLocaleTag
-            AppLog.d(
-                "NetHackActivity",
-                "appearance changed: theme=$themeChanged locale=$newLocaleTag"
-            )
-            applyAppearanceChanges()
-        } else if (isKeyboardShow) {
-            // 旋转/键盘弹出等非主题变化：只重放按键标签
-            binding.keyboardView.apply {
-                postDelayed({
-                    refreshKeyboardLayout()
-                }, 100)
-            }
-        }
-    }
-
-    /**
-     * 主题或语言变化不重建 Activity，避免游戏重开：手动刷新受影响的颜色、文案和缓存。
-     * 注意：布局里的 @color 是在 inflate 时解析的，本 Activity 不重建就不会自动更新，
-     * 所以下面这些"再设一次"是必要的；能整体 inflate 的（按键、命令栏）走重建。
-     */
-    private fun applyAppearanceChanges() {
-        AppTheme.applyTheme(this)
-        // setTheme 让之后创建的对话框按新的（night）主题解析
-        setTheme(R.style.Theme_ANetHack)
-        // XML 里的 @color/app_background 是 inflate 时解析的，切换主题后要按新主题再设一次，
-        // 否则根布局/容器可能还留着旧（浅色）背景，看起来像"命令栏变白了"
-        val background = ContextCompat.getColor(this, R.color.app_background)
-        binding.root.setBackgroundColor(background)
-        // 键盘和命令栏各自按新主题刷新（背景、键帽、按钮、图标都在各自类里处理）
-        binding.keyboardView.applyTheme()
-        initControlPanel()
-        nethack.onAppearanceChanged()
-        // 价格鉴定弹窗的视图是构造时 inflate 的，按新配色重建一份
-        priceIDialog = NHPriceIDialog(this, nethack)
-        nethack.priceIDialog = priceIDialog
-        // 怪物弹窗的视图每次显示时重建，但主题切换后也换一份新的，保持一致
-        monsterDialog = NHMonsterDialog(this, nethack)
-        nethack.monsterDialog = monsterDialog
-        itemDialog = NHItemDialog(this, nethack)
-        nethack.itemDialog = itemDialog
     }
 
     private fun initKeyboard() {

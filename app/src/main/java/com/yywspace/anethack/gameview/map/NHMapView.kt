@@ -287,7 +287,6 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         travelArmed = false
         mapTranslated = false
         nh.session.movementMode = NHMovementMode.WALK
-        nh.binding.statusView.updateMovementMode(NHMovementMode.WALK)
     }
 
     /**
@@ -314,7 +313,6 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         }
         if (nh.session.movementMode != newMovementMode) {
             nh.session.movementMode = newMovementMode
-            nh.binding.statusView.updateMovementMode(newMovementMode)
         }
     }
 

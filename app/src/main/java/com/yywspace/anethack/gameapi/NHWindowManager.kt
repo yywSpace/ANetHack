@@ -27,6 +27,9 @@ class NHWindowManager {
     fun menuWindow(wid: Int): NHMenuWindow? =
         windows[wid] as? NHMenuWindow
 
+    val menuWindows: List<NHMenuWindow>
+        get() = windows.values.filterIsInstance<NHMenuWindow>()
+
     val mapWindow: NHMapWindow?
         get() = windows.values.filterIsInstance<NHMapWindow>().lastOrNull()
 
@@ -63,6 +66,21 @@ class NHWindowManager {
     /** 文本窗口 display 时通知 UI。 */
     var onTextWindowDisplayed: ((NHTextWindow, Boolean) -> Unit)? = null
 
+
+    /** 清理 Activity 注册的窗口回调，避免 Session 长期持有旧 UI。 */
+    fun clearCallbacks() {
+        onMessageWindowCreated = null
+        onMessageWindowDisplayed = null
+        onStatusWindowCreated = null
+        onMenuWindowCreated = null
+        onMenuWindowDisplayed = null
+        onMapWindowCreated = null
+        onMapWindowDisplayed = null
+        onMapWindowCleared = null
+        onTextWindowCreated = null
+        onTextWindowDisplayed = null
+        menuWindows.forEach { it.onMenuRequest = null }
+    }
 
     fun create(wid: Int, type: NHWindowType): NHWindow {
         val window = when (type) {

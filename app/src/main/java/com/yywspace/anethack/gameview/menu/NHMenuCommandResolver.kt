@@ -43,10 +43,10 @@ object NHMenuCommandResolver {
                 }
                 if (hit == null) {
                     if (mode != NHMenuSelectMode.ANY) {
-                        nh.runOnUi { _, context ->
+                        nh.handler.post {
                             Toast.makeText(
-                                context,
-                                context.getString(R.string.menu_match_not_found, pattern),
+                                nh.context,
+                                nh.context.getString(R.string.menu_match_not_found, pattern),
                                 Toast.LENGTH_SHORT
                             ).show()
                         }

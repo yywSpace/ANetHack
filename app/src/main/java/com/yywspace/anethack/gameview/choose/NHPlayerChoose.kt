@@ -17,10 +17,12 @@ import com.yywspace.anethack.command.NHPlayerChooseCommand
 import com.yywspace.anethack.entity.NHPlayer
 import com.yywspace.anethack.gameview.dialog.NHDialogButtons
 import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
-import com.yywspace.anethack.log.AppLog
 
 
-class NHPlayerChoose(val nh: NetHack) {
+class NHPlayerChoose(
+    val nh: NetHack,
+    private val dialogs: NHEmbeddedDialog
+) {
     private var nameSize = 0
     lateinit var saves: Array<String>
     var players: MutableList<NHPlayer> = mutableListOf()
@@ -48,24 +50,17 @@ class NHPlayerChoose(val nh: NetHack) {
             showPlayerList(players)
     }
 
-    fun waitForPlayerChoose():Array<String> {
-        val cmd = nh.command.waitForAnyCommand<NHPlayerChooseCommand>()
-        AppLog.d("NHPlayerChoose", "player=${cmd.player}")
-        return cmd.toInfoArray()
-    }
-
     private fun finishPlayerChoose(player:NHPlayer) {
         nh.command.sendCommand(NHPlayerChooseCommand(player))
     }
 
 
     private fun showPlayerList(players: List<NHPlayer>) {
-        nh.runOnUi { _, context ->
-            nh.dialogs.show(
-                TAG_PLAYER_LIST,
-                createPlayerListView(context, players),
-                NHEmbeddedDialog.Options(outsideTouchable = true, dim = false)
-            )
+        dialogs.show(
+            TAG_PLAYER_LIST,
+            NHEmbeddedDialog.Options(outsideTouchable = true, dim = false)
+        ) { context ->
+            createPlayerListView(context, players)
         }
     }
 
@@ -82,7 +77,7 @@ class NHPlayerChoose(val nh: NetHack) {
                     text = context.getString(R.string.dialog_cancel)
                     setOnClickListener {
                         // 交给游戏线程退出，避免 UI 线程直接 nh_terminate
-                        nh.dialogs.dismiss(TAG_PLAYER_LIST)
+                        dialogs.dismiss(TAG_PLAYER_LIST)
                         nh.command.sendCommand(NHPlayerChooseCommand(NHPlayer("", "")))
                     }
                 }
@@ -97,33 +92,23 @@ class NHPlayerChoose(val nh: NetHack) {
                     setOnClickListener {
                         val first = players.firstOrNull { item -> item.isSelected }
                             ?: return@setOnClickListener
-                        nh.dialogs.dismiss(TAG_PLAYER_LIST)
+                        dialogs.dismiss(TAG_PLAYER_LIST)
                         finishPlayerChoose(first)
                     }
                 }
             }
         }
 
-    /** 主题或 UI 语言变化：由本类按当前状态重建。 */
-    fun onAppearanceChanged() {
-        if (!nh.dialogs.isShowing(TAG_PLAYER_LIST) &&
-            !nh.dialogs.isShowing(TAG_NAME_INPUT))
-            return
-        nh.dialogs.dismiss(TAG_PLAYER_LIST)
-        nh.dialogs.dismiss(TAG_NAME_INPUT)
-        if (players.isEmpty())
-            showNewPlayer()
-        else
-            showPlayerList(players)
-    }
-
     private fun showNewPlayer() {
-        nh.runOnUi { _, context ->
-            val view = createNameInputView(
+        dialogs.show(
+            TAG_NAME_INPUT,
+            NHEmbeddedDialog.Options(outsideTouchable = true, dim = false)
+        ) { context ->
+            createNameInputView(
                 context,
                 onConfirm = { player ->
-                    nh.dialogs.dismiss(TAG_NAME_INPUT)
-                    nh.dialogs.dismiss(TAG_PLAYER_LIST)
+                    dialogs.dismiss(TAG_NAME_INPUT)
+                    dialogs.dismiss(TAG_PLAYER_LIST)
                     finishPlayerChoose(player)
                 },
                 onCancel = {
@@ -131,11 +116,8 @@ class NHPlayerChoose(val nh: NetHack) {
                         nh.command.sendCommand(NHPlayerChooseCommand(NHPlayer("", "")))
                     else
                         showPlayerList(players)
-                    nh.dialogs.dismiss(TAG_NAME_INPUT)
+                    dialogs.dismiss(TAG_NAME_INPUT)
                 }
-            )
-            nh.dialogs.show(
-                TAG_NAME_INPUT, view, NHEmbeddedDialog.Options(outsideTouchable = true, dim = false)
             )
         }
     }

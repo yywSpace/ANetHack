@@ -10,15 +10,18 @@ import androidx.appcompat.widget.AppCompatAutoCompleteTextView
 import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
 import com.yywspace.anethack.command.NHAnswerCommand
-import com.yywspace.anethack.command.NHKeyCommand
 import com.yywspace.anethack.command.NHLineCommand
 import com.yywspace.anethack.gamedata.CoreText
 import com.yywspace.anethack.gameview.dialog.NHDialog
 import com.yywspace.anethack.gameview.dialog.NHDialogButtons
+import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
 import com.yywspace.anethack.gameview.dialog.NHDialogButton
 
 
-class NHQuestion(val nh: NetHack) {
+class NHQuestion(
+    val nh: NetHack,
+    private val dialogs: NHEmbeddedDialog
+) {
     private companion object {
         const val TAG_INPUT = "question_input"
         const val TAG_QUESTION = "question"
@@ -35,23 +38,15 @@ class NHQuestion(val nh: NetHack) {
         nh.command.sendCommand(NHLineCommand(line))
     }
 
-    private fun waitForLine():String {
-       return nh.command.waitForAnyCommand<NHLineCommand>().line
-    }
-
-    fun answerInputQuestion(question: String, input:String, bufSize: Int):String {
+    fun showInput(question: String, input: String, bufSize: Int) {
         finished = false
-        // 弹窗前首先查找是否已存在NHLineCommand,如果有直接返回
-        nh.command.findAnyCommand<NHLineCommand>()?.apply {
-            return line
-        }
+        currentBufSize = bufSize
         showInputQuestion(question, input, bufSize)
-        return waitForLine()
     }
 
     private fun showInputQuestion(question: String, input:String, bufSize: Int) {
         currentBufSize = bufSize
-        nh.runOnUi { _, context ->
+        dialogs.show(TAG_INPUT) { context ->
             val view = View.inflate(context, R.layout.dialog_question_input, null)
 
             var ques = question
@@ -84,7 +79,7 @@ class NHQuestion(val nh: NetHack) {
                     setOnClickListener {
                         // cancel naming attempt
                         finishLine(27.toChar().toString())
-                        nh.dialogs.dismiss(TAG_INPUT)
+                        dialogs.dismiss(TAG_INPUT)
                     }
                 }
                 rightButton.apply {
@@ -96,7 +91,7 @@ class NHQuestion(val nh: NetHack) {
                     // cancel name
                     if (inputText.text.isEmpty()) {
                         finishLine(" ")
-                        nh.dialogs.dismiss(TAG_INPUT)
+                        dialogs.dismiss(TAG_INPUT)
                         return@setOnClickListener
                     }
                     nh.prefs.addInputPrompts(inputText.text.toString())
@@ -104,23 +99,18 @@ class NHQuestion(val nh: NetHack) {
                         finishLine(inputText.text.substring(0, currentBufSize))
                     else
                         finishLine(inputText.text.toString())
-                        nh.dialogs.dismiss(TAG_INPUT)
+                        dialogs.dismiss(TAG_INPUT)
                     }
                 }
             }
 
-            nh.dialogs.show(TAG_INPUT, view)
+            view
         }
     }
 
-    fun answerSelectQuestion(question: String, choices: String, ynNumber:LongArray, def: Char):Char {
+    fun showSelect(question: String, choices: String, ynNumber: LongArray, def: Char) {
         finished = false
-        // 弹窗前首先查找是否已存在NHKeyCommand
-        nh.command.findAnyCommand<NHKeyCommand>()?.apply {
-            return key
-        }
         showSelectQuestion(question, choices, ynNumber, def)
-        return waitForAnswer()
     }
 
     private fun showSelectQuestion(question: String, choices: String, ynNumber:LongArray, def: Char) {
@@ -179,7 +169,7 @@ class NHQuestion(val nh: NetHack) {
     }
 
     private fun buildDialog(question: String, choices:MutableList<Pair<Char, Int>>, ynNumber: LongArray?, def: Char) {
-        nh.runOnUi { _, context ->
+        dialogs.show(TAG_QUESTION) { context ->
             val view = View.inflate(context, R.layout.dialog_question, null)
             view.findViewById<TextView>(R.id.dialog_question).text = question
             view.findViewById<ScrollView>(R.id.dialog_question_scroll).scrollTo(0, 0)
@@ -191,7 +181,7 @@ class NHQuestion(val nh: NetHack) {
                     setOnClickListener {
                         // 取消时使用默认答案
                         finishAnswer(def, -1)
-                        nh.dialogs.dismiss(TAG_QUESTION)
+                        dialogs.dismiss(TAG_QUESTION)
                     }
                 }
             }
@@ -204,14 +194,14 @@ class NHQuestion(val nh: NetHack) {
                         }
                         else -> finishAnswer(answer.first, answer.second)
                     }
-                    nh.dialogs.dismiss(TAG_QUESTION)
+                    dialogs.dismiss(TAG_QUESTION)
                 }
                 onLongPress = { index ->
                     showNumberInputDialog(context, choices, index, this)
                 }
                 submit(choices)
             }
-            nh.dialogs.show(TAG_QUESTION, view)
+            view
         }
     }
 
@@ -248,11 +238,6 @@ class NHQuestion(val nh: NetHack) {
         if (finished) return
         finished = true
         nh.command.sendCommand(NHAnswerCommand(answer, count))
-    }
-
-    private fun waitForAnswer():Char {
-        val cmd = nh.command.waitForAnyCommand<NHAnswerCommand>()
-        return cmd.key
     }
 
 }

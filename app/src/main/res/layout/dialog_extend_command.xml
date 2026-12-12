@@ -5,6 +5,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical">
 
+    <TextView
+        android:id="@+id/ext_cmd_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="12dp"
+        android:textStyle="bold"
+        android:textSize="18sp" />
+
     <androidx.appcompat.widget.SearchView
         android:id="@+id/ext_cmd_search"
         android:layout_width="match_parent"
@@ -18,6 +29,11 @@
         android:id="@+id/ext_cmd_list"
         android:layout_gravity="center_horizontal"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="320dp"/>
 
+    <com.yywspace.anethack.gameview.dialog.NHDialogButtons
+        android:id="@+id/ext_cmd_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp" />
 </LinearLayout>

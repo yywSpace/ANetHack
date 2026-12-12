@@ -45,7 +45,7 @@
             android:label="@string/config_edit_title" />
         <activity
             android:name=".NetHackActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode|locale|layoutDirection"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:exported="true"
             android:hardwareAccelerated="true"
             android:launchMode="singleTop">

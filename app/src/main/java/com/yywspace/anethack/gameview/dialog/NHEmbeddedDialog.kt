@@ -36,7 +36,17 @@ class NHEmbeddedDialog(
 
     private val stack = ArrayDeque<Entry>()
 
-    fun isShowing(tag: String): Boolean = stack.any { it.tag == tag }
+    /** 在 UI 线程创建 View 并显示，调用方不需要自己处理线程切换。 */
+    fun show(
+        tag: String,
+        options: Options = Options(),
+        onDismiss: (() -> Unit)? = null,
+        build: (Context) -> View
+    ) {
+        container.post {
+            show(tag, build(container.context), options, onDismiss)
+        }
+    }
 
     fun show(
         tag: String,

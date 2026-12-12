@@ -1,59 +1,38 @@
 package com.yywspace.anethack
 
-import android.app.Activity
+import android.content.Context
 import android.os.Handler
 import android.widget.Toast
 import com.yywspace.anethack.command.NHCommandController
+import com.yywspace.anethack.command.NHExtendCommand
+import com.yywspace.anethack.command.NHKeyCommand
+import com.yywspace.anethack.command.NHLineCommand
+import com.yywspace.anethack.command.NHPlayerChooseCommand
 import com.yywspace.anethack.command.NHPosCommand
-import com.yywspace.anethack.databinding.ActivityNethackBinding
+import com.yywspace.anethack.gameapi.NHInteraction
 import com.yywspace.anethack.gameapi.NHSession
 import com.yywspace.anethack.gameapi.NHWindowType
 import com.yywspace.anethack.gameapi.map.NHMapStore
 import com.yywspace.anethack.gameapi.menu.NHMenuEntry
 import com.yywspace.anethack.gameapi.menu.NHMenuSelectMode
 import com.yywspace.anethack.gamedata.CoreText
-import com.yywspace.anethack.gamedata.NHItemDialog
-import com.yywspace.anethack.gamedata.NHMonsterDialog
-import com.yywspace.anethack.gamedata.NHPriceIDialog
 import com.yywspace.anethack.gameview.menu.NHMenuCommandResolver
 import com.yywspace.anethack.gameview.menu.toRow
 import com.yywspace.anethack.log.AppLog
 import com.yywspace.anethack.sound.NHSound
-import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
-import com.yywspace.anethack.gameview.choose.NHExtendChoose
-import com.yywspace.anethack.gameview.choose.NHPlayerChoose
-import com.yywspace.anethack.gameview.question.NHQuestion
 
 
 // 大量方法是被 native 层（JNI）回调的，Kotlin 侧看不到调用点
 @Suppress("unused")
 class NetHack(
-    val handler: Handler, val context: Activity,
-    val binding: ActivityNethackBinding, private val netHackDir:String) {
-    val session = NHSession()
-    private var question: NHQuestion = NHQuestion(this)
+    val handler: Handler, val context: Context,
+    private val netHackDir: String, val session: NHSession) {
     private var sound: NHSound = NHSound(this)
-    private var playerChoose: NHPlayerChoose = NHPlayerChoose(this)
-    private var extCmdChoose: NHExtendChoose = NHExtendChoose(this)
     private var nextWinId = 0
 
     val tileSet = NHTileSet(this)
     val command = NHCommandController()
-    /** 价格鉴定弹窗（NetHackActivity 初始化后设置），菜单点击价格引用时打开 */
-    var priceIDialog: NHPriceIDialog? = null
-    /** 怪物信息弹窗（NetHackActivity 初始化后设置），消息里点怪物名时打开 */
-    var monsterDialog: NHMonsterDialog? = null
-    /** 物品信息弹窗（NetHackActivity 初始化后设置） */
-    var itemDialog: NHItemDialog? = null
     val prefs by lazy { SharedPreferencesUtils(context) }
-    /** Activity 内嵌对话框统一入口 */
-    val dialogs = NHEmbeddedDialog(binding.dialogContainer)
-
-    /** 主题或 UI 语言变化，重建受影响的弹窗。 */
-    fun onAppearanceChanged() {
-        playerChoose.onAppearanceChanged()
-        // 仍打开的菜单按新配色重建
-    }
 
     /** 当前地图世界状态；没有地图窗口时返回 null。 */
     val mapStore: NHMapStore?
@@ -89,7 +68,7 @@ class NetHack(
             AppLog.i(TAG, "native main returned, status=$status")
             handler.post {
                 AppLog.i(TAG, "native main returned on main thread, status=$status")
-                if (!context.isFinishing) context.finish()
+                session.finish()
                 AppLog.i(TAG, "killing app process after native exit")
                 android.os.Process.killProcess(android.os.Process.myPid())
             }
@@ -97,7 +76,6 @@ class NetHack(
         gameThread = thread
         thread.start()
     }
-
     private external fun runNetHack(path: String): Int
 
     private fun createWindow(type: Int): Int {
@@ -132,7 +110,7 @@ class NetHack(
                 command.lastConsumedCommand
             )
         }catch (e:Exception) {
-            runOnUi { _, context ->
+            handler.post {
                 Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
             }
         }
@@ -163,12 +141,25 @@ class NetHack(
 
     fun askName(nameSize: Int, saves: Array<String>):Array<String> {
         AppLog.d(TAG, "askName(nameSize:$nameSize, saves:${saves.contentToString()})")
-        playerChoose.askName(nameSize, saves)
-        val result = playerChoose.waitForPlayerChoose()
+        val interaction = NHInteraction.PlayerChoose(nameSize, saves.toList())
+        val cmd = session.interactions.withInteraction(interaction) {
+            command.waitForAnyCommand<NHPlayerChooseCommand>()
+        }
+        val result = cmd.toInfoArray()
         return if (result.isEmpty() || result[0].isEmpty()) emptyArray() else result
     }
-    fun showExtCmdMenu(extCmdList: Array<String>):Int {
-        return extCmdChoose.waitForExtCmdChoose(extCmdList)
+    fun showExtCmdMenu(extCmdList: Array<String>): Int {
+        val queued = command.findAnyCommand<NHExtendCommand>()
+        if (queued != null) {
+            for (i in extCmdList.indices step 2) {
+                if (i + 1 < extCmdList.size && queued.name == extCmdList[i])
+                    return i / 2
+            }
+        }
+        val interaction = NHInteraction.ExtCmd(extCmdList.toList())
+        return session.interactions.withInteraction(interaction) {
+            command.waitForAnyCommand<NHExtendCommand>().idx
+        }
     }
 
     fun requireKeyCommand(timeoutMs: Int): Int {
@@ -244,11 +235,27 @@ class NetHack(
         if (CoreText.isDirectionQuestion(question)) {
             return command.waitForCommand()!!.key
         }
-        return this.question.answerSelectQuestion(question, choices, ynNumber, def)
+        command.findAnyCommand<NHKeyCommand>()?.let {
+            return it.key
+        }
+        val interaction = NHInteraction.Question(
+            question, choices, ynNumber.toList(), def, null, 0
+        )
+        return session.interactions.withInteraction(interaction) {
+            command.waitForAnyCommand<com.yywspace.anethack.command.NHAnswerCommand>().key
+        }
     }
 
     fun getLine(question: String, input: String, bufSize: Int):String {
-        return this.question.answerInputQuestion(question, input, bufSize)
+        command.findAnyCommand<NHLineCommand>()?.let {
+            return it.line
+        }
+        val interaction = NHInteraction.Question(
+            question, "", emptyList(), ' ', input, bufSize
+        )
+        return session.interactions.withInteraction(interaction) {
+            command.waitForAnyCommand<NHLineCommand>().line
+        }
     }
 
     private fun delayOutput() {
@@ -295,9 +302,4 @@ class NetHack(
         sound.soundVerbal(text, gender, tone, vol, moreInfo)
     }
 
-    fun runOnUi(runUi: ((binding:ActivityNethackBinding, context:Activity) -> Unit)) {
-        handler.post {
-            runUi.invoke(binding, context)
-        }
-    }
 }

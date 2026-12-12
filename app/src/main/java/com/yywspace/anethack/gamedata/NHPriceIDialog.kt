@@ -15,7 +15,11 @@ import com.yywspace.anethack.gameview.menu.NHMenuRow
 import com.yywspace.anethack.gameview.dialog.NHDialog
 import com.yywspace.anethack.gameview.dialog.NHDialogButton
 
-class NHPriceIDialog(val context: Context, val nh: NetHack) {
+class NHPriceIDialog(
+    val context: Context,
+    val nh: NetHack,
+    private val itemDialog: NHItemDialog?
+) {
 
     private lateinit var typeAdapter: ArrayAdapter<String>
     private lateinit var surchargeAdapter: ArrayAdapter<String>
@@ -51,7 +55,7 @@ class NHPriceIDialog(val context: Context, val nh: NetHack) {
             PriceMode.entries.map { context.getString(it.labelRes) }
         )
         objListAdapter.onItemClick = { item ->
-            nh.itemDialog?.showItem(item.name, item.itemClass)
+            itemDialog?.showItem(item.name, item.itemClass)
         }
     }
 

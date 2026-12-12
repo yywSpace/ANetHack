@@ -15,6 +15,8 @@ import com.yywspace.anethack.R
 import com.yywspace.anethack.gameapi.menu.NHMenuRequest
 import com.yywspace.anethack.gameapi.menu.NHMenuSelectMode
 import com.yywspace.anethack.gamedata.CoreText
+import com.yywspace.anethack.gamedata.NHPriceIDialog
+import com.yywspace.anethack.gamedata.NHItemDialog
 import com.yywspace.anethack.gamedata.GameData
 import com.yywspace.anethack.gamedata.MenuLink
 import com.yywspace.anethack.gameview.dialog.NHDialog
@@ -23,8 +25,13 @@ import com.yywspace.anethack.gameview.dialog.NHDialogButton
 import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
 
 /** 菜单请求 UI，复用旧菜单布局和 Adapter。 */
-object NHMenuDialog {
-    private const val TAG_MENU = "menu"
+class NHMenuDialog(
+    private val priceIDialog: NHPriceIDialog?,
+    private val itemDialog: NHItemDialog?
+) {
+    private companion object {
+        const val TAG_MENU = "menu"
+    }
 
     fun show(
         nh: NetHack,
@@ -77,7 +84,7 @@ object NHMenuDialog {
             showAmountPickerDialog(context, nh, row, position, adapter, request.mode)
         }
         adapter.onPriceQuoteClick = { row, quote ->
-            nh.priceIDialog?.showFromQuote(row, quote)
+            priceIDialog?.showFromQuote(row, quote)
         }
 
         val buttons = view.findViewById<NHDialogButtons>(R.id.menu_buttons)
@@ -151,14 +158,14 @@ object NHMenuDialog {
         if (lookup != null && MenuActionKey.ITEM.key in enabledActions) {
             if (lookup.specific.isNotEmpty()) {
                 actions += MenuAction(context.getString(R.string.menu_long_press_info)) {
-                    showItemGroup(nh, lookup.specific)
+                    showItemGroup(lookup.specific)
                 }
             }
             if (lookup.category.isNotEmpty()) {
                 actions += MenuAction(
                     context.getString(R.string.menu_long_press_category, lookup.type)
                 ) {
-                    showItemGroup(nh, lookup.category)
+                    showItemGroup(lookup.category)
                 }
             }
         }
@@ -166,7 +173,7 @@ object NHMenuDialog {
         if (nh.prefs.priceId && MenuActionKey.PRICE.key in enabledActions) {
             MenuLink.priceQuotes(context, menuItem.priceQuote).forEach { quote ->
                 actions += MenuAction(priceActionLabel(context, quote)) {
-                    nh.priceIDialog?.showFromQuote(menuItem, quote)
+                    priceIDialog?.showFromQuote(menuItem, quote)
                 }
             }
         }
@@ -215,11 +222,11 @@ object NHMenuDialog {
         }
     }
 
-    private fun showItemGroup(nh: NetHack, items: List<com.yywspace.anethack.gamedata.Item>) {
+    private fun showItemGroup(items: List<com.yywspace.anethack.gamedata.Item>) {
         if (items.size == 1)
-            nh.itemDialog?.showItem(items.first().name, items.first().itemClass)
+            itemDialog?.showItem(items.first().name, items.first().itemClass)
         else
-            nh.itemDialog?.showItems(items)
+            itemDialog?.showItems(items)
     }
 
     private fun showAmountPickerDialog(
