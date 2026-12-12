@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
 import com.yywspace.anethack.command.NHExtendCommand
+import com.yywspace.anethack.gameview.dialog.NHDialogButton
 import com.yywspace.anethack.gameview.dialog.NHDialogButtons
 import com.yywspace.anethack.gameview.dialog.NHEmbeddedDialog
 
@@ -56,17 +57,15 @@ class NHExtendChoose(
                         }
                     })
                 }
-                findViewById<NHDialogButtons>(R.id.ext_cmd_buttons).apply {
-                    visibility = View.VISIBLE
-                    rightButton.apply {
-                        visibility = View.VISIBLE
-                        text = context.getString(R.string.dialog_confirm)
-                        setOnClickListener {
-                            finishExtCmdChoose(-1)
-                            dialogs.dismiss(TAG_EXT_CMD)
-                        }
+                findViewById<NHDialogButtons>(R.id.ext_cmd_buttons).setButtons(
+                    left = NHDialogButton(
+                        text = context.getString(R.string.dialog_cancel)
+                    ),
+                    onButtonClick = {
+                        finishExtCmdChoose(-1)
+                        dialogs.dismiss(TAG_EXT_CMD)
                     }
-                }
+                )
             }
         }
     }
@@ -104,16 +103,18 @@ class NHExtendChoose(
         }
 
         @SuppressLint("NotifyDataSetChanged")
-        fun filter(keyword:String) {
-            filteredCmdList.clear()
-            if(keyword.isNotEmpty()) {
-                for (cmd in commandList) {
-                    if (cmd.name.contains(keyword)) {
-                        filteredCmdList.add(cmd)
-                    }
-                }
-            }else{
+        fun filter(keyword: String) {
+            if (keyword.isEmpty()) {
                 filteredCmdList = commandList.toMutableList()
+            } else {
+                val titleMatches = commandList.filter {
+                    it.name.contains(keyword, ignoreCase = true)
+                }
+                val descMatches = commandList.filter {
+                    !it.name.contains(keyword, ignoreCase = true) &&
+                        it.desc.contains(keyword, ignoreCase = true)
+                }
+                filteredCmdList = (titleMatches + descMatches).toMutableList()
             }
             notifyDataSetChanged()
         }
