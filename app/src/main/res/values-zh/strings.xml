@@ -27,7 +27,7 @@
     <string name="dialog_clear_all">全部清除</string>
     <string name="key_dot_status_desc">状态点图标</string>
     <string name="menu_item_tile_desc">菜单图块图标</string>
-    <string name="run_mode_run">跑步</string>
+    <string name="run_mode_run">奔跑</string>
     <string name="run_mode_travel">旅行</string>
     <string name="run_mode_walk">行走</string>
 
@@ -205,7 +205,7 @@
     <string name="pref_map_indicator_desc">显示地图上的符号指示符。</string>
     <string name="pref_map_indicator_symbols">指示符号</string>
     <string name="map_popup_look">查看</string>
-    <string name="map_popup_run">跑步</string>
+    <string name="map_popup_run">奔跑</string>
     <string name="map_popup_travel">旅行</string>
     <string name="pref_map_smooth_camera">平滑镜头</string>
     <string name="pref_map_minimap">显示小地图</string>
