@@ -117,16 +117,10 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
                 nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
             },
             onRun = { x, y ->
-                val tileBorder = getTileBorder(store.curse.x, store.curse.y)
-                val direction = getMoveDirection(
-                    PointF(tileBorder.centerX(), tileBorder.centerY()),
-                    PointF(x, y)
-                )
-                playerMove(direction, true)
+                runTo(Point(x.toInt(), y.toInt()))
             },
             onTravel = { point ->
                 travelTo(point)
-                finishMapAction()
             }
         )
     }
@@ -149,9 +143,11 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
             when (nh.session.movementMode) {
                 NHMovementMode.TRAVEL -> travelTo(point)
                 NHMovementMode.RUN -> runTo(point)
-                NHMovementMode.WALK -> playerMove(direction, false)
+                NHMovementMode.WALK -> {
+                    playerMove(direction, false)
+                    finishMapAction()
+                }
             }
-            finishMapAction()
         }
         requestRedraw()
     }
@@ -179,10 +175,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
                     "look" ->
                         nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
                     "run" -> runTo(point)
-                    "travel" -> {
-                        travelTo(point)
-                        finishMapAction()
-                    }
+                    "travel" -> travelTo(point)
                     else -> {
                         // 远处：Look / Run / Travel 弹窗
                         val border = getTileBorder(point.x, point.y)
@@ -464,6 +457,8 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_1))
         if (point.x in 1 until store.width && point.y in 1 until store.height)
             lastTravelTile = Pair(nh.session.status.dungeonLevel.realText, point)
+        // 每次 travel 后都清掉 travel/奔跑意图，回到普通行走
+        resetMovementMode()
     }
 
     /**
@@ -490,6 +485,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
             PointF(target.centerX(), target.centerY())
         )
         playerMove(direction, true)
+        finishMapAction()
     }
 
     fun centerView(x: Int, y: Int) {
