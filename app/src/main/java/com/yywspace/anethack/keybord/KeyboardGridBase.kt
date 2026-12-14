@@ -37,7 +37,7 @@ abstract class KeyboardGridBase(
 
     /** 特殊键：没有副标签，长按交给外层处理 */
     protected val specialKeyLabels = setOf(
-        "Letter", "Shift", "Ctrl", "Meta", "Symbol", "Num", "Cust",
+        "Letter", "Shift", "Ctrl", "Meta", "Symbol", "Num",
         "Enter", "ESC", "DEL", "Space"
     )
 

@@ -274,8 +274,8 @@
         "column": 3
       },
       {
-        "label": "Cust",
-        "command": "Custom",
+        "label": "ESC",
+        "command": "27",
         "row": 4,
         "column": 4
       }

@@ -28,9 +28,6 @@ class NHStandardKeyboardView(context: Context) : KeyboardGridBase(context) {
     var isUpper: Boolean = false
         private set
 
-    /** 点 Cust 时通知容器切到自定义布局 */
-    var onSwitchLayout: ((KeyboardLayout.Type) -> Unit)? = null
-
     init {
         loadLayouts()
         buildKeyViews()
@@ -112,7 +109,6 @@ class NHStandardKeyboardView(context: Context) : KeyboardGridBase(context) {
             "Ctrl" -> switchLayout(KeyboardLayout.Type.CTRL)
             "Meta" -> switchLayout(KeyboardLayout.Type.META)
             "Symbol" -> switchLayout(KeyboardLayout.Type.SYMBOL)
-            "Custom" -> onSwitchLayout?.invoke(KeyboardLayout.Type.CUSTOM)
             "Num" -> toggleNumberPanel(statusImage)
             else -> onKeyPress?.invoke(key)
         }
@@ -133,9 +129,8 @@ class NHStandardKeyboardView(context: Context) : KeyboardGridBase(context) {
         }
     }
 
-    /** 副标签：空格显示 /Esc，布局切换键没有副标签，其余按当前布局取备用字符 */
+    /** 副标签：布局切换键没有副标签，其余按当前布局取备用字符 */
     private fun subLabel(key: KeyboardLayout.Key, i: Int, j: Int): String? {
-        if (key.label == "Space") return "/Esc"
         if (key.label in specialKeyLabels)
             return null
         return when (keyboardType) {

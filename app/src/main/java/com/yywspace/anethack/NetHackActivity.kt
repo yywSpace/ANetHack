@@ -345,8 +345,6 @@ class NetHackActivity : AppCompatActivity() {
         AppTheme.applyGameBars(this, nethack.prefs.immersiveMode)
         KeyboardVibrate.bind(this)
         KeyboardVibrate.enabled = nethack.prefs.keyboardVibrate
-        // 设置里可能刚改过自定义键盘布局
-        binding.keyboardView.reloadCustomLayout()
         binding.minimapView.minimapEnabled = nethack.prefs.showMinimap
         binding.minimapView.visibility =
             if (nethack.prefs.showMinimap) View.VISIBLE else View.GONE
@@ -363,10 +361,10 @@ class NetHackActivity : AppCompatActivity() {
             }
             onSpecialKeyLongPress = {
                 when(it.label) {
-                    // 长按空格：取消当前操作，并回到普通行走状态
+                    // 长按空格：清除移动状态并把视角居中到角色
                     "Space" -> {
                         binding.mapView.resetMovementMode()
-                        processKeyPress("27")
+                        binding.mapView.centerPlayerInScreen()
                     }
                     "Meta", "Ctrl" ->
                         processKeyPress("#")

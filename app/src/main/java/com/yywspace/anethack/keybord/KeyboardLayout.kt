@@ -56,8 +56,7 @@ class KeyboardLayout {
         LETTER,
         SYMBOL,
         META,
-        CTRL,
-        CUSTOM
+        CTRL
     }
 
     companion object {

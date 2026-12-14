@@ -24,7 +24,6 @@ import com.yywspace.anethack.databinding.ActivityCommandEditorBinding
 import com.yywspace.anethack.keybord.CommandEntry
 import com.yywspace.anethack.keybord.CommandRow
 import com.yywspace.anethack.keybord.CommandStore
-import com.yywspace.anethack.keybord.KeyboardStore
 import com.yywspace.anethack.keybord.CommandUi
 import com.yywspace.anethack.theme.AppTheme
 
@@ -50,11 +49,6 @@ class CommandEditorActivity : AppCompatActivity() {
     private val bar = mutableListOf<CommandEntry>()
     private val panel = mutableListOf<CommandRow>()
 
-    /** 自定义键盘的中间三行 */
-    private val keyboardRows = mutableListOf<MutableList<CommandEntry>>()
-
-    /** 自定义键盘只编辑中间三行；第 0/4 行原样保留 */
-    private val keyboardRowCount = 3
 
 
     /** 导出到用户选的文件 */
@@ -75,7 +69,6 @@ class CommandEditorActivity : AppCompatActivity() {
     /** 进入页面时的快照，用来判断有没有改动 */
     private var initialBar: List<CommandEntry> = emptyList()
     private var initialPanel: List<Pair<Boolean, List<CommandEntry>>> = emptyList()
-    private var initialKeyboard: List<List<CommandEntry>> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AppTheme.applyTheme(this)
@@ -87,11 +80,8 @@ class CommandEditorActivity : AppCompatActivity() {
         bar.addAll(CommandStore.readBar(this))
         panel.addAll(CommandStore.readExtra(this))
         if (panel.isEmpty()) panel.add(CommandRow())
-        KeyboardStore.readCustomRows(this).forEach { keyboardRows.add(it.toMutableList()) }
-        while (keyboardRows.size < keyboardRowCount) keyboardRows.add(mutableListOf())
         initialBar = bar.toList()
         initialPanel = panel.map { it.enabled to it.commands.toList() }
-        initialKeyboard = keyboardRows.map { it.toList() }
 
         setSupportActionBar(binding.editorToolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -143,15 +133,12 @@ class CommandEditorActivity : AppCompatActivity() {
         bar.addAll(CommandStore.readDefaultBar(this))
         panel.clear()
         panel.addAll(CommandStore.readDefaultExtra(this).ifEmpty { listOf(CommandRow()) })
-        keyboardRows.clear()
-        KeyboardStore.readDefaultCustomRows(this).forEach { keyboardRows.add(it.toMutableList()) }
-        while (keyboardRows.size < keyboardRowCount) keyboardRows.add(mutableListOf())
         writeFiles()
         render()
         toast(R.string.command_editor_reset_done)
     }
 
-    /** 导出：先落盘，再把底部命令栏、扩展面板、自定义键盘三份配置写成一段 JSON */
+    /** 导出：先落盘，再把底部命令栏和扩展面板写成一段 JSON。 */
     private fun exportTo(uri: android.net.Uri) {
         writeFiles()
         runCatching {
@@ -159,8 +146,7 @@ class CommandEditorActivity : AppCompatActivity() {
                 out.write(
                     CommandStore.exportJson(
                         bar = bar,
-                        extra = panel.filter { it.commands.isNotEmpty() },
-                        keyboard = keyboardRows.map { it.toList() }
+                        extra = panel.filter { it.commands.isNotEmpty() }
                     ).toByteArray()
                 )
             }
@@ -168,7 +154,7 @@ class CommandEditorActivity : AppCompatActivity() {
             .onFailure { toast(R.string.command_editor_export_failed) }
     }
 
-    /** 导入：用文件里的命令栏、扩展面板、自定义键盘配置替换当前编辑内容 */
+    /** 导入：用文件里的命令栏和扩展面板配置替换当前编辑内容。 */
     private fun importFrom(uri: android.net.Uri) {
         val text = runCatching {
             contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
@@ -180,21 +166,16 @@ class CommandEditorActivity : AppCompatActivity() {
         }
         val importedBar = config.bar.orEmpty()
         val importedExtra = config.extra.orEmpty()
-        val importedKeyboard = config.keyboard.orEmpty()
         bar.clear()
         bar.addAll(importedBar)
         panel.clear()
         panel.addAll(importedExtra.ifEmpty { listOf(CommandRow()) })
-        keyboardRows.clear()
-        importedKeyboard.forEach { keyboardRows.add(it.toMutableList()) }
-        while (keyboardRows.size < keyboardRowCount) keyboardRows.add(mutableListOf())
         render()
         toast(
             getString(
                 R.string.command_editor_imported,
                 importedBar.size,
-                importedExtra.size,
-                keyboardRows.size
+                importedExtra.size
             )
         )
     }
@@ -202,8 +183,7 @@ class CommandEditorActivity : AppCompatActivity() {
     /** 有未保存的改动时，返回前先问一句 */
     private fun confirmExit() {
         val changed = bar.toList() != initialBar ||
-                panel.map { it.enabled to it.commands.toList() } != initialPanel ||
-                keyboardRows.map { it.toList() } != initialKeyboard
+                panel.map { it.enabled to it.commands.toList() } != initialPanel
         if (!changed) {
             finish()
             return
@@ -225,12 +205,6 @@ class CommandEditorActivity : AppCompatActivity() {
         val list = binding.editorList
         list.removeAllViews()
 
-        // 自定义键盘（最上面）
-        addSectionTitle(getString(R.string.command_editor_keyboard))
-        for (index in 0 until keyboardRowCount) {
-            list.addView(keyboardRow(keyboardRows[index]))
-        }
-
         // 扩展面板
         addSectionTitle(getString(R.string.command_editor_extra))
         panel.forEachIndexed { index, row ->
@@ -242,47 +216,6 @@ class CommandEditorActivity : AppCompatActivity() {
         // 底部命令栏（最下面）
         addSectionTitle(getString(R.string.command_editor_bar))
         list.addView(commandRow(bar, isBar = true))
-    }
-
-    private fun keyboardRow(row: MutableList<CommandEntry>): View {
-        val scroller = CommandUi.scrolledRow(
-            context = this,
-            entries = row,
-            bar = false,
-            onClick = { _, index -> editKeyboardKey(row, index) },
-            onLongClick = { _, index, chip ->
-                startDrag(row, index, chip)
-                true
-            },
-            onAdd = { editKeyboardKey(row, null) }
-        )
-        val line = scroller.getChildAt(0) as LinearLayout
-        line.children.forEachIndexed { index, chip ->
-            chip.setOnDragListener { v, event -> handleDrop(v, event, row, index) }
-        }
-        // 行与行之间留出和键盘按键一样的间距
-        scroller.layoutParams = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply {
-            topMargin = resources.getDimensionPixelSize(R.dimen.command_item_spacing)
-        }
-        return scroller
-    }
-
-    private fun editKeyboardKey(row: MutableList<CommandEntry>, index: Int?) {
-        val pos = index ?: 0
-        val editing = index != null
-        // 和命令栏/面板共用同一个编辑弹窗与删除逻辑
-        CommandUi.editDialog(
-            context = this,
-            entry = if (editing) row[pos] else null,
-            onSave = {
-                if (editing) row[pos] = it else row.add(it)
-                render()
-            },
-            onDelete = if (editing) ({ row.removeAt(pos); render() }) else null
-        )
     }
 
     private fun addSectionTitle(title: String) {
@@ -460,12 +393,7 @@ class CommandEditorActivity : AppCompatActivity() {
     private fun writeFiles() {
         CommandStore.writeBar(this, bar)
         CommandStore.writeExtra(this, panel.filter { it.commands.isNotEmpty() })
-        KeyboardStore.writeCustomRows(
-            this,
-            (0 until keyboardRowCount).map { index -> keyboardRows[index].toList() }
-        )
         initialBar = bar.toList()
         initialPanel = panel.map { it.enabled to it.commands.toList() }
-        initialKeyboard = keyboardRows.map { it.toList() }
     }
 }
