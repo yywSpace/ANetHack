@@ -9,20 +9,16 @@
       "command": "#quit"
     },
     {
-      "label": "怪物",
+      "label": "怪物信息",
       "command": "Monster"
     },
     {
-      "label": "物品",
+      "label": "物品信息",
       "command": "Item"
     },
     {
-      "label": "价格",
+      "label": "价格鉴定",
       "command": "PriceID"
-    },
-    {
-      "label": "300s",
-      "command": "300s"
     }
   ],
   [
@@ -48,6 +44,10 @@
     }
   ],
   [
+    {
+      "label": "力冲击",
+      "command": "ZM\"力冲击\""
+    },
     {
       "label": "魔法飞弹",
       "command": "ZM\"魔法飞弹\""

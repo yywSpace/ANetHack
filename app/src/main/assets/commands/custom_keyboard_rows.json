@@ -9,24 +9,16 @@
       "command": "#quit"
     },
     {
-      "label": "Monsters",
+      "label": "Monster info",
       "command": "Monster"
     },
     {
-      "label": "Items",
+      "label": "Item info",
       "command": "Item"
     },
     {
-      "label": "Price",
+      "label": "Price ID",
       "command": "PriceID"
-    },
-    {
-      "label": "300s",
-      "command": "300s"
-    },
-    {
-      "label": "Stash$",
-      "command": "aM\"bag|sack\"s$"
     }
   ],
   [
@@ -52,6 +44,10 @@
     }
   ],
   [
+    {
+    "label": "Force bolt",
+    "command": "ZM\"force bolt\""
+    },
     {
       "label": "Missile",
       "command": "ZM\"magic missile\""
