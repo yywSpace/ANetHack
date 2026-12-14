@@ -1,0 +1,470 @@
+[
+  {
+    "enabled": true,
+    "title": "Common",
+    "commands": [
+      {
+        "label": "ESC",
+        "command": "27"
+      },
+      {
+        "label": "Glance",
+        "command": "#glance"
+      },
+      {
+        "label": "Look",
+        "command": ":"
+      },
+      {
+        "label": "Overview",
+        "command": "#overview"
+      },
+      {
+        "label": "Inv.",
+        "command": "i"
+      },
+      {
+        "label": "Apply",
+        "command": "a"
+      },
+      {
+        "label": "Quaff",
+        "command": "q"
+      },
+      {
+        "label": "Eat",
+        "command": "e"
+      },
+      {
+        "label": "Read",
+        "command": "r"
+      },
+      {
+        "label": "Name",
+        "command": "C"
+      },
+      {
+        "label": "Drop",
+        "command": "d"
+      },
+      {
+        "label": "Drop all",
+        "command": "D"
+      },
+      {
+        "label": "Pick up",
+        "command": ","
+      },
+      {
+        "label": "Pay",
+        "command": "p"
+      },
+      {
+        "label": "Loot",
+        "command": "#loot"
+      },
+      {
+        "label": "Up",
+        "command": "<"
+      },
+      {
+        "label": "Down",
+        "command": ">"
+      },
+      {
+        "label": "Engrave",
+        "command": "E"
+      },
+      {
+        "label": "Search",
+        "command": "s"
+      },
+      {
+        "label": "Wait",
+        "command": "."
+      },
+      {
+        "label": "Offer",
+        "command": "#offer"
+      },
+      {
+        "label": "Pray",
+        "command": "#pray"
+      },
+      {
+        "label": "Extend",
+        "command": "#"
+      },
+      {
+        "label": "Save",
+        "command": "S"
+      },
+      {
+        "label": "Quit",
+        "command": "#quit"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "Gear & Combat",
+    "commands": [
+      {
+        "label": "Wield",
+        "command": "w"
+      },
+      {
+        "label": "Wear",
+        "command": "W"
+      },
+      {
+        "label": "Take off",
+        "command": "T"
+      },
+      {
+        "label": "Put on",
+        "command": "P"
+      },
+      {
+        "label": "Remove",
+        "command": "R"
+      },
+      {
+        "label": "Quiver",
+        "command": "#quiver"
+      },
+      {
+        "label": "Fire",
+        "command": "f"
+      },
+      {
+        "label": "Throw",
+        "command": "t"
+      },
+      {
+        "label": "Cast",
+        "command": "Z"
+      },
+      {
+        "label": "Zap",
+        "command": "z"
+      },
+      {
+        "label": "Swap",
+        "command": "#swap"
+      },
+      {
+        "label": "Two-wpn",
+        "command": "#twoweapon"
+      },
+      {
+        "label": "Repeat",
+        "command": "1"
+      },
+      {
+        "label": "Fight",
+        "command": "F"
+      },
+      {
+        "label": "Kick",
+        "command": "#kick"
+      },
+      {
+        "label": "Enhance",
+        "command": "#enhance"
+      },
+      {
+        "label": "Equipment list",
+        "command": "#seeall"
+      },
+      {
+        "label": "Spell list",
+        "command": "#showspells"
+      },
+      {
+        "label": "Remove all",
+        "command": "#takeoffall"
+      },
+      {
+        "label": "Ride",
+        "command": "#ride"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "Items",
+    "commands": [
+      {
+        "label": "Inv.",
+        "command": "i"
+      },
+      {
+        "label": "Inv. type",
+        "command": "I"
+      },
+      {
+        "label": "Perminv",
+        "command": "#perminv"
+      },
+      {
+        "label": "Adjust",
+        "command": "#adjust"
+      },
+      {
+        "label": "Show gold",
+        "command": "#showgold"
+      },
+      {
+        "label": "Apply",
+        "command": "a"
+      },
+      {
+        "label": "Quaff",
+        "command": "q"
+      },
+      {
+        "label": "Eat",
+        "command": "e"
+      },
+      {
+        "label": "Read",
+        "command": "r"
+      },
+      {
+        "label": "Name",
+        "command": "C"
+      },
+      {
+        "label": "Invoke",
+        "command": "#invoke"
+      },
+      {
+        "label": "Rub",
+        "command": "#rub"
+      },
+      {
+        "label": "Tip",
+        "command": "#tip"
+      },
+      {
+        "label": "Dip",
+        "command": "#dip"
+      },
+      {
+        "label": "Wipe",
+        "command": "#wipe"
+      },
+      {
+        "label": "Drop",
+        "command": "d"
+      },
+      {
+        "label": "Drop type",
+        "command": "D"
+      },
+      {
+        "label": "Pick up",
+        "command": ","
+      },
+      {
+        "label": "Pay",
+        "command": "p"
+      },
+      {
+        "label": "Loot",
+        "command": "#loot"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "Information",
+    "commands": [
+      {
+        "label": "Glance",
+        "command": "#glance"
+      },
+      {
+        "label": "Look",
+        "command": ":"
+      },
+      {
+        "label": "Overview",
+        "command": "#overview"
+      },
+      {
+        "label": "Showtrap",
+        "command": "#showtrap"
+      },
+      {
+        "label": "Terrain",
+        "command": "#terrain"
+      },
+      {
+        "label": "Stats",
+        "command": "#attributes"
+      },
+      {
+        "label": "Conduct",
+        "command": "#conduct"
+      },
+      {
+        "label": "Kills",
+        "command": "#vanquished"
+      },
+      {
+        "label": "Genocides",
+        "command": "#genocided"
+      },
+      {
+        "label": "Chronicle",
+        "command": "#chronicle"
+      },
+      {
+        "label": "Known",
+        "command": "#known"
+      },
+      {
+        "label": "Known class",
+        "command": "#knownclass"
+      },
+      {
+        "label": "What is",
+        "command": "#whatis"
+      },
+      {
+        "label": "What does",
+        "command": "#whatdoes"
+      },
+      {
+        "label": "History",
+        "command": "#history"
+      },
+      {
+        "label": "Look around",
+        "command": "#lookaround"
+      },
+      {
+        "label": "Prevmsg",
+        "command": "#prevmsg"
+      },
+      {
+        "label": "Version details",
+        "command": "#version"
+      },
+      {
+        "label": "Short version",
+        "command": "#versionshort"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "Other",
+    "commands": [
+      {
+        "label": "Jump",
+        "command": "#jump"
+      },
+      {
+        "label": "Travel",
+        "command": "#travel"
+      },
+      {
+        "label": "Retravel",
+        "command": "#retravel"
+      },
+      {
+        "label": "Up",
+        "command": "<"
+      },
+      {
+        "label": "Down",
+        "command": ">"
+      },
+      {
+        "label": "Teleport",
+        "command": "#teleport"
+      },
+      {
+        "label": "Sit",
+        "command": "#sit"
+      },
+      {
+        "label": "Turn undead",
+        "command": "#turn"
+      },
+      {
+        "label": "Monster ab.",
+        "command": "#monster"
+      },
+      {
+        "label": "Polymorph",
+        "command": "#polyself"
+      },
+      {
+        "label": "Search",
+        "command": "s"
+      },
+      {
+        "label": "Wait",
+        "command": "."
+      },
+      {
+        "label": "Engrave",
+        "command": "E"
+      },
+      {
+        "label": "Offer",
+        "command": "#offer"
+      },
+      {
+        "label": "Pray",
+        "command": "#pray"
+      },
+      {
+        "label": "Chat",
+        "command": "#chat"
+      },
+      {
+        "label": "Extend",
+        "command": "#"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "System",
+    "commands": [
+      {
+        "label": "Options",
+        "command": "#options"
+      },
+      {
+        "label": "All opts",
+        "command": "#optionsfull"
+      },
+      {
+        "label": "Auto pick",
+        "command": "#autopickup"
+      },
+      {
+        "label": "Save opts",
+        "command": "#saveoptions"
+      },
+      {
+        "label": "Redraw",
+        "command": "#redraw"
+      },
+      {
+        "label": "Save",
+        "command": "S"
+      },
+      {
+        "label": "Quit",
+        "command": "#quit"
+      }
+    ]
+  }
+]

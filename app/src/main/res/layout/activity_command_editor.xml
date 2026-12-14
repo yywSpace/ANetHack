@@ -14,18 +14,9 @@
         app:title="@string/pref_keyboard_command_panel"
         app:titleTextColor="@color/app_text" />
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="8dp"
-        android:layout_weight="1">
-
-        <LinearLayout
-        android:id="@+id/editor_list"
+    <com.yywspace.anethack.keybord.NHCommandBar
+        android:id="@+id/command_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp" />
-    </ScrollView>
+        android:layout_marginTop="8dp" />
 </LinearLayout>

@@ -12,6 +12,8 @@
     <color name="transparent">#00FFFFFF</color>
     <!-- 明暗主题共用一套语义颜色，深色版本在 values-night/colors.xml -->
     <color name="app_background">#FFFFFFFF</color>
+    <color name="command_pad_selected">#FFF1EDF8</color>
+    <color name="command_pad_accent">#FF6750A4</color>
     <color name="dialog_scrim">#66000000</color>
     <color name="app_text">#FF000000</color>
     <color name="app_text_secondary">#FF808080</color>

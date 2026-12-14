@@ -69,7 +69,7 @@ class NetHackActivity : AppCompatActivity() {
         // 后台预热资料（monsters.json 约 400KB），避免第一次弹窗/消息列表卡在主线程
         Thread { GameData.ensureLoaded(applicationContext) }.start()
         initKeyboard()
-        initControlPanel()
+        initCommandInputs()
         initMapSafeArea()
         AssetStartupController(
             this,
@@ -348,7 +348,7 @@ class NetHackActivity : AppCompatActivity() {
         binding.minimapView.minimapEnabled = nethack.prefs.showMinimap
         binding.minimapView.visibility =
             if (nethack.prefs.showMinimap) View.VISIBLE else View.GONE
-        initControlPanel()
+        initCommandInputs()
         // 从设置返回：贴图/视口可能已变化，主动重绘一次
         binding.mapView.requestRedraw()
     }
@@ -405,41 +405,42 @@ class NetHackActivity : AppCompatActivity() {
         }
     }
 
-    /** 两条命令面板一起初始化：回调一致，刷新入口也一致 */
-    private fun initControlPanel() {
-        binding.bottomCommandBar.apply {
+    /** 命令栏与命令面板初始化：回调一致，刷新入口也一致 */
+    private fun initCommandInputs() {
+        binding.commandBar.apply {
             onCommand = { processKeyPress(it) }
             refreshTheme()
         }
-        binding.extraCommandPanel.apply {
-            onCommand = { processKeyPress(it) }
+        binding.commandPad.apply {
+            onCommand = { processKeyPress(it.command) }
             refreshTheme()
         }
+        binding.commandBar.setSwitchIcon(isKeyboardIcon = !commandPadVisible)
     }
 
-    /** 底部命令栏上的面板状态："更多命令"面板是否由键盘切换而来 */
-    private var extraPanelVisible = false
+    /** 底部命令栏上的面板状态：命令面板是否由键盘切换而来 */
+    private var commandPadVisible = true
 
     /**
-     * 面板按钮：一个按钮在键盘与扩展命令面板之间切换。
+     * 面板按钮：一个按钮在键盘与命令面板之间切换。
      *
      * 图标跟着"当前显示的是哪个面板"走：
      * - 什么都没展开 / 键盘展开 → 显示键盘图标；
-     * - 扩展面板展开 → 显示扩展面板图标。
+     * - 命令面板展开 → 显示命令面板图标。
      */
     private fun cycleCommandPanel() {
         when {
             isKeyboardShow -> {
-                // 键盘 → 扩展面板
+                // 键盘 → 命令面板
                 isKeyboardShow = false
                 binding.keyboardView.visibility = View.GONE
-                binding.extraCommandPanel.visibility = View.VISIBLE
-                extraPanelVisible = true
+                binding.commandPad.visibility = View.VISIBLE
+                commandPadVisible = true
             }
-            extraPanelVisible -> {
-                // 扩展面板 → 键盘
-                extraPanelVisible = false
-                binding.extraCommandPanel.visibility = View.GONE
+            commandPadVisible -> {
+                // 命令面板 → 键盘
+                commandPadVisible = false
+                binding.commandPad.visibility = View.GONE
                 isKeyboardShow = true
                 binding.keyboardView.visibility = View.VISIBLE
             }
@@ -449,7 +450,7 @@ class NetHackActivity : AppCompatActivity() {
                 binding.keyboardView.visibility = View.VISIBLE
             }
         }
-        binding.bottomCommandBar.setSwitchIcon(isKeyboardIcon = !extraPanelVisible)
+        binding.commandBar.setSwitchIcon(isKeyboardIcon = !commandPadVisible)
     }
 
     companion object {

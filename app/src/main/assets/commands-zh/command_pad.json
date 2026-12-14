@@ -1,0 +1,470 @@
+[
+  {
+    "enabled": true,
+    "title": "通用",
+    "commands": [
+      {
+        "label": "取消",
+        "command": "27"
+      },
+      {
+        "label": "瞥一眼",
+        "command": "#glance"
+      },
+      {
+        "label": "查看",
+        "command": ":"
+      },
+      {
+        "label": "总览",
+        "command": "#overview"
+      },
+      {
+        "label": "背包",
+        "command": "i"
+      },
+      {
+        "label": "使用",
+        "command": "a"
+      },
+      {
+        "label": "饮用",
+        "command": "q"
+      },
+      {
+        "label": "进食",
+        "command": "e"
+      },
+      {
+        "label": "阅读",
+        "command": "r"
+      },
+      {
+        "label": "命名",
+        "command": "C"
+      },
+      {
+        "label": "丢弃",
+        "command": "d"
+      },
+      {
+        "label": "分类丢弃",
+        "command": "D"
+      },
+      {
+        "label": "拾取",
+        "command": ","
+      },
+      {
+        "label": "支付",
+        "command": "p"
+      },
+      {
+        "label": "搜刮",
+        "command": "#loot"
+      },
+      {
+        "label": "上楼",
+        "command": "<"
+      },
+      {
+        "label": "下楼",
+        "command": ">"
+      },
+      {
+        "label": "刻写",
+        "command": "E"
+      },
+      {
+        "label": "搜索",
+        "command": "s"
+      },
+      {
+        "label": "等待",
+        "command": "."
+      },
+      {
+        "label": "献祭",
+        "command": "#offer"
+      },
+      {
+        "label": "祈祷",
+        "command": "#pray"
+      },
+      {
+        "label": "拓展",
+        "command": "#"
+      },
+      {
+        "label": "保存",
+        "command": "S"
+      },
+      {
+        "label": "退出",
+        "command": "#quit"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "装备与战斗",
+    "commands": [
+      {
+        "label": "持握",
+        "command": "w"
+      },
+      {
+        "label": "穿戴",
+        "command": "W"
+      },
+      {
+        "label": "脱下",
+        "command": "T"
+      },
+      {
+        "label": "戴上",
+        "command": "P"
+      },
+      {
+        "label": "移除",
+        "command": "R"
+      },
+      {
+        "label": "选择弹药",
+        "command": "#quiver"
+      },
+      {
+        "label": "射击",
+        "command": "f"
+      },
+      {
+        "label": "投掷",
+        "command": "t"
+      },
+      {
+        "label": "施法",
+        "command": "Z"
+      },
+      {
+        "label": "挥杖",
+        "command": "z"
+      },
+      {
+        "label": "交换武器",
+        "command": "#swap"
+      },
+      {
+        "label": "双持",
+        "command": "#twoweapon"
+      },
+      {
+        "label": "重复",
+        "command": "1"
+      },
+      {
+        "label": "战斗",
+        "command": "F"
+      },
+      {
+        "label": "踢击",
+        "command": "#kick"
+      },
+      {
+        "label": "强化技能",
+        "command": "#enhance"
+      },
+      {
+        "label": "装备列表",
+        "command": "#seeall"
+      },
+      {
+        "label": "法术列表",
+        "command": "#showspells"
+      },
+      {
+        "label": "全部脱下",
+        "command": "#takeoffall"
+      },
+      {
+        "label": "骑乘",
+        "command": "#ride"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "物品",
+    "commands": [
+      {
+        "label": "背包",
+        "command": "i"
+      },
+      {
+        "label": "分类背包",
+        "command": "I"
+      },
+      {
+        "label": "物品显示",
+        "command": "#perminv"
+      },
+      {
+        "label": "调整符号",
+        "command": "#adjust"
+      },
+      {
+        "label": "显示金币",
+        "command": "#showgold"
+      },
+      {
+        "label": "使用",
+        "command": "a"
+      },
+      {
+        "label": "饮用",
+        "command": "q"
+      },
+      {
+        "label": "进食",
+        "command": "e"
+      },
+      {
+        "label": "阅读",
+        "command": "r"
+      },
+      {
+        "label": "命名",
+        "command": "C"
+      },
+      {
+        "label": "激活",
+        "command": "#invoke"
+      },
+      {
+        "label": "摩擦",
+        "command": "#rub"
+      },
+      {
+        "label": "倾倒容器",
+        "command": "#tip"
+      },
+      {
+        "label": "浸入",
+        "command": "#dip"
+      },
+      {
+        "label": "擦拭",
+        "command": "#wipe"
+      },
+      {
+        "label": "丢弃",
+        "command": "d"
+      },
+      {
+        "label": "分类丢弃",
+        "command": "D"
+      },
+      {
+        "label": "拾取",
+        "command": ","
+      },
+      {
+        "label": "付款",
+        "command": "p"
+      },
+      {
+        "label": "搜刮",
+        "command": "#loot"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "信息",
+    "commands": [
+      {
+        "label": "瞥一眼",
+        "command": "#glance"
+      },
+      {
+        "label": "查看",
+        "command": ":"
+      },
+      {
+        "label": "总览",
+        "command": "#overview"
+      },
+      {
+        "label": "查看陷阱",
+        "command": "#showtrap"
+      },
+      {
+        "label": "地形",
+        "command": "#terrain"
+      },
+      {
+        "label": "属性",
+        "command": "#attributes"
+      },
+      {
+        "label": "行为",
+        "command": "#conduct"
+      },
+      {
+        "label": "击杀记录",
+        "command": "#vanquished"
+      },
+      {
+        "label": "灭绝",
+        "command": "#genocided"
+      },
+      {
+        "label": "大事记",
+        "command": "#chronicle"
+      },
+      {
+        "label": "已发现物品",
+        "command": "#known"
+      },
+      {
+        "label": "已发现物品分类",
+        "command": "#knownclass"
+      },
+      {
+        "label": "识别符号",
+        "command": "#whatis"
+      },
+      {
+        "label": "命令说明",
+        "command": "#whatdoes"
+      },
+      {
+        "label": "历史",
+        "command": "#history"
+      },
+      {
+        "label": "环视",
+        "command": "#lookaround"
+      },
+      {
+        "label": "最近消息",
+        "command": "#prevmsg"
+      },
+      {
+        "label": "版本详情",
+        "command": "#version"
+      },
+      {
+        "label": "简短版本",
+        "command": "#versionshort"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "其他",
+    "commands": [
+      {
+        "label": "跳跃",
+        "command": "#jump"
+      },
+      {
+        "label": "旅行",
+        "command": "#travel"
+      },
+      {
+        "label": "重复旅行",
+        "command": "#retravel"
+      },
+      {
+        "label": "上楼",
+        "command": "<"
+      },
+      {
+        "label": "下楼",
+        "command": ">"
+      },
+      {
+        "label": "传送",
+        "command": "#teleport"
+      },
+      {
+        "label": "坐下",
+        "command": "#sit"
+      },
+      {
+        "label": "驱散亡灵",
+        "command": "#turn"
+      },
+      {
+        "label": "怪物能力",
+        "command": "#monster"
+      },
+      {
+        "label": "变形",
+        "command": "#polyself"
+      },
+      {
+        "label": "搜索",
+        "command": "s"
+      },
+      {
+        "label": "等待",
+        "command": "."
+      },
+      {
+        "label": "刻写",
+        "command": "E"
+      },
+      {
+        "label": "献祭",
+        "command": "#offer"
+      },
+      {
+        "label": "祈祷",
+        "command": "#pray"
+      },
+      {
+        "label": "交谈",
+        "command": "#chat"
+      },
+      {
+        "label": "拓展",
+        "command": "#"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "系统",
+    "commands": [
+      {
+        "label": "选项",
+        "command": "#options"
+      },
+      {
+        "label": "全部选项",
+        "command": "#optionsfull"
+      },
+      {
+        "label": "自动拾取",
+        "command": "#autopickup"
+      },
+      {
+        "label": "保存设置",
+        "command": "#saveoptions"
+      },
+      {
+        "label": "重绘",
+        "command": "#redraw"
+      },
+      {
+        "label": "保存",
+        "command": "S"
+      },
+      {
+        "label": "退出",
+        "command": "#quit"
+      }
+    ]
+  }
+]

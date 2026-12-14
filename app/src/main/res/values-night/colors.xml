@@ -3,6 +3,8 @@
     <!-- 深色模式下的语义颜色（浅色版本在 values/colors.xml）
          地图本身是纯黑，面板/对话框要更亮一些才能和它区分开 -->
     <color name="app_background">#FF1F1F1F</color>
+    <color name="command_pad_selected">#FF302B39</color>
+    <color name="command_pad_accent">#FFD0BCFF</color>
     <color name="app_text">#FFD2D2D2</color>
     <color name="app_text_secondary">#FF9E9E9E</color>
     <color name="key_background">#FF2A2A2A</color>

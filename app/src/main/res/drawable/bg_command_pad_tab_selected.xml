@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/command_pad_selected" />
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+    <item
+        android:width="3dp"
+        android:gravity="left">
+        <shape>
+            <solid android:color="@color/command_pad_accent" />
+        </shape>
+    </item>
+</layer-list>

@@ -56,20 +56,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="@dimen/command_item_spacing"
-            android:paddingBottom="@dimen/command_item_spacing" />
-
-        <com.yywspace.anethack.keybord.NHExtraCommandPanel
-            android:id="@+id/extra_command_panel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingStart="@dimen/command_item_spacing"
-            android:paddingTop="@dimen/command_item_spacing"
-            android:paddingEnd="@dimen/command_item_spacing"
             android:paddingBottom="@dimen/command_item_spacing"
             android:visibility="gone" />
 
-        <com.yywspace.anethack.keybord.NHBottomCommandBar
-            android:id="@+id/bottom_command_bar"
+        <com.yywspace.anethack.keybord.NHCommandPadView
+            android:id="@+id/command_pad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible" />
+
+        <com.yywspace.anethack.keybord.NHCommandBar
+            android:id="@+id/command_bar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/app_background" />
