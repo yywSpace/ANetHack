@@ -117,7 +117,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
                 nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
             },
             onRun = { x, y ->
-                runTo(Point(x.toInt(), y.toInt()))
+                runTo(getTileLocation(x, y))
             },
             onTravel = { point ->
                 travelTo(point)
