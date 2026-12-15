@@ -1,7 +1,7 @@
 [
   {
     "enabled": true,
-    "title": "Common",
+    "title": "Custom",
     "commands": [
       {
         "label": "ESC",
@@ -96,8 +96,8 @@
         "command": "#"
       },
       {
-        "label": "Save",
-        "command": "S"
+        "label": "Terrain",
+        "command": "#terrain"
       },
       {
         "label": "Quit",
@@ -107,7 +107,7 @@
   },
   {
     "enabled": true,
-    "title": "Gear & Combat",
+    "title": "Combat",
     "commands": [
       {
         "label": "Wield",
@@ -188,6 +188,22 @@
       {
         "label": "Ride",
         "command": "#ride"
+      },
+      {
+        "label": "Turn undead",
+        "command": "#turn"
+      },
+      {
+        "label": "Monster ab.",
+        "command": "#monster"
+      },
+      {
+        "label": "Polymorph",
+        "command": "#polyself"
+      },
+      {
+        "label": "Teleport",
+        "command": "#teleport"
       }
     ]
   },
@@ -279,7 +295,7 @@
   },
   {
     "enabled": true,
-    "title": "Information",
+    "title": "Common",
     "commands": [
       {
         "label": "Glance",
@@ -290,19 +306,93 @@
         "command": ":"
       },
       {
-        "label": "Overview",
-        "command": "#overview"
-      },
-      {
         "label": "Showtrap",
         "command": "#showtrap"
+      },
+      {
+        "label": "Offer",
+        "command": "#offer"
+      },
+      {
+        "label": "Pray",
+        "command": "#pray"
+      },
+      {
+        "label": "Up",
+        "command": "<"
+      },
+      {
+        "label": "Down",
+        "command": ">"
+      },
+      {
+        "label": "Travel",
+        "command": "#travel"
+      },
+      {
+        "label": "Retravel",
+        "command": "#retravel"
+      },
+      {
+        "label": "Jump",
+        "command": "#jump"
+      },
+      {
+        "label": "Search",
+        "command": "s"
+      },
+      {
+        "label": "Wait",
+        "command": "."
+      },
+      {
+        "label": "Sit",
+        "command": "#sit"
+      },
+      {
+        "label": "Engrave",
+        "command": "E"
+      },
+      {
+        "label": "Chat",
+        "command": "#chat"
+      },
+      {
+        "label": "ESC",
+        "command": "27"
+      },
+      {
+        "label": "Extend",
+        "command": "#"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "Information",
+    "commands": [
+      {
+        "label": "Overview",
+        "command": "#overview"
       },
       {
         "label": "Terrain",
         "command": "#terrain"
       },
       {
-        "label": "Stats",
+        "label": "Look around",
+        "command": "#lookaround"
+      },
+      {
+        "label": "Prevmsg",
+        "command": "#prevmsg"
+      },
+      {
+        "label": "What is",
+        "command": "#whatis"
+      },
+      {
+        "label": "Attributes",
         "command": "#attributes"
       },
       {
@@ -330,24 +420,12 @@
         "command": "#knownclass"
       },
       {
-        "label": "What is",
-        "command": "#whatis"
-      },
-      {
         "label": "What does",
         "command": "#whatdoes"
       },
       {
         "label": "History",
         "command": "#history"
-      },
-      {
-        "label": "Look around",
-        "command": "#lookaround"
-      },
-      {
-        "label": "Prevmsg",
-        "command": "#prevmsg"
       },
       {
         "label": "Version details",
@@ -361,75 +439,95 @@
   },
   {
     "enabled": true,
-    "title": "Other",
+    "title": "Debug",
     "commands": [
       {
-        "label": "Jump",
-        "command": "#jump"
+        "label": "Wiz wish",
+        "command": "#wizwish"
       },
       {
-        "label": "Travel",
-        "command": "#travel"
+        "label": "Wiz genesis",
+        "command": "#wizgenesis"
       },
       {
-        "label": "Retravel",
-        "command": "#retravel"
+        "label": "Wiz identify",
+        "command": "#wizidentify"
       },
       {
-        "label": "Up",
-        "command": "<"
+        "label": "Wiz map",
+        "command": "#wizmap"
       },
       {
-        "label": "Down",
-        "command": ">"
+        "label": "Wiz detect",
+        "command": "#wizdetect"
       },
       {
-        "label": "Teleport",
-        "command": "#teleport"
+        "label": "Wiz cast",
+        "command": "#wizcast"
       },
       {
-        "label": "Sit",
-        "command": "#sit"
+        "label": "Wiz kill",
+        "command": "#wizkill"
       },
       {
-        "label": "Turn undead",
-        "command": "#turn"
+        "label": "Wiz levelport",
+        "command": "#wizlevelport"
       },
       {
-        "label": "Monster ab.",
-        "command": "#monster"
+        "label": "Wiz telekinesis",
+        "command": "#wiztelekinesis"
       },
       {
-        "label": "Polymorph",
-        "command": "#polyself"
+        "label": "Wiz intrinsic",
+        "command": "#wizintrinsic"
       },
       {
-        "label": "Search",
-        "command": "s"
+        "label": "Wiz fliplevel",
+        "command": "#wizfliplevel"
       },
       {
-        "label": "Wait",
-        "command": "."
+        "label": "Wiz makemap",
+        "command": "#wizmakemap"
       },
       {
-        "label": "Engrave",
-        "command": "E"
+        "label": "Wiz where",
+        "command": "#wizwhere"
       },
       {
-        "label": "Offer",
-        "command": "#offer"
+        "label": "Wiz bury",
+        "command": "#wizbury"
       },
       {
-        "label": "Pray",
-        "command": "#pray"
+        "label": "Wiz smell",
+        "command": "#wizsmell"
       },
       {
-        "label": "Chat",
-        "command": "#chat"
+        "label": "Wiz objprobs",
+        "command": "#wizobjprobs"
       },
       {
-        "label": "Extend",
-        "command": "#"
+        "label": "Wiz mondiff",
+        "command": "#wizmondiff"
+      },
+      {
+        "label": "Wiz rumorcheck",
+        "command": "#wizrumorcheck"
+      },
+      {
+        "label": "Wiz born",
+        "command": "#wizborn"
+      },
+      {
+        "label": "Memory stats",
+        "command": "#stats"
+      },
+      {
+        "label": "Explore",
+        "command": "#exploremode"
+      },
+      {
+        "label": "Level",
+        "command": "#levelchange"
       }
     ]
   },

@@ -1,7 +1,7 @@
 [
   {
     "enabled": true,
-    "title": "通用",
+    "title": "自定义",
     "commands": [
       {
         "label": "取消",
@@ -96,8 +96,8 @@
         "command": "#"
       },
       {
-        "label": "保存",
-        "command": "S"
+        "label": "地形",
+        "command": "#terrain"
       },
       {
         "label": "退出",
@@ -107,7 +107,7 @@
   },
   {
     "enabled": true,
-    "title": "装备与战斗",
+    "title": "战斗",
     "commands": [
       {
         "label": "持握",
@@ -188,6 +188,22 @@
       {
         "label": "骑乘",
         "command": "#ride"
+      },
+      {
+        "label": "驱散亡灵",
+        "command": "#turn"
+      },
+      {
+        "label": "怪物能力",
+        "command": "#monster"
+      },
+      {
+        "label": "变形",
+        "command": "#polyself"
+      },
+      {
+        "label": "传送",
+        "command": "#teleport"
       }
     ]
   },
@@ -279,7 +295,7 @@
   },
   {
     "enabled": true,
-    "title": "信息",
+    "title": "通用",
     "commands": [
       {
         "label": "瞥一眼",
@@ -290,16 +306,90 @@
         "command": ":"
       },
       {
-        "label": "总览",
-        "command": "#overview"
-      },
-      {
         "label": "查看陷阱",
         "command": "#showtrap"
       },
       {
+        "label": "献祭",
+        "command": "#offer"
+      },
+      {
+        "label": "祈祷",
+        "command": "#pray"
+      },
+      {
+        "label": "上楼",
+        "command": "<"
+      },
+      {
+        "label": "下楼",
+        "command": ">"
+      },
+      {
+        "label": "旅行",
+        "command": "#travel"
+      },
+      {
+        "label": "重复旅行",
+        "command": "#retravel"
+      },
+      {
+        "label": "跳跃",
+        "command": "#jump"
+      },
+      {
+        "label": "搜索",
+        "command": "s"
+      },
+      {
+        "label": "等待",
+        "command": "."
+      },
+      {
+        "label": "坐下",
+        "command": "#sit"
+      },
+      {
+        "label": "刻写",
+        "command": "E"
+      },
+      {
+        "label": "交谈",
+        "command": "#chat"
+      },
+      {
+        "label": "取消",
+        "command": "27"
+      },
+      {
+        "label": "拓展",
+        "command": "#"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "title": "信息",
+    "commands": [
+      {
+        "label": "总览",
+        "command": "#overview"
+      },
+      {
         "label": "地形",
         "command": "#terrain"
+      },
+      {
+        "label": "环视",
+        "command": "#lookaround"
+      },
+      {
+        "label": "最近消息",
+        "command": "#prevmsg"
+      },
+      {
+        "label": "识别符号",
+        "command": "#whatis"
       },
       {
         "label": "属性",
@@ -330,24 +420,12 @@
         "command": "#knownclass"
       },
       {
-        "label": "识别符号",
-        "command": "#whatis"
-      },
-      {
         "label": "命令说明",
         "command": "#whatdoes"
       },
       {
         "label": "历史",
         "command": "#history"
-      },
-      {
-        "label": "环视",
-        "command": "#lookaround"
-      },
-      {
-        "label": "最近消息",
-        "command": "#prevmsg"
       },
       {
         "label": "版本详情",
@@ -361,75 +439,95 @@
   },
   {
     "enabled": true,
-    "title": "其他",
+    "title": "调试",
     "commands": [
       {
-        "label": "跳跃",
-        "command": "#jump"
+        "label": "许愿",
+        "command": "#wizwish"
       },
       {
-        "label": "旅行",
-        "command": "#travel"
+        "label": "生成怪物",
+        "command": "#wizgenesis"
       },
       {
-        "label": "重复旅行",
-        "command": "#retravel"
+        "label": "鉴定全部",
+        "command": "#wizidentify"
       },
       {
-        "label": "上楼",
-        "command": "<"
+        "label": "地图全开",
+        "command": "#wizmap"
       },
       {
-        "label": "下楼",
-        "command": ">"
+        "label": "侦测隐藏",
+        "command": "#wizdetect"
       },
       {
-        "label": "传送",
-        "command": "#teleport"
+        "label": "施放法术",
+        "command": "#wizcast"
       },
       {
-        "label": "坐下",
-        "command": "#sit"
+        "label": "击杀怪物",
+        "command": "#wizkill"
       },
       {
-        "label": "驱散亡灵",
-        "command": "#turn"
+        "label": "传送关卡",
+        "command": "#wizlevelport"
       },
       {
-        "label": "怪物能力",
-        "command": "#monster"
+        "label": "心灵遥控",
+        "command": "#wiztelekinesis"
       },
       {
-        "label": "变形",
-        "command": "#polyself"
+        "label": "设置内在属性",
+        "command": "#wizintrinsic"
       },
       {
-        "label": "搜索",
-        "command": "s"
+        "label": "翻转地图",
+        "command": "#wizfliplevel"
       },
       {
-        "label": "等待",
-        "command": "."
+        "label": "重做地图",
+        "command": "#wizmakemap"
       },
       {
-        "label": "刻写",
-        "command": "E"
+        "label": "特殊关卡位置",
+        "command": "#wizwhere"
       },
       {
-        "label": "献祭",
-        "command": "#offer"
+        "label": "埋葬物品",
+        "command": "#wizbury"
       },
       {
-        "label": "祈祷",
-        "command": "#pray"
+        "label": "嗅探怪物",
+        "command": "#wizsmell"
       },
       {
-        "label": "交谈",
-        "command": "#chat"
+        "label": "物品生成概率",
+        "command": "#wizobjprobs"
       },
       {
-        "label": "拓展",
-        "command": "#"
+        "label": "验证怪物难度",
+        "command": "#wizmondiff"
+      },
+      {
+        "label": "验证谣言",
+        "command": "#wizrumorcheck"
+      },
+      {
+        "label": "怪物统计",
+        "command": "#wizborn"
+      },
+      {
+        "label": "内存统计",
+        "command": "#stats"
+      },
+      {
+        "label": "探索模式",
+        "command": "#exploremode"
+      },
+      {
+        "label": "等级",
+        "command": "#levelchange"
       }
     ]
   },
