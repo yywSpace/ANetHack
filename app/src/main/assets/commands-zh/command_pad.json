@@ -220,7 +220,7 @@
         "command": "I"
       },
       {
-        "label": "物品显示",
+        "label": "永久物品栏",
         "command": "#perminv"
       },
       {

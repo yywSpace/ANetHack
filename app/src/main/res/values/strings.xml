@@ -232,8 +232,8 @@
     <!-- Preference Keyboard -->
     <string name="pref_keyboard_header">Keyboard</string>
     <string name="pref_keyboard_vibrate">Keyboard vibration</string>
-    <string name="pref_keyboard_command_panel">Edit commands</string>
-    <string name="pref_keyboard_command_panel_desc">Bottom command bar</string>
+    <string name="pref_keyboard_command_panel">Edit command layout</string>
+    <string name="pref_keyboard_command_panel_desc">Edit the bottom command bar and the categorized command pad</string>
     <string name="command_bar_keyboard_switch">Show or hide the keyboard</string>
     <string name="command_bar_command_pad">Command pad</string>
     <string name="command_pad_category_fallback">Category %1$d</string>
@@ -249,12 +249,24 @@
     <string name="command_edit_invalid">Label and command must not be empty</string>
     <string name="command_editor_import">Import</string>
     <string name="command_editor_export">Export</string>
-    <string name="command_editor_imported">Imported %1$d bar commands</string>
+    <string name="command_editor_add_row">Add row</string>
+    <string name="command_editor_add_category">Add category</string>
+    <string name="command_editor_category_name">Category name</string>
+    <string name="command_editor_rename_category">Rename category</string>
+    <string name="command_editor_delete_category">Delete category</string>
+    <string name="command_editor_delete_category_message">Delete the category “%1$s” and all its commands?</string>
+    <string name="command_editor_category_invalid">Enter a category name</string>
+    <string name="command_editor_category_last">Keep at least one category</string>
+    <string name="command_editor_category_stats">%1$d commands · %2$d rows</string>
+    <string name="command_editor_category_enabled">Enabled</string>
+    <string name="command_editor_delete_row">Delete row</string>
+    <string name="command_editor_delete_row_message">The last row contains commands. Delete the row and those commands?</string>
+    <string name="command_editor_imported">Imported %1$d bar commands and %2$d command pad categories</string>
     <string name="command_editor_exported">Commands exported to the selected file</string>
     <string name="command_editor_import_failed">Import failed: the file is not a valid command config</string>
     <string name="command_editor_export_failed">Export failed: could not write the selected file</string>
     <string name="command_editor_reset_defaults">Reset to defaults</string>
-    <string name="command_editor_reset_defaults_message">Replace the command bar with the defaults for the current UI language?</string>
+    <string name="command_editor_reset_defaults_message">Replace the command bar and command pad with the defaults for the current UI language?</string>
     <string name="command_editor_reset_done">Commands reset to defaults</string>
     <string name="unsaved_changes">Save changes?</string>
     <string name="unsaved_changes_message">Unsaved changes will be lost. Saved changes will take effect in the next game.</string>

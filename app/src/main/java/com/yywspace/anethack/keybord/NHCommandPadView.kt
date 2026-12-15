@@ -1,7 +1,9 @@
 package com.yywspace.anethack.keybord
 
 import android.content.Context
+import android.graphics.Color
 import android.graphics.Typeface
+import android.text.TextUtils
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.Gravity
@@ -34,6 +36,7 @@ class NHCommandPadView @JvmOverloads constructor(
     private val categoryScroll = ScrollView(context)
     private val pageContainer = FrameLayout(context)
 
+    private var sourceCategories: List<CommandCategory> = emptyList()
     private var categories: List<CommandCategory> = emptyList()
     private val pages = mutableListOf<ScrollView>()
     private var selectedCategory = 0
@@ -74,10 +77,12 @@ class NHCommandPadView @JvmOverloads constructor(
 
     /** 重新从 command_pad.json 读取分类和命令。 */
     fun reload() {
-        setCategories(CommandStore.readCommandPad(context))
+        sourceCategories = CommandStore.readCommandPad(context)
+        setCategories(sourceCategories)
     }
 
     fun setCategories(categories: List<CommandCategory>) {
+        sourceCategories = categories
         this.categories = categories.filter { it.enabled && it.commands.isNotEmpty() }
         if (selectedCategory !in this.categories.indices)
             selectedCategory = 0
@@ -98,29 +103,61 @@ class NHCommandPadView @JvmOverloads constructor(
                 columnCount = COLUMNS
                 setPadding(dp(1), dp(1), dp(1), dp(1))
             }
-            category.commands.forEachIndexed { index, entry ->
-                val chip = LayoutInflater.from(context)
-                    .inflate(R.layout.item_command_pad, grid, false) as TextView
-                chip.text = entry.label
-                chip.textSize = 11f
-                chip.setPadding(dp(2), 0, dp(2), 0)
-                chip.isSingleLine = false
-                chip.maxLines = 2
-                chip.ellipsize = android.text.TextUtils.TruncateAt.END
-                chip.setOnClickListener { onCommand?.invoke(entry) }
-                val column = index % COLUMNS
-                val gridRow = index / COLUMNS
-                grid.addView(
-                    chip,
-                    GridLayout.LayoutParams(
-                        GridLayout.spec(gridRow, GridLayout.TOP),
-                        GridLayout.spec(column, 1f)
-                    ).apply {
-                        width = 0
-                        height = rowHeightPx()
-                        setMargins(dp(1), dp(1), dp(1), dp(1))
+            val displayRows = mutableListOf<List<Pair<Int, CommandEntry>>>()
+            var rowStart = 0
+            while (rowStart < category.commands.size) {
+                val row = mutableListOf<Pair<Int, CommandEntry>>()
+                for (column in 0 until COLUMNS) {
+                    val index = rowStart + column
+                    row.add(
+                        index to (
+                            if (index < category.commands.size) category.commands[index]
+                            else CommandEntry("", "")
+                        )
+                    )
+                }
+                if (row.any { it.second.label.isNotEmpty() || it.second.command.isNotEmpty() })
+                    displayRows.add(row)
+                rowStart += COLUMNS
+            }
+            displayRows.forEachIndexed { displayRow, rowEntries ->
+                rowEntries.forEachIndexed { column, (slotIndex, entry) ->
+                    val emptySlot = entry.label.isEmpty() && entry.command.isEmpty()
+                    val chip = LayoutInflater.from(context)
+                        .inflate(R.layout.item_command_pad, grid, false) as TextView
+                    chip.text = if (emptySlot) "" else entry.label
+                    chip.textSize = 11f
+                    chip.setPadding(dp(2), 0, dp(2), 0)
+                    chip.isSingleLine = false
+                    chip.maxLines = 2
+                    chip.ellipsize = TextUtils.TruncateAt.END
+                    if (emptySlot) {
+                        chip.alpha = 0.45f
+                        chip.isClickable = false
+                        chip.isFocusable = false
+                        chip.setOnLongClickListener {
+                            showAddEntryDialog(category, slotIndex)
+                            true
+                        }
+                    } else {
+                        chip.setOnClickListener { onCommand?.invoke(entry) }
+                        chip.setOnLongClickListener {
+                            showEditEntryDialog(category, entry)
+                            true
+                        }
                     }
-                )
+                    grid.addView(
+                        chip,
+                        GridLayout.LayoutParams(
+                            GridLayout.spec(displayRow, GridLayout.TOP),
+                            GridLayout.spec(column, 1f)
+                        ).apply {
+                            width = 0
+                            height = rowHeightPx()
+                            setMargins(dp(1), dp(1), dp(1), dp(1))
+                        }
+                    )
+                }
             }
             scroll.addView(
                 grid,
@@ -138,6 +175,41 @@ class NHCommandPadView @JvmOverloads constructor(
                 )
             )
         }
+    }
+
+    private fun showAddEntryDialog(category: CommandCategory, targetIndex: Int?) {
+        CommandEntryDialog.show(
+            context = context,
+            entry = null,
+            immersive = true,
+            onSave = {
+                if (targetIndex != null) category.commands[targetIndex] = it
+                else category.commands.add(it)
+                saveCommandPad()
+            }
+        )
+    }
+
+    private fun showEditEntryDialog(category: CommandCategory, entry: CommandEntry) {
+        CommandEntryDialog.show(
+            context = context,
+            entry = entry,
+            immersive = true,
+            onSave = { newEntry ->
+                val index = category.commands.indexOf(entry)
+                if (index >= 0) category.commands[index] = newEntry
+                saveCommandPad()
+            },
+            onDelete = {
+                category.commands.remove(entry)
+                saveCommandPad()
+            }
+        )
+    }
+
+    private fun saveCommandPad() {
+        CommandStore.writeCommandPad(context, sourceCategories)
+        reload()
     }
 
     private fun rebuildRail() {
@@ -160,7 +232,7 @@ class NHCommandPadView @JvmOverloads constructor(
                     setBackgroundResource(R.drawable.bg_command_pad_tab_selected)
                     setTypeface(typeface, Typeface.BOLD)
                 } else {
-                    setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                    setBackgroundColor(Color.TRANSPARENT)
                     setTypeface(typeface, Typeface.NORMAL)
                 }
                 isSelected = selected

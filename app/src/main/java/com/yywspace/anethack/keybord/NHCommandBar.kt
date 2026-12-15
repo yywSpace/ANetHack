@@ -6,17 +6,12 @@ import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import com.yywspace.anethack.R
-import com.yywspace.anethack.gameview.dialog.NHDialog
-import com.yywspace.anethack.gameview.dialog.NHDialogButton
 
 class NHCommandBar @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null
@@ -57,12 +52,9 @@ class NHCommandBar @JvmOverloads constructor(
         scroller.post { scroller.scrollTo(previousScrollX, 0) }
     }
 
-    /** 编辑模式下点击按钮直接编辑，隐藏键盘/设置图标。 */
+    /** 编辑模式下点击按钮直接编辑，右侧的键盘/设置图标保持显示。 */
     fun setEditing(enabled: Boolean) {
         editing = enabled
-        divider.visibility = if (enabled) GONE else VISIBLE
-        keyboardSwitch.visibility = if (enabled) GONE else VISIBLE
-        settingsSwitch.visibility = if (enabled) GONE else VISIBLE
         reloadCommands()
     }
 
@@ -122,74 +114,13 @@ class NHCommandBar @JvmOverloads constructor(
 
     /** 编辑已有条目；[entry] 为 null 时表示新增（输入框留空） */
     private fun showEditDialog(entry: CommandEntry?) {
-        val root = FrameLayout(context)
-        val view = LayoutInflater.from(context)
-            .inflate(R.layout.dialog_command_edit, root, false)
-        val labelInput = view.findViewById<EditText>(R.id.command_edit_label)
-        val valueInput = view.findViewById<EditText>(R.id.command_edit_value)
-        if (entry != null) {
-            labelInput.setText(entry.label)
-            valueInput.setText(entry.command)
-        }
-
-        lateinit var dialog: NHDialog
-        val deleteButton = if (entry != null) {
-            NHDialogButton(
-                text = context.getString(R.string.command_delete),
-                dismissOnClick = false,
-                onClick = { confirmDelete(entry, dialog) }
-            )
-        } else null
-        dialog = NHDialog(
+        CommandEntryDialog.show(
             context = context,
-            content = view,
-            title = context.getString(
-                if (entry == null) R.string.command_add_title else R.string.command_edit_title
-            ),
-            leftButton = NHDialogButton(context.getString(R.string.dialog_cancel)),
-            middleButton = deleteButton,
-            rightButton = NHDialogButton(
-                text = context.getString(R.string.dialog_confirm),
-                dismissOnClick = false,
-                onClick = {
-                    val label = labelInput.text.toString().trim()
-                    val command = valueInput.text.toString().trim()
-                    if (label.isEmpty() || command.isEmpty()) {
-                        Toast.makeText(
-                            context, R.string.command_edit_invalid, Toast.LENGTH_SHORT
-                        ).show()
-                    } else {
-                        saveEntry(entry, CommandEntry(label, command))
-                        dialog.dismiss()
-                    }
-                }
-            ),
-            immersive = true
+            entry = entry,
+            immersive = !editing,
+            onSave = { saveEntry(entry, it) },
+            onDelete = if (entry == null) null else ({ deleteEntry(entry) })
         )
-        dialog.show()
-    }
-
-    /** 删除前确认；确认后关闭编辑弹窗。 */
-    private fun confirmDelete(entry: CommandEntry, editor: NHDialog) {
-        NHDialog(
-            context = context,
-            content = TextView(context).apply {
-                text = context.getString(
-                    R.string.command_delete_confirm_msg, entry.label, entry.command
-                )
-                setPadding(24, 8, 24, 8)
-            },
-            title = context.getString(R.string.command_delete_confirm),
-            leftButton = NHDialogButton(context.getString(R.string.dialog_cancel)),
-            rightButton = NHDialogButton(
-                text = context.getString(R.string.dialog_confirm),
-                onClick = {
-                    deleteEntry(entry)
-                    editor.dismiss()
-                }
-            ),
-            immersive = true
-        ).show()
     }
 
     /** 删除条目并保存 */

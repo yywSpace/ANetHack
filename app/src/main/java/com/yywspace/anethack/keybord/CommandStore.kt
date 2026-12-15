@@ -19,9 +19,10 @@ data class CommandCategory(
     val commands: MutableList<CommandEntry> = mutableListOf()
 )
 
-/** 导入/导出的整体配置：命令栏。 */
+/** 导入/导出的整体配置：命令栏 + 命令面板。 */
 data class CommandConfig(
-    val bar: List<CommandEntry>? = null
+    val bar: List<CommandEntry>? = null,
+    val commandPad: List<CommandCategory>? = null
 )
 
 /**
@@ -81,8 +82,10 @@ object CommandStore {
     private fun readDefaultAsset(context: Context, name: String): String? =
         AssetsUtils.readText(context, "${assetDir(context)}/$name")
 
-    fun exportJson(bar: List<CommandEntry>): String =
-        prettyGson.toJson(CommandConfig(bar = bar)) + "\n"
+    fun exportJson(
+        bar: List<CommandEntry>,
+        commandPad: List<CommandCategory>
+    ): String = prettyGson.toJson(CommandConfig(bar = bar, commandPad = commandPad)) + "\n"
 
     fun importJson(json: String): CommandConfig? =
         runCatching { gson.fromJson(json, CommandConfig::class.java) }.getOrNull()
