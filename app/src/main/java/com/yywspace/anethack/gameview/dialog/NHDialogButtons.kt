@@ -23,6 +23,9 @@ class NHDialogButtons @JvmOverloads constructor(
     val leftButton: MaterialButton
     val middleButton: MaterialButton
     val rightButton: MaterialButton
+    private val leftSlot: FrameLayout
+    private val middleSlot: FrameLayout
+    private val rightSlot: FrameLayout
 
     private var onButtonClick: ((NHDialogButton) -> Unit)? = null
 
@@ -33,8 +36,11 @@ class NHDialogButtons @JvmOverloads constructor(
         setPadding(padding, padding, padding, padding)
 
         leftButton = addSlot(Gravity.START)
+        leftSlot = leftButton.parent as FrameLayout
         middleButton = addSlot(Gravity.CENTER_HORIZONTAL)
+        middleSlot = middleButton.parent as FrameLayout
         rightButton = addSlot(Gravity.END)
+        rightSlot = rightButton.parent as FrameLayout
         setButtons(null, null, null)
     }
 
@@ -51,6 +57,7 @@ class NHDialogButtons @JvmOverloads constructor(
         bind(leftButton, left)
         bind(middleButton, middle)
         bind(rightButton, right)
+        refreshButtonWeights()
         visibility = if (left == null && middle == null && right == null)
             GONE else VISIBLE
     }
@@ -87,6 +94,33 @@ class NHDialogButtons @JvmOverloads constructor(
         button.text = model.text
         button.setOnClickListener {
             onButtonClick?.invoke(model)
+        }
+    }
+
+    /** 按按钮文字宽度分配槽位，长文案自动获得更多空间。 */
+    fun refreshButtonWeights() {
+        val base = resources.getDimension(R.dimen.dialog_button_min_width)
+        setSlotWeight(leftSlot, weightFor(leftButton, base))
+        setSlotWeight(middleSlot, weightFor(middleButton, base))
+        setSlotWeight(rightSlot, weightFor(rightButton, base))
+    }
+
+    private fun weightFor(button: MaterialButton, base: Float): Float {
+        if (button.visibility != VISIBLE) return 1f
+        val textWidth = button.paint.measureText(button.text?.toString().orEmpty())
+        val desired = maxOf(
+            base,
+            textWidth + button.paddingLeft + button.paddingRight +
+                resources.getDimension(R.dimen.dialog_button_gap)
+        )
+        return (desired / base).coerceAtLeast(1f)
+    }
+
+    private fun setSlotWeight(slot: FrameLayout, weight: Float) {
+        val params = slot.layoutParams as? LayoutParams ?: return
+        if (params.weight != weight) {
+            params.weight = weight
+            slot.layoutParams = params
         }
     }
 }

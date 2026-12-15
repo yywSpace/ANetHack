@@ -108,6 +108,7 @@ class NHMenuDialog(
                     text = context.getString(
                         if (selectedAll) R.string.dialog_clear_all else R.string.dialog_select_all
                     )
+                    buttons.refreshButtonWeights()
                     adapter.notifyItemRangeChanged(0, rows.size)
                 }
             } else {
@@ -131,6 +132,7 @@ class NHMenuDialog(
                 visibility = View.GONE
             }
         }
+        buttons.refreshButtonWeights()
         dialogs.show(TAG_MENU, view, NHEmbeddedDialog.Options(outsideTouchable = false))
     }
 
