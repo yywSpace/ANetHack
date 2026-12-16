@@ -44,6 +44,9 @@ class NHStatusView @JvmOverloads constructor(
     /** 字段 → 对应的 TextView（结构固定，只在 init 时创建一次） */
     private val fieldViews = HashMap<NHStatusField, TextView>()
     private var movementModeView: TextView
+    private val rowLayouts = mutableListOf<LinearLayout>()
+    private val allTextViews = mutableListOf<TextView>()
+    private var currentTextSize = 0f
     /** 字段值签名：文本 + 颜色，没变就跳过 setText */
     private val valueCache = HashMap<NHStatusField, String>()
     private val refresher = RefreshCoalescer { render() }
@@ -71,15 +74,60 @@ class NHStatusView @JvmOverloads constructor(
         rows.forEach { rowFields ->
             val rowLayout = LinearLayout(context).apply { orientation = HORIZONTAL }
             addView(rowLayout, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+            rowLayouts.add(rowLayout)
             rowFields.forEach { field ->
                 val textView = newFieldView(gap)
                 rowLayout.addView(textView)
                 fieldViews[field] = textView
+                allTextViews.add(textView)
             }
             lastRow = rowLayout
         }
         movementModeView = newFieldView(gap)
         lastRow?.addView(movementModeView)
+        allTextViews.add(movementModeView)
+        currentTextSize = resources.getDimension(R.dimen.status_text_size)
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val availableWidth =
+            MeasureSpec.getSize(widthMeasureSpec) - paddingLeft - paddingRight
+        if (MeasureSpec.getMode(widthMeasureSpec) != MeasureSpec.UNSPECIFIED &&
+            availableWidth > 0
+        ) {
+            val maxSize = resources.getDimension(R.dimen.status_text_size)
+            val target = if (fitsWidth(availableWidth, maxSize)) {
+                maxSize
+            } else {
+                var low = 0f
+                var high = maxSize
+                repeat(8) {
+                    val mid = (low + high) / 2f
+                    if (fitsWidth(availableWidth, mid)) low = mid else high = mid
+                }
+                low
+            }
+            applyTextSize(target)
+        }
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+    }
+
+    private fun fitsWidth(availableWidth: Int, textSize: Float): Boolean {
+        applyTextSize(textSize)
+        rowLayouts.forEach { row ->
+            row.measure(
+                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED),
+                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+            )
+            if (row.measuredWidth > availableWidth) return false
+        }
+        return true
+    }
+
+    private fun applyTextSize(size: Float) {
+        if (currentTextSize == size) return
+        currentTextSize = size
+        allTextViews.forEach { it.setTextSize(TypedValue.COMPLEX_UNIT_PX, size) }
     }
 
     /** 从任意线程更新移动模式；状态栏内部负责切到主线程。 */
