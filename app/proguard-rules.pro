@@ -34,6 +34,7 @@
 # Gson 需要保留泛型签名，否则 List<CommandEntry> 会解析成 LinkedHashMap。
 -keepattributes Signature
 -keep class com.yywspace.anethack.keybord.CommandEntry { *; }
+-keep class com.yywspace.anethack.keybord.CommandCategory { *; }
 -keep class com.yywspace.anethack.keybord.CommandRow { *; }
 -keep class com.yywspace.anethack.keybord.CommandConfig { *; }
 
