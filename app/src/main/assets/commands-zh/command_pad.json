@@ -364,6 +364,22 @@
       {
         "label": "拓展",
         "command": "#"
+      },
+      {
+        "label": "选项",
+        "command": "#options"
+      },
+      {
+        "label": "保存",
+        "command": "S"
+      },
+      {
+        "label": "退出",
+        "command": "#quit"
+      },
+      {
+        "label": "自动拾取",
+        "command": "#autopickup"
       }
     ]
   },
@@ -528,40 +544,6 @@
       {
         "label": "等级",
         "command": "#levelchange"
-      }
-    ]
-  },
-  {
-    "enabled": true,
-    "title": "系统",
-    "commands": [
-      {
-        "label": "选项",
-        "command": "#options"
-      },
-      {
-        "label": "全部选项",
-        "command": "#optionsfull"
-      },
-      {
-        "label": "自动拾取",
-        "command": "#autopickup"
-      },
-      {
-        "label": "保存设置",
-        "command": "#saveoptions"
-      },
-      {
-        "label": "重绘",
-        "command": "#redraw"
-      },
-      {
-        "label": "保存",
-        "command": "S"
-      },
-      {
-        "label": "退出",
-        "command": "#quit"
       }
     ]
   }

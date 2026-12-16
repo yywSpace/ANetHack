@@ -364,6 +364,22 @@
       {
         "label": "Extend",
         "command": "#"
+      },
+      {
+        "label": "Options",
+        "command": "#options"
+      },
+      {
+        "label": "Save",
+        "command": "S"
+      },
+      {
+        "label": "Quit",
+        "command": "#quit"
+      },
+      {
+        "label": "Auto pick",
+        "command": "#autopickup"
       }
     ]
   },
@@ -528,40 +544,6 @@
       {
         "label": "Level",
         "command": "#levelchange"
-      }
-    ]
-  },
-  {
-    "enabled": true,
-    "title": "System",
-    "commands": [
-      {
-        "label": "Options",
-        "command": "#options"
-      },
-      {
-        "label": "All opts",
-        "command": "#optionsfull"
-      },
-      {
-        "label": "Auto pick",
-        "command": "#autopickup"
-      },
-      {
-        "label": "Save opts",
-        "command": "#saveoptions"
-      },
-      {
-        "label": "Redraw",
-        "command": "#redraw"
-      },
-      {
-        "label": "Save",
-        "command": "S"
-      },
-      {
-        "label": "Quit",
-        "command": "#quit"
       }
     ]
   }
