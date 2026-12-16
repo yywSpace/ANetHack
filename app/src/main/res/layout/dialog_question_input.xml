@@ -28,6 +28,9 @@
         android:layout_marginTop="10dp"
         android:importantForAutofill="no"
         android:inputType="textMultiLine"
+        android:popupBackground="@drawable/bg_rounded_surface"
+        android:textColor="@color/app_text"
+        android:textColorHint="@color/app_text_secondary"
         tools:ignore="LabelFor" />
 
     <com.yywspace.anethack.gameview.dialog.NHDialogButtons

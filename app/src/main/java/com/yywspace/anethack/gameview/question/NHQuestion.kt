@@ -64,9 +64,10 @@ class NHQuestion(
                 hint = hintStr
                 setText(input)
                 val adapter = ArrayAdapter(
-                    nh.context, android.R.layout.simple_dropdown_item_1line,
+                    context, R.layout.item_input_history,
                     nh.prefs.getInputPrompts()
                 )
+                adapter.setDropDownViewResource(R.layout.item_input_history)
                 threshold = 1
                 setAdapter(adapter)
             }
