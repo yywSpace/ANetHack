@@ -36,8 +36,20 @@ static void wd_message(void);
 
 static boolean wiz_error_flag = FALSE;
 
+static jmp_buf exit_jmp;
+static int exit_status;
+
+void nethack_exit(int status)
+{
+    exit_status = status;
+    longjmp(exit_jmp, 1);
+}
+
 int NetHackMain(int argc, char** argv)
 {
+    if (setjmp(exit_jmp) != 0)
+        return exit_status;
+
     LOGD("NetHackMain start");
     char *dir = argv[1];
     NHFILE *nhfp;

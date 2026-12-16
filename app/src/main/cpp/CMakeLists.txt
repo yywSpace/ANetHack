@@ -18,14 +18,13 @@ add_compile_definitions(
 
 message(WARNING "NetHack_BINARY_DIR: ${NetHack_BINARY_DIR}.")
 
-# Lua.
-set(LUA_VERSION 5.4.6)
-set(LUA_REL_PATH "Lua")
-
-set(LUA_INCLUDE ${CMAKE_CURRENT_SOURCE_DIR}/${LUA_REL_PATH}/lua)
-set(TOPLUALIB ${CMAKE_BINARY_DIR}/${LUA_REL_PATH}/liblua.a)
-
-add_subdirectory(Lua)
+# Lua bundled with the NetHack core.
+set(LUA_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/NetHack/nhlua/lua/src)
+set(LUA_INCLUDE ${LUA_SRC_DIR})
+file(GLOB LUA_SRC CONFIGURE_DEPENDS "${LUA_SRC_DIR}/*.c")
+list(REMOVE_ITEM LUA_SRC "${LUA_SRC_DIR}/lua.c" "${LUA_SRC_DIR}/luac.c")
+add_library(nethack_lua STATIC ${LUA_SRC})
+target_include_directories(nethack_lua PUBLIC ${LUA_INCLUDE})
 
 file(GLOB NETHACK_CORE CONFIGURE_DEPENDS "NetHack/src/*.c")
 file(GLOB ANDROID_SRC CONFIGURE_DEPENDS "android/*.c")
@@ -45,7 +44,6 @@ target_include_directories(
         ${CMAKE_PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/NetHack/include
         ${CMAKE_CURRENT_SOURCE_DIR}
         ${CMAKE_CURRENT_SOURCE_DIR}/android
-        ${LUA_INCLUDE} Lua)
+        ${LUA_INCLUDE})
 
-target_link_libraries(${CMAKE_PROJECT_NAME} ${TOPLUALIB} android log z)
-target_link_options(${CMAKE_PROJECT_NAME} PRIVATE "-Wl,--wrap=exit")
+target_link_libraries(${CMAKE_PROJECT_NAME} nethack_lua android log z)

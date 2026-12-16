@@ -36,16 +36,15 @@ connects to the NetHack C core through JNI.
 ## Repository layout
 
 - `app/src/main/cpp/NetHack` — NetHack core fork.
-- `app/src/main/cpp/Lua/lua` — Lua submodule used by the core.
 - `app/src/main/cpp/android` — Android window, sound, and JNI integration.
 - `app/src/main/java` — Kotlin Android UI.
 - `app/src/main/assets/nethackdir` — runtime data copied into the APK.
 - `scripts/` — local helpers for generating NetHack assets and building release packages.
 
-Initialize the core and Lua submodules with:
+Initialize the core submodule with:
 
 ```text
-git submodule update --init --recursive app/src/main/cpp/NetHack app/src/main/cpp/Lua
+git submodule update --init --recursive app/src/main/cpp/NetHack
 ```
 
 Branch layout, remotes, syncing, and the Chinese upstream pull request flow are
@@ -97,7 +96,6 @@ Requirements on the build machine:
 - MSYS2 installed at `D:/MySoftware/mysys64`, or `MSYS2_ROOT` set to the
   installation directory. The script falls back to the default when the variable
   is unset and fails with a clear error when the path is wrong
-- The Lua submodule available at `app/src/main/cpp/Lua/lua`
 
 Other supporting files under `app/src/main/assets/nethackdir/`, such as
 `sysconf` and the default configuration files are maintained directly by this
@@ -132,7 +130,6 @@ testing a rebuilt `nhdat` with the same versionCode, clear the app data or bump
 - Git, used to detect the core branch for package naming
 - MSYS2 with `mingw32-make` and `gcc`, installed at
   `D:/MySoftware/mysys64` or pointed to by `MSYS2_ROOT`
-- Initialized `app/src/main/cpp/Lua/lua` submodule
 
 ## Building from source
 
@@ -141,7 +138,7 @@ Clone the repository and initialize the required submodules:
 ```text
 git clone <repository-url>
 cd ANetHack
-git submodule update --init --recursive app/src/main/cpp/NetHack app/src/main/cpp/Lua
+git submodule update --init --recursive app/src/main/cpp/NetHack
 ```
 
 The core submodule is left on a detached HEAD at the commit recorded by this

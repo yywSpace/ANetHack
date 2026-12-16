@@ -24,18 +24,6 @@ try {
     Copy-Item -LiteralPath (Join-Path $core "sys\windows\GNUmakefile") `
         -Destination (Join-Path $stage "GNUmakefile") -Force
 
-    # Windows GNUmakefile expects the Lua sources under lib/lua-5.4.8.
-    $luaRoot = Join-Path $core "lib\lua-5.4.8"
-    New-Item -ItemType Directory -Path $luaRoot -Force | Out-Null
-    $luaLink = Join-Path $luaRoot "src"
-    if (-not (Test-Path -LiteralPath $luaLink)) {
-        $luaDir = Join-Path (Split-Path -Parent $core) "Lua\lua"
-        & cmd.exe /c "mklink /J `"$luaLink`" `"$luaDir`"" | Out-Null
-        if ($LASTEXITCODE -ne 0) {
-            throw "Could not create Lua junction: $luaLink"
-        }
-    }
-
     $oldPath = $env:PATH
     $env:PATH = "$Msys2Root\usr\bin;$Msys2Root\mingw64\bin;$oldPath"
     Push-Location -LiteralPath $stage

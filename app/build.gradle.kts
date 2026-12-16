@@ -134,7 +134,6 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
     inputs.dir(netHackDir.dir("src"))
     inputs.dir(netHackDir.dir("win/share"))
     inputs.file(netHackDir.file("sys/windows/GNUmakefile"))
-    inputs.dir(layout.projectDirectory.dir("src/main/cpp/Lua/lua"))
     outputs.file(netHackAssetsDir.file("nhdat"))
     outputs.file(netHackAssetsDir.file("symbols"))
     outputs.file(netHackAssetsDir.file("license"))
