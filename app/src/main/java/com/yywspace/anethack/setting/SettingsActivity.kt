@@ -4,11 +4,15 @@ import com.yywspace.anethack.theme.AppTheme
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ImageSpan
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.preference.CheckBoxPreference
 import androidx.preference.ListPreference
@@ -17,6 +21,8 @@ import androidx.preference.PreferenceFragmentCompat
 import com.hjq.permissions.OnPermissionCallback
 import com.hjq.permissions.Permission
 import com.hjq.permissions.XXPermissions
+import com.yywspace.anethack.AppUpdateChecker
+import com.yywspace.anethack.BuildConfig
 import com.yywspace.anethack.R
 import com.yywspace.anethack.i18n.AppLanguage
 import com.yywspace.anethack.log.AppLog
@@ -70,6 +76,7 @@ class SettingsActivity : AppCompatActivity() {
         override fun onResume() {
             super.onResume()
             (activity as? AppCompatActivity)?.supportActionBar?.title = getString(R.string.settings_title)
+            refreshUpdatePreference()
             // without the permission the sound files of the player cannot be
             // read at all, so the switch is forced off in that case
             if (!XXPermissions.isGranted(requireContext(), Permission.READ_MEDIA_AUDIO))
@@ -78,6 +85,11 @@ class SettingsActivity : AppCompatActivity() {
 
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.root_preferences, rootKey)
+            refreshUpdatePreference()
+            findPreference<Preference>("checkForUpdates")?.setOnPreferenceClickListener {
+                AppUpdateChecker.checkManually(requireActivity()) { refreshUpdatePreference() }
+                true
+            }
             findPreference<Preference>("infoLookups")?.setOnPreferenceClickListener {
                 parentFragmentManager.beginTransaction()
                     .setCustomAnimations(
@@ -230,6 +242,33 @@ class SettingsActivity : AppCompatActivity() {
                     true
                 }
             }
+        }
+
+        private fun refreshUpdatePreference() {
+            val preference = findPreference<Preference>("checkForUpdates") ?: return
+            val ctx = context ?: return
+            preference.icon = null
+            preference.summary = BuildConfig.VERSION_NAME
+            val title = ctx.getString(R.string.pref_check_updates)
+            val available = AppUpdateChecker.availableUpdateVersion(ctx)
+            val dot = available?.let {
+                ContextCompat.getDrawable(ctx, R.drawable.dot_update)?.mutate()
+            } ?: run {
+                preference.title = title
+                return
+            }
+            val size = (8 * ctx.resources.displayMetrics.density).toInt()
+            dot.setBounds(0, 0, size, size)
+            val titleWithDot = SpannableStringBuilder(title).append(" ")
+            val dotStart = titleWithDot.length
+            titleWithDot.append(" ")
+            titleWithDot.setSpan(
+                ImageSpan(dot, ImageSpan.ALIGN_CENTER),
+                dotStart,
+                dotStart + 1,
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+            preference.title = titleWithDot
         }
 
         private fun showCustomTileSetDialog() {

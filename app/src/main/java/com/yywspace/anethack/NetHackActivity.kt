@@ -77,6 +77,7 @@ class NetHackActivity : AppCompatActivity() {
         ) {
             nethack.run()
         }.start()
+        AppUpdateChecker.checkAutomatically(this)
     }
 
     /** 当前 Activity 的 UI Host、会话回调和窗口回调统一在这里初始化。 */

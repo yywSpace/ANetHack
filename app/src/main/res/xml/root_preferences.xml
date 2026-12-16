@@ -211,4 +211,13 @@
             app:iconSpaceReserved="false"/>
 
     </PreferenceCategory>
+
+    <PreferenceCategory
+        app:title="@string/pref_about_header"
+        app:iconSpaceReserved="false">
+        <Preference
+            app:key="checkForUpdates"
+            app:title="@string/pref_check_updates"
+            app:iconSpaceReserved="false"/>
+    </PreferenceCategory>
 </PreferenceScreen>
