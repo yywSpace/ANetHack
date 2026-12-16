@@ -21,9 +21,9 @@ android {
         applicationId = if (isCn) "com.yywspace.anethack.cn" else "com.yywspace.anethack"
         minSdk = 29
         targetSdk = 34
-        versionCode = 14
-        // 版本格式：<native版本>-app<主版本>.<次版本>.<修订版本>
-        versionName = "5.0.0-app3.5.2"
+        versionCode = 15
+        // 版本格式：<native版本>-app<主版本>.<次版本>.<修订版本>[-preN]；preN 为可选预发布后缀
+        versionName = "5.0.0-app3.5.2-pre1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "IS_CN_CORE", isCn.toString())

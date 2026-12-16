@@ -186,14 +186,14 @@ core checkout. To run only that step:
 The APK is written to:
 
 ```text
-English: app/build/outputs/apk/debug/ANetHack-5.0.0-app3.5.2.apk
-Chinese: app/build/outputs/apk/debug/ANetHack-5.0.0-app3.5.2-cn.apk
+English: app/build/outputs/apk/debug/ANetHack-<version>.apk
+Chinese: app/build/outputs/apk/debug/ANetHack-<version>-cn.apk
 ```
 
 Install it on a connected device with:
 
 ```powershell
-adb install -r -t app/build/outputs/apk/debug/ANetHack-5.0.0-app3.5.2.apk
+adb install -r -t app/build/outputs/apk/debug/ANetHack-<version>.apk
 ```
 
 Use the `-cn` filename for the Chinese package.
@@ -231,4 +231,3 @@ The script saves the current core branch, builds `NetHack-5.0-and` and
 `.sha256` file next to each APK, and restores the original core branch. It
 requires a clean core submodule and does not pull or update the core branches;
 update those branches separately before running it.
-
