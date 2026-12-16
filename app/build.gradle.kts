@@ -1,6 +1,4 @@
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
-import javax.imageio.ImageIO
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -9,6 +7,9 @@ plugins {
 val netHackDir = layout.projectDirectory.dir("src/main/cpp/NetHack")
 val coreBranch = providers.exec {
     commandLine("git", "-C", netHackDir.asFile.absolutePath, "rev-parse", "--abbrev-ref", "HEAD")
+}.standardOutput.asText.get().trim()
+val coreRevision = providers.exec {
+    commandLine("git", "-C", netHackDir.asFile.absolutePath, "rev-parse", "HEAD")
 }.standardOutput.asText.get().trim()
 val isCn = coreBranch == "NetHack-5.0-and-cn"
 
@@ -28,6 +29,20 @@ android {
         buildConfigField("boolean", "IS_CN_CORE", isCn.toString())
     }
 
+    signingConfigs {
+        create("release") {
+            val file = rootProject.file("keystore.properties")
+            val properties = Properties()
+            if (file.exists()) {
+                file.inputStream().use { properties.load(it) }
+            }
+            storeFile = properties.getProperty("storeFile")?.let { rootProject.file(it) }
+            storePassword = properties.getProperty("storePassword")
+            keyAlias = properties.getProperty("keyAlias")
+            keyPassword = properties.getProperty("keyPassword")
+        }
+    }
+
     buildTypes {
         create("minified") {
             initWith(getByName("debug"))
@@ -41,6 +56,7 @@ android {
         }
 
         release {
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -106,89 +122,32 @@ dependencies {
 }
 
 val netHackAssetsDir = layout.projectDirectory.dir("src/main/assets/nethackdir")
+val generateAssetsScript = rootProject.file("scripts/generate-nethack-assets.ps1")
 
 val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
     group = "build"
     description = "Generate NetHack game data and copy core data files"
+    inputs.file(generateAssetsScript)
+    inputs.property("coreBranch", coreBranch)
+    inputs.property("coreRevision", coreRevision)
     inputs.dir(netHackDir.dir("dat"))
     inputs.dir(netHackDir.dir("src"))
     inputs.dir(netHackDir.dir("win/share"))
+    inputs.file(netHackDir.file("sys/windows/GNUmakefile"))
+    inputs.dir(layout.projectDirectory.dir("src/main/cpp/Lua/lua"))
     outputs.file(netHackAssetsDir.file("nhdat"))
     outputs.file(netHackAssetsDir.file("symbols"))
     outputs.file(netHackAssetsDir.file("license"))
     outputs.file(layout.projectDirectory.file("src/main/cpp/tile.c"))
     outputs.file(layout.projectDirectory.file("src/main/assets/tiles/default_tiles_16x16.png"))
 
-    val core = netHackDir.asFile
-    val stage = core.resolve(".nhdat-build")
-    // 优先使用 MSYS2_ROOT，未设置时使用默认安装目录。
-    val msysRoot = File(System.getenv("MSYS2_ROOT") ?: "D:/MySoftware/mysys64")
-    val makeExe = msysRoot.resolve("mingw64/bin/mingw32-make.exe")
-    val gccExe = msysRoot.resolve("mingw64/bin/gcc.exe")
-    if (!makeExe.isFile || !gccExe.isFile) {
-        throw GradleException(
-            "MSYS2 not found at $msysRoot; set MSYS2_ROOT or edit the default in app/build.gradle.kts"
-        )
-    }
-
-    workingDir = stage
+    workingDir = rootProject.projectDir
     commandLine(
-        makeExe.absolutePath,
-        "-f", "GNUmakefile",
-        "dlb", "tilemap", "../win/win32/tiles.bmp"
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-File", generateAssetsScript.absolutePath
     )
-    environment(
-        "PATH",
-        "$msysRoot/usr/bin;$msysRoot/mingw64/bin;" + System.getenv("PATH")
-    )
-
-    doFirst {
-        stage.deleteRecursively()
-        stage.mkdirs()
-        core.resolve("sys/windows/GNUmakefile").copyTo(stage.resolve("GNUmakefile"), overwrite = true)
-        // Windows GNUmakefile expects the Lua sources under lib/lua-5.4.8.
-        val luaRoot = core.resolve("lib/lua-5.4.8")
-        luaRoot.mkdirs()
-        val luaLink = luaRoot.resolve("src")
-        if (!luaLink.exists()) {
-            val luaDir = core.parentFile.resolve("Lua/lua")
-            ProcessBuilder(
-                "cmd", "/c", "mklink", "/J", luaLink.path, luaDir.path
-            ).inheritIO().start().waitFor()
-        }
-    }
-
-    doLast {
-        val built = core.resolve("binary").listFiles()
-            ?.filter { it.name.startsWith("nhdat") }
-            ?.maxByOrNull { it.lastModified() }
-            ?: throw GradleException("nhdat was not generated")
-        built.copyTo(netHackAssetsDir.file("nhdat").asFile, overwrite = true)
-        core.resolve("dat/symbols").copyTo(
-            netHackAssetsDir.file("symbols").asFile,
-            overwrite = true
-        )
-        core.resolve("dat/license").copyTo(
-            netHackAssetsDir.file("license").asFile,
-            overwrite = true
-        )
-        // tilemap writes into core src/, which CMake also globs; move it out.
-        val tileArchive = layout.projectDirectory.file("src/main/cpp/tile.c").asFile
-        tileArchive.parentFile.mkdirs()
-        Files.move(
-            core.resolve("src/tile.c").toPath(),
-            tileArchive.toPath(),
-            StandardCopyOption.REPLACE_EXISTING
-        )
-        val tiles = ImageIO.read(core.resolve("win/win32/tiles.bmp"))
-        requireNotNull(tiles) { "tiles.bmp could not be read" }
-        ImageIO.write(
-            tiles,
-            "png",
-            layout.projectDirectory.file("src/main/assets/tiles/default_tiles_16x16.png").asFile
-        )
-        stage.deleteRecursively()
-    }
 }
 
 tasks.named("preBuild") {

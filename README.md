@@ -40,6 +40,7 @@ connects to the NetHack C core through JNI.
 - `app/src/main/cpp/android` — Android window, sound, and JNI integration.
 - `app/src/main/java` — Kotlin Android UI.
 - `app/src/main/assets/nethackdir` — runtime data copied into the APK.
+- `scripts/` — local helpers for generating NetHack assets and building release packages.
 
 Initialize the core and Lua submodules with:
 
@@ -67,8 +68,9 @@ are never overwritten.
 ## Bundled NetHack data
 
 The game data archive is generated from the current NetHack submodule by the
-`generateNetHackAssets` Gradle task. It runs the Windows NetHack makefile through
-`sys/windows/GNUmakefile`, packages `dat/` into `nhdat`, and writes it to
+`generateNetHackAssets` Gradle task, which delegates the work to
+`scripts/generate-nethack-assets.ps1`. The script runs the Windows NetHack
+makefile through `sys/windows/GNUmakefile`, packages `dat/` into `nhdat`, and writes it to
 `app/src/main/assets/nethackdir/nhdat`, and copies `symbols` and `license`
 from the core `dat/` directory before `preBuild`.
 
@@ -93,7 +95,7 @@ Requirements on the build machine:
 
 - Windows with MSYS2 `mingw32-make` and `gcc`
 - MSYS2 installed at `D:/MySoftware/mysys64`, or `MSYS2_ROOT` set to the
-  installation directory. The task falls back to the default when the variable
+  installation directory. The script falls back to the default when the variable
   is unset and fails with a clear error when the path is wrong
 - The Lua submodule available at `app/src/main/cpp/Lua/lua`
 
@@ -109,6 +111,12 @@ gradlew.bat :app:generateNetHackAssets
 ```
 
 or simply build normally; `preBuild` depends on the same task.
+
+The script can also be run directly:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\generate-nethack-assets.ps1
+```
 
 `AssetsLoader` copies bundled assets when the APK versionCode changes. When
 testing a rebuilt `nhdat` with the same versionCode, clear the app data or bump
@@ -181,18 +189,49 @@ core checkout. To run only that step:
 The APK is written to:
 
 ```text
-English: app/build/outputs/apk/debug/ANetHack-5.0.0-app3.4.0.apk
-Chinese: app/build/outputs/apk/debug/ANetHack-5.0.0-app3.4.0-cn.apk
+English: app/build/outputs/apk/debug/ANetHack-5.0.0-app3.5.2.apk
+Chinese: app/build/outputs/apk/debug/ANetHack-5.0.0-app3.5.2-cn.apk
 ```
 
 Install it on a connected device with:
 
 ```powershell
-adb install -r -t app/build/outputs/apk/debug/ANetHack-5.0.0-app3.4.0.apk
+adb install -r -t app/build/outputs/apk/debug/ANetHack-5.0.0-app3.5.2.apk
 ```
 
 Use the `-cn` filename for the Chinese package.
 
 Use `:app:assembleMinified` or `:app:assembleRelease` for the other variants.
 The Chinese variant is also selected automatically from the core branch for `assembleMinified` and `assembleRelease`.
+
+## Release builds
+
+Release signing reads a local `keystore.properties` file from the repository
+root. The file is ignored by Git and must not be committed; it contains the
+keystore path, store password, key alias, and key password:
+
+```properties
+storeFile=D:/path/to/keystore.jks
+storePassword=YOUR_STORE_PASSWORD
+keyAlias=key_anethack
+keyPassword=YOUR_KEY_PASSWORD
+```
+
+Build a signed release for the currently selected core branch with:
+
+```powershell
+.\gradlew.bat :app:assembleRelease
+```
+
+To build both English and Chinese release APKs, run the local release script:
+
+```bat
+scripts\build-release.cmd
+```
+
+The script saves the current core branch, builds `NetHack-5.0-and` and
+`NetHack-5.0-and-cn` in turn, copies both APKs into `app/release`, writes a
+`.sha256` file next to each APK, and restores the original core branch. It
+requires a clean core submodule and does not pull or update the core branches;
+update those branches separately before running it.
 
