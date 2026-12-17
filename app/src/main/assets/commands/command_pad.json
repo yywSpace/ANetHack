@@ -8,20 +8,20 @@
         "command": "27"
       },
       {
-        "label": "Glance",
-        "command": "#glance"
+        "label": "Offer",
+        "command": "#offer"
       },
       {
-        "label": "Look",
-        "command": ":"
-      },
-      {
-        "label": "Overview",
-        "command": "#overview"
+        "label": "Pray",
+        "command": "#pray"
       },
       {
         "label": "Inv.",
         "command": "i"
+      },
+      {
+        "label": "Overview",
+        "command": "#overview"
       },
       {
         "label": "Apply",
@@ -64,16 +64,16 @@
         "command": "#loot"
       },
       {
-        "label": "Up",
-        "command": "<"
-      },
-      {
-        "label": "Down",
-        "command": ">"
+        "label": "Glance",
+        "command": "#glance"
       },
       {
         "label": "Engrave",
         "command": "E"
+      },
+      {
+        "label": "Look",
+        "command": ":"
       },
       {
         "label": "Search",
@@ -84,12 +84,12 @@
         "command": "."
       },
       {
-        "label": "Offer",
-        "command": "#offer"
+        "label": "Up",
+        "command": "<"
       },
       {
-        "label": "Pray",
-        "command": "#pray"
+        "label": "Down",
+        "command": ">"
       },
       {
         "label": "Extend",
@@ -388,24 +388,24 @@
     "title": "Information",
     "commands": [
       {
+        "label": "Price ID",
+        "command": "PriceID"
+      },
+      {
+        "label": "Monster info",
+        "command": "Monster"
+      },
+      {
+        "label": "Item info",
+        "command": "Item"
+      },
+      {
         "label": "Overview",
         "command": "#overview"
       },
       {
         "label": "Terrain",
         "command": "#terrain"
-      },
-      {
-        "label": "Look around",
-        "command": "#lookaround"
-      },
-      {
-        "label": "Prevmsg",
-        "command": "#prevmsg"
-      },
-      {
-        "label": "What is",
-        "command": "#whatis"
       },
       {
         "label": "Attributes",
@@ -426,6 +426,18 @@
       {
         "label": "Chronicle",
         "command": "#chronicle"
+      },
+      {
+        "label": "Look around",
+        "command": "#lookaround"
+      },
+      {
+        "label": "Prevmsg",
+        "command": "#prevmsg"
+      },
+      {
+        "label": "What is",
+        "command": "#whatis"
       },
       {
         "label": "Known",

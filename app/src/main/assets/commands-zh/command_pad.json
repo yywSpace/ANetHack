@@ -8,20 +8,20 @@
         "command": "27"
       },
       {
-        "label": "瞥一眼",
-        "command": "#glance"
+        "label": "献祭",
+        "command": "#offer"
       },
       {
-        "label": "查看",
-        "command": ":"
-      },
-      {
-        "label": "总览",
-        "command": "#overview"
+        "label": "祈祷",
+        "command": "#pray"
       },
       {
         "label": "背包",
         "command": "i"
+      },
+      {
+        "label": "总览",
+        "command": "#overview"
       },
       {
         "label": "使用",
@@ -64,16 +64,16 @@
         "command": "#loot"
       },
       {
-        "label": "上楼",
-        "command": "<"
-      },
-      {
-        "label": "下楼",
-        "command": ">"
+        "label": "瞥一眼",
+        "command": "#glance"
       },
       {
         "label": "刻写",
         "command": "E"
+      },
+      {
+        "label": "查看",
+        "command": ":"
       },
       {
         "label": "搜索",
@@ -84,12 +84,12 @@
         "command": "."
       },
       {
-        "label": "献祭",
-        "command": "#offer"
+        "label": "上楼",
+        "command": "<"
       },
       {
-        "label": "祈祷",
-        "command": "#pray"
+        "label": "下楼",
+        "command": ">"
       },
       {
         "label": "拓展",
@@ -388,24 +388,24 @@
     "title": "信息",
     "commands": [
       {
+        "label": "价格鉴定",
+        "command": "PriceID"
+      },
+      {
+        "label": "怪物信息",
+        "command": "Monster"
+      },
+      {
+        "label": "物品信息",
+        "command": "Item"
+      },
+      {
         "label": "总览",
         "command": "#overview"
       },
       {
         "label": "地形",
         "command": "#terrain"
-      },
-      {
-        "label": "环视",
-        "command": "#lookaround"
-      },
-      {
-        "label": "最近消息",
-        "command": "#prevmsg"
-      },
-      {
-        "label": "识别符号",
-        "command": "#whatis"
       },
       {
         "label": "属性",
@@ -426,6 +426,18 @@
       {
         "label": "大事记",
         "command": "#chronicle"
+      },
+      {
+        "label": "环视",
+        "command": "#lookaround"
+      },
+      {
+        "label": "最近消息",
+        "command": "#prevmsg"
+      },
+      {
+        "label": "识别符号",
+        "command": "#whatis"
       },
       {
         "label": "已发现物品",
