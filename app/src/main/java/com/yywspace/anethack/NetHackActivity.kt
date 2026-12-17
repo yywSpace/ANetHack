@@ -397,6 +397,8 @@ class NetHackActivity : AppCompatActivity() {
                 itemDialog.showItems()
             }
             else -> {
+                if (cmd == ESC_COMMAND)
+                    binding.mapView.resetMovementMode()
                 if(nethack.isRunning) {
                     NHCommandParser.parseNHCommand(cmd).forEach {
                         nethack.command.sendCommand(it)
@@ -458,6 +460,8 @@ class NetHackActivity : AppCompatActivity() {
         /** 固定在命令栏右侧、不参与横向滚动的两个命令 */
         private const val KEYBOARD_COMMAND = "Keyboard"
         private const val SETTING_COMMAND = "Setting"
+        /** 键盘/命令面板的 ESC，发送给核心前先清除 travel 意图 */
+        private const val ESC_COMMAND = "27"
         /** 把地图视角移到角色身上 */
         private const val CENTER_COMMAND = "Center"
         /** 价格鉴定弹窗（从最近消息解析交易信息） */
