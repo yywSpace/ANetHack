@@ -36,7 +36,6 @@ class NHCommandPadEditorView @JvmOverloads constructor(
     private companion object {
         const val COLUMNS = 5
         const val MIN_ROWS = 4
-        const val GAP_DP = 2
     }
 
     private val categoryRail = LinearLayout(context)
@@ -127,7 +126,7 @@ class NHCommandPadEditorView @JvmOverloads constructor(
                 item,
                 LayoutParams(
                     LayoutParams.MATCH_PARENT,
-                    rowHeightPx()
+                    rowHeightPx
                 ).apply {
                     setMargins(0, dp(1), 0, dp(1))
                 }
@@ -144,7 +143,7 @@ class NHCommandPadEditorView @JvmOverloads constructor(
             },
             LayoutParams(
                 LayoutParams.MATCH_PARENT,
-                rowHeightPx()
+                rowHeightPx
             ).apply {
                 setMargins(0, dp(1), 0, dp(1))
             }
@@ -188,7 +187,8 @@ class NHCommandPadEditorView @JvmOverloads constructor(
         val commands = categories[selectedCategory].commands
         val page = LinearLayout(context).apply {
             orientation = VERTICAL
-            setPadding(dp(1), dp(1), dp(1), dp(1))
+            val verticalInset = resources.getDimensionPixelSize(R.dimen.command_item_spacing)
+            setPadding(dp(1), verticalInset, dp(1), verticalInset)
         }
         for (rowStart in commands.indices step COLUMNS) {
             val row = LinearLayout(context).apply {
@@ -226,7 +226,7 @@ class NHCommandPadEditorView @JvmOverloads constructor(
                 chip.setOnDragListener { _, event -> handleCommandDrop(index, event) }
                 row.addView(
                     chip,
-                    LayoutParams(0, rowHeightPx(), 1f).apply {
+                    LayoutParams(0, rowHeightPx, 1f).apply {
                         setMargins(dp(1), dp(1), dp(1), dp(1))
                     }
                 )
@@ -373,7 +373,7 @@ class NHCommandPadEditorView @JvmOverloads constructor(
                 afterCommandsChanged()
             },
             onDelete = if (editing) ({
-                if (targetIndex != null) commands[targetIndex] = CommandEntry("", "")
+                commands[targetIndex] = CommandEntry("", "")
                 afterCommandsChanged()
             }) else null
         )
@@ -488,17 +488,9 @@ class NHCommandPadEditorView @JvmOverloads constructor(
         return commands
     }
 
-    private val keyboardHeightPx: Int
-        get() {
-            val keyHeight = resources.getDimensionPixelSize(R.dimen.command_item_height)
-            val keyGap = resources.getDimensionPixelSize(R.dimen.command_item_gap)
-            return 4 * keyHeight + 8 * keyGap + dp(4)
-        }
-
-    private fun rowHeightPx(): Int {
-        val available = keyboardHeightPx - dp(4) - dp(GAP_DP) * (MIN_ROWS - 1)
-        return (available / MIN_ROWS).coerceAtLeast(1)
-    }
+    /** 与游戏内键盘、Command Pad 使用同一个行高。 */
+    private val rowHeightPx: Int
+        get() = resources.getDimensionPixelSize(R.dimen.command_item_height)
 
     private fun dp(value: Int): Int =
         TypedValue.applyDimension(

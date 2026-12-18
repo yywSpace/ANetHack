@@ -29,7 +29,6 @@ class NHCommandPadView @JvmOverloads constructor(
     private companion object {
         const val COLUMNS = 5
         const val VISIBLE_ROWS = 4
-        const val GAP_DP = 2
     }
 
     private val categoryRail = LinearLayout(context)
@@ -45,6 +44,8 @@ class NHCommandPadView @JvmOverloads constructor(
 
     init {
         orientation = HORIZONTAL
+        // 底部内边距放在滚动视口外，避免 4 行视口露出第 5 行的上边缘。
+        setPadding(0, 0, 0, panelVerticalPaddingPx)
         setBackgroundColor(ContextCompat.getColor(context, R.color.app_background))
 
         categoryRail.orientation = VERTICAL
@@ -60,11 +61,11 @@ class NHCommandPadView @JvmOverloads constructor(
         )
         addView(
             categoryScroll,
-            LinearLayout.LayoutParams(dp(54), LinearLayout.LayoutParams.MATCH_PARENT)
+            LayoutParams(dp(54), LayoutParams.MATCH_PARENT)
         )
         addView(
             pageContainer,
-            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
+            LayoutParams(0, LayoutParams.MATCH_PARENT, 1f)
         )
     }
 
@@ -101,7 +102,8 @@ class NHCommandPadView @JvmOverloads constructor(
             }
             val grid = GridLayout(context).apply {
                 columnCount = COLUMNS
-                setPadding(dp(1), dp(1), dp(1), dp(1))
+                val verticalInset = panelVerticalPaddingPx
+                setPadding(dp(1), verticalInset, dp(1), 0)
             }
             val displayRows = mutableListOf<List<Pair<Int, CommandEntry>>>()
             var rowStart = 0
@@ -153,8 +155,8 @@ class NHCommandPadView @JvmOverloads constructor(
                             GridLayout.spec(column, 1f)
                         ).apply {
                             width = 0
-                            height = rowHeightPx()
-                            setMargins(dp(1), dp(1), dp(1), dp(1))
+                            height = rowHeightPx
+                            setMargins(rowGapPx, rowGapPx, rowGapPx, rowGapPx)
                         }
                     )
                 }
@@ -246,11 +248,11 @@ class NHCommandPadView @JvmOverloads constructor(
             }
             categoryRail.addView(
                 item,
-                LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    rowHeightPx()
+                LayoutParams(
+                    LayoutParams.MATCH_PARENT,
+                    rowHeightPx
                 ).apply {
-                    setMargins(0, dp(1), 0, dp(1))
+                    setMargins(0, rowGapPx, 0, rowGapPx)
                 }
             )
         }
@@ -263,26 +265,26 @@ class NHCommandPadView @JvmOverloads constructor(
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val heightSpec = MeasureSpec.makeMeasureSpec(
-            dp(4) + VISIBLE_ROWS * rowHeightPx() + (VISIBLE_ROWS - 1) * dp(GAP_DP),
-            MeasureSpec.EXACTLY
-        )
+        // 命令面板是 4 行高的滚动视口，与默认键盘等高；不能由全部子内容撑开。
+        val heightSpec = MeasureSpec.makeMeasureSpec(commandPadHeightPx, MeasureSpec.EXACTLY)
         super.onMeasure(widthMeasureSpec, heightSpec)
     }
 
-    /** 默认键盘 4 行的高度。 */
-    private val keyboardHeightPx: Int
-        get() {
-            val keyHeight = resources.getDimensionPixelSize(R.dimen.command_item_height)
-            val keyGap = resources.getDimensionPixelSize(R.dimen.command_item_gap)
-            return 4 * keyHeight + 8 * keyGap + dp(4)
-        }
+    /** 前 4 行按键自然撑出的视口高度，与键盘 4 行高度使用同一组尺寸。 */
+    private val commandPadHeightPx: Int
+        get() = rowHeightPx * VISIBLE_ROWS +
+                rowGapPx * VISIBLE_ROWS * 2 +
+                panelVerticalPaddingPx * 2
 
-    /** 固定显示 4 行时，按可用高度均分按钮高度。 */
-    private fun rowHeightPx(): Int {
-        val available = keyboardHeightPx - dp(4) - dp(GAP_DP) * (VISIBLE_ROWS - 1)
-        return (available / VISIBLE_ROWS).coerceAtLeast(1)
-    }
+    /** 与键盘按键使用同一个行高，panel 的 padding 负责对齐总高度。 */
+    private val rowHeightPx: Int
+        get() = resources.getDimensionPixelSize(R.dimen.command_item_height)
+
+    private val rowGapPx: Int
+        get() = resources.getDimensionPixelSize(R.dimen.command_item_gap)
+
+    private val panelVerticalPaddingPx: Int
+        get() = resources.getDimensionPixelSize(R.dimen.command_item_spacing)
 
     private fun dp(value: Int): Int =
         TypedValue.applyDimension(
