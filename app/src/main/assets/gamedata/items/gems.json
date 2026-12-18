@@ -1,29 +1,29 @@
 [
   {
-    "name": "dilithium crystal",
-    "appearance": "white gem",
+    "id": "DILITHIUM_CRYSTAL",
     "class": "gem",
     "symbol": "*",
     "probability": 2,
     "weight": 1,
     "price": 4500,
     "material": "gemstone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "diamond",
-    "appearance": "white gem",
+    "id": "DIAMOND",
     "class": "gem",
     "symbol": "*",
     "probability": 3,
     "weight": 1,
     "price": 4000,
     "material": "gemstone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "tough"
@@ -31,15 +31,15 @@
     "nutrition": 15
   },
   {
-    "name": "ruby",
-    "appearance": "red gem",
+    "id": "RUBY",
     "class": "gem",
     "symbol": "*",
     "probability": 4,
     "weight": 1,
     "price": 3500,
     "material": "gemstone",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "merge",
       "tough"
@@ -47,15 +47,15 @@
     "nutrition": 15
   },
   {
-    "name": "jacinth",
-    "appearance": "orange gem",
+    "id": "JACINTH",
     "class": "gem",
     "symbol": "*",
     "probability": 3,
     "weight": 1,
     "price": 3250,
     "material": "gemstone",
-    "color": "CLR_ORANGE",
+    "color": "orange",
+    "colorCode": 9,
     "flags": [
       "merge",
       "tough"
@@ -63,15 +63,15 @@
     "nutrition": 15
   },
   {
-    "name": "sapphire",
-    "appearance": "blue gem",
+    "id": "SAPPHIRE",
     "class": "gem",
     "symbol": "*",
     "probability": 4,
     "weight": 1,
     "price": 3000,
     "material": "gemstone",
-    "color": "CLR_BLUE",
+    "color": "blue",
+    "colorCode": 4,
     "flags": [
       "merge",
       "tough"
@@ -79,15 +79,15 @@
     "nutrition": 15
   },
   {
-    "name": "black opal",
-    "appearance": "black gem",
+    "id": "BLACK_OPAL",
     "class": "gem",
     "symbol": "*",
     "probability": 3,
     "weight": 1,
     "price": 2500,
     "material": "gemstone",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "merge",
       "tough"
@@ -95,15 +95,15 @@
     "nutrition": 15
   },
   {
-    "name": "emerald",
-    "appearance": "green gem",
+    "id": "EMERALD",
     "class": "gem",
     "symbol": "*",
     "probability": 5,
     "weight": 1,
     "price": 2500,
     "material": "gemstone",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "merge",
       "tough"
@@ -111,45 +111,45 @@
     "nutrition": 15
   },
   {
-    "name": "turquoise",
-    "appearance": "green gem",
+    "id": "TURQUOISE",
     "class": "gem",
     "symbol": "*",
     "probability": 6,
     "weight": 1,
     "price": 2000,
     "material": "gemstone",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "citrine",
-    "appearance": "yellow gem",
+    "id": "CITRINE",
     "class": "gem",
     "symbol": "*",
     "probability": 4,
     "weight": 1,
     "price": 1500,
     "material": "gemstone",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "aquamarine",
-    "appearance": "green gem",
+    "id": "AQUAMARINE",
     "class": "gem",
     "symbol": "*",
     "probability": 6,
     "weight": 1,
     "price": 1500,
     "material": "gemstone",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "merge",
       "tough"
@@ -157,30 +157,30 @@
     "nutrition": 15
   },
   {
-    "name": "amber",
-    "appearance": "yellowish brown gem",
+    "id": "AMBER",
     "class": "gem",
     "symbol": "*",
     "probability": 8,
     "weight": 1,
     "price": 1000,
     "material": "gemstone",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "topaz",
-    "appearance": "yellowish brown gem",
+    "id": "TOPAZ",
     "class": "gem",
     "symbol": "*",
     "probability": 10,
     "weight": 1,
     "price": 900,
     "material": "gemstone",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "merge",
       "tough"
@@ -188,300 +188,300 @@
     "nutrition": 15
   },
   {
-    "name": "jet",
-    "appearance": "black gem",
+    "id": "JET",
     "class": "gem",
     "symbol": "*",
     "probability": 6,
     "weight": 1,
     "price": 850,
     "material": "gemstone",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "opal",
-    "appearance": "white gem",
+    "id": "OPAL",
     "class": "gem",
     "symbol": "*",
     "probability": 12,
     "weight": 1,
     "price": 800,
     "material": "gemstone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "chrysoberyl",
-    "appearance": "yellow gem",
+    "id": "CHRYSOBERYL",
     "class": "gem",
     "symbol": "*",
     "probability": 8,
     "weight": 1,
     "price": 700,
     "material": "gemstone",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "garnet",
-    "appearance": "red gem",
+    "id": "GARNET",
     "class": "gem",
     "symbol": "*",
     "probability": 12,
     "weight": 1,
     "price": 700,
     "material": "gemstone",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "amethyst",
-    "appearance": "violet gem",
+    "id": "AMETHYST",
     "class": "gem",
     "symbol": "*",
     "probability": 14,
     "weight": 1,
     "price": 600,
     "material": "gemstone",
-    "color": "CLR_MAGENTA",
+    "color": "magenta",
+    "colorCode": 5,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "jasper",
-    "appearance": "red gem",
+    "id": "JASPER",
     "class": "gem",
     "symbol": "*",
     "probability": 15,
     "weight": 1,
     "price": 500,
     "material": "gemstone",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "fluorite",
-    "appearance": "violet gem",
+    "id": "FLUORITE",
     "class": "gem",
     "symbol": "*",
     "probability": 15,
     "weight": 1,
     "price": 400,
     "material": "gemstone",
-    "color": "CLR_MAGENTA",
+    "color": "magenta",
+    "colorCode": 5,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "obsidian",
-    "appearance": "black gem",
+    "id": "OBSIDIAN",
     "class": "gem",
     "symbol": "*",
     "probability": 9,
     "weight": 1,
     "price": 200,
     "material": "gemstone",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "agate",
-    "appearance": "orange gem",
+    "id": "AGATE",
     "class": "gem",
     "symbol": "*",
     "probability": 12,
     "weight": 1,
     "price": 200,
     "material": "gemstone",
-    "color": "CLR_ORANGE",
+    "color": "orange",
+    "colorCode": 9,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "jade",
-    "appearance": "green gem",
+    "id": "JADE",
     "class": "gem",
     "symbol": "*",
     "probability": 10,
     "weight": 1,
     "price": 300,
     "material": "gemstone",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "merge"
     ],
     "nutrition": 15
   },
   {
-    "name": "worthless piece of white glass",
-    "appearance": "white gem",
+    "id": "WORTHLESS_WHITE_GLASS",
     "class": "gem",
     "symbol": "*",
     "probability": 77,
     "weight": 1,
     "price": 0,
     "material": "glass",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge"
     ],
     "nutrition": 6
   },
   {
-    "name": "worthless piece of blue glass",
-    "appearance": "blue gem",
+    "id": "WORTHLESS_BLUE_GLASS",
     "class": "gem",
     "symbol": "*",
     "probability": 77,
     "weight": 1,
     "price": 0,
     "material": "glass",
-    "color": "CLR_BLUE",
+    "color": "blue",
+    "colorCode": 4,
     "flags": [
       "merge"
     ],
     "nutrition": 6
   },
   {
-    "name": "worthless piece of red glass",
-    "appearance": "red gem",
+    "id": "WORTHLESS_RED_GLASS",
     "class": "gem",
     "symbol": "*",
     "probability": 77,
     "weight": 1,
     "price": 0,
     "material": "glass",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "merge"
     ],
     "nutrition": 6
   },
   {
-    "name": "worthless piece of yellowish brown glass",
-    "appearance": "yellowish brown gem",
+    "id": "WORTHLESS_YELLOWBROWN_GLASS",
     "class": "gem",
     "symbol": "*",
     "probability": 77,
     "weight": 1,
     "price": 0,
     "material": "glass",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "merge"
     ],
     "nutrition": 6
   },
   {
-    "name": "worthless piece of orange glass",
-    "appearance": "orange gem",
+    "id": "WORTHLESS_ORANGE_GLASS",
     "class": "gem",
     "symbol": "*",
     "probability": 76,
     "weight": 1,
     "price": 0,
     "material": "glass",
-    "color": "CLR_ORANGE",
+    "color": "orange",
+    "colorCode": 9,
     "flags": [
       "merge"
     ],
     "nutrition": 6
   },
   {
-    "name": "worthless piece of yellow glass",
-    "appearance": "yellow gem",
+    "id": "WORTHLESS_YELLOW_GLASS",
     "class": "gem",
     "symbol": "*",
     "probability": 77,
     "weight": 1,
     "price": 0,
     "material": "glass",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "merge"
     ],
     "nutrition": 6
   },
   {
-    "name": "worthless piece of black glass",
-    "appearance": "black gem",
+    "id": "WORTHLESS_BLACK_GLASS",
     "class": "gem",
     "symbol": "*",
     "probability": 76,
     "weight": 1,
     "price": 0,
     "material": "glass",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "merge"
     ],
     "nutrition": 6
   },
   {
-    "name": "worthless piece of green glass",
-    "appearance": "green gem",
+    "id": "WORTHLESS_GREEN_GLASS",
     "class": "gem",
     "symbol": "*",
     "probability": 77,
     "weight": 1,
     "price": 0,
     "material": "glass",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "merge"
     ],
     "nutrition": 6
   },
   {
-    "name": "worthless piece of violet glass",
-    "appearance": "violet gem",
+    "id": "WORTHLESS_VIOLET_GLASS",
     "class": "gem",
     "symbol": "*",
     "probability": 77,
     "weight": 1,
     "price": 0,
     "material": "glass",
-    "color": "CLR_MAGENTA",
+    "color": "magenta",
+    "colorCode": 5,
     "flags": [
       "merge"
     ],
     "nutrition": 6
   },
   {
-    "name": "luckstone",
-    "appearance": "gray stone",
+    "id": "LUCKSTONE",
     "class": "gem",
     "symbol": "*",
     "probability": 10,
     "weight": 10,
     "price": 60,
     "material": "mineral",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "merge",
       "magic"
@@ -489,15 +489,15 @@
     "nutrition": 10
   },
   {
-    "name": "loadstone",
-    "appearance": "gray stone",
+    "id": "LOADSTONE",
     "class": "gem",
     "symbol": "*",
     "probability": 10,
     "weight": 500,
     "price": 1,
     "material": "mineral",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "merge",
       "magic"
@@ -505,15 +505,15 @@
     "nutrition": 10
   },
   {
-    "name": "touchstone",
-    "appearance": "gray stone",
+    "id": "TOUCHSTONE",
     "class": "gem",
     "symbol": "*",
     "probability": 8,
     "weight": 10,
     "price": 45,
     "material": "mineral",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "merge",
       "magic"
@@ -521,30 +521,30 @@
     "nutrition": 10
   },
   {
-    "name": "flint",
-    "appearance": "gray stone",
+    "id": "FLINT",
     "class": "gem",
     "symbol": "*",
     "probability": 10,
     "weight": 10,
     "price": 1,
     "material": "mineral",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "merge"
     ],
     "nutrition": 10
   },
   {
-    "name": "rock",
-    "appearance": null,
+    "id": "ROCK",
     "class": "gem",
     "symbol": "*",
     "probability": 100,
     "weight": 10,
     "price": 0,
     "material": "mineral",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "nameKnown",
       "merge"

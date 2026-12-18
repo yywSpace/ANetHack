@@ -1,0 +1,1714 @@
+{
+  "AGATE": {
+    "appearance": "橙色的",
+    "name": "玛瑙"
+  },
+  "AKLYS": {
+    "appearance": "皮带棍棒",
+    "name": "链棒"
+  },
+  "ALCHEMY_SMOCK": {
+    "appearance": "围裙",
+    "name": "炼金术工作服"
+  },
+  "AMBER": {
+    "appearance": "杏色的",
+    "name": "琥珀"
+  },
+  "AMETHYST": {
+    "appearance": "紫色的",
+    "name": "紫水晶"
+  },
+  "AMULET_OF_CHANGE": {
+    "appearance": null,
+    "name": "变性护身符"
+  },
+  "AMULET_OF_ESP": {
+    "appearance": null,
+    "name": "感知护身符"
+  },
+  "AMULET_OF_FLYING": {
+    "appearance": null,
+    "name": "飞行护身符"
+  },
+  "AMULET_OF_GUARDING": {
+    "appearance": null,
+    "name": "保护护身符"
+  },
+  "AMULET_OF_LIFE_SAVING": {
+    "appearance": null,
+    "name": "复活护身符"
+  },
+  "AMULET_OF_MAGICAL_BREATHING": {
+    "appearance": null,
+    "name": "魔法呼吸护身符"
+  },
+  "AMULET_OF_REFLECTION": {
+    "appearance": null,
+    "name": "反射护身符"
+  },
+  "AMULET_OF_RESTFUL_SLEEP": {
+    "appearance": null,
+    "name": "深度睡眠护身符"
+  },
+  "AMULET_OF_STRANGULATION": {
+    "appearance": null,
+    "name": "窒息护身符"
+  },
+  "AMULET_OF_UNCHANGING": {
+    "appearance": null,
+    "name": "阻止变形护身符"
+  },
+  "AMULET_OF_YENDOR": {
+    "appearance": "岩德护身符",
+    "name": "岩德护身符"
+  },
+  "AMULET_VERSUS_POISON": {
+    "appearance": null,
+    "name": "毒抗护身符"
+  },
+  "APPLE": {
+    "appearance": null,
+    "name": "苹果"
+  },
+  "AQUAMARINE": {
+    "appearance": "绿色的",
+    "name": "海蓝宝石"
+  },
+  "ARROW": {
+    "appearance": null,
+    "name": "箭"
+  },
+  "ATHAME": {
+    "appearance": null,
+    "name": "仪式刀"
+  },
+  "AXE": {
+    "appearance": null,
+    "name": "斧头"
+  },
+  "BAG_OF_HOLDING": {
+    "appearance": "袋子",
+    "name": "次元袋"
+  },
+  "BAG_OF_TRICKS": {
+    "appearance": "袋子",
+    "name": "魔术袋"
+  },
+  "BANANA": {
+    "appearance": null,
+    "name": "香蕉"
+  },
+  "BANDED_MAIL": {
+    "appearance": null,
+    "name": "带链甲"
+  },
+  "BARDICHE": {
+    "appearance": "长战斧",
+    "name": "大战斧"
+  },
+  "BATTLE_AXE": {
+    "appearance": "双头斧",
+    "name": "战斧"
+  },
+  "BEARTRAP": {
+    "appearance": null,
+    "name": "捕兽夹"
+  },
+  "BEC_DE_CORBIN": {
+    "appearance": "喙长柄武器",
+    "name": "鸦啄战锤"
+  },
+  "BELL": {
+    "appearance": null,
+    "name": "铃"
+  },
+  "BELL_OF_OPENING": {
+    "appearance": "银铃",
+    "name": "开启之铃"
+  },
+  "BILL_GUISARME": {
+    "appearance": "弯曲长柄武器",
+    "name": "倒勾刀"
+  },
+  "BLACK_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "黑龙鳞"
+  },
+  "BLACK_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "黑龙鳞甲"
+  },
+  "BLACK_OPAL": {
+    "appearance": "黑色的",
+    "name": "黑蛋白石"
+  },
+  "BLINDFOLD": {
+    "appearance": null,
+    "name": "眼罩"
+  },
+  "BLUE_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "蓝龙鳞"
+  },
+  "BLUE_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "蓝龙鳞甲"
+  },
+  "BOOMERANG": {
+    "appearance": null,
+    "name": "回旋镖"
+  },
+  "BOW": {
+    "appearance": null,
+    "name": "弓"
+  },
+  "BRASS_LANTERN": {
+    "appearance": null,
+    "name": "黄铜灯笼"
+  },
+  "BROADSWORD": {
+    "appearance": null,
+    "name": "阔剑"
+  },
+  "BRONZE_PLATE_MAIL": {
+    "appearance": null,
+    "name": "黄铜板甲"
+  },
+  "BUGLE": {
+    "appearance": null,
+    "name": "军号"
+  },
+  "BULLWHIP": {
+    "appearance": null,
+    "name": "牛鞭"
+  },
+  "CANDELABRUM_OF_INVOCATION": {
+    "appearance": "烛台",
+    "name": "祈祷烛台"
+  },
+  "CANDY_BAR": {
+    "appearance": null,
+    "name": "条形糖果"
+  },
+  "CAN_OF_GREASE": {
+    "appearance": null,
+    "name": "涂油罐"
+  },
+  "CARROT": {
+    "appearance": null,
+    "name": "胡萝卜"
+  },
+  "CHAIN_MAIL": {
+    "appearance": null,
+    "name": "锁子甲"
+  },
+  "CHEST": {
+    "appearance": null,
+    "name": "箱子"
+  },
+  "CHRYSOBERYL": {
+    "appearance": "黄色的",
+    "name": "金绿玉"
+  },
+  "CITRINE": {
+    "appearance": "黄色的",
+    "name": "黄水晶"
+  },
+  "CLOAK_OF_DISPLACEMENT": {
+    "appearance": null,
+    "name": "幻影斗篷"
+  },
+  "CLOAK_OF_INVISIBILITY": {
+    "appearance": null,
+    "name": "隐身斗篷"
+  },
+  "CLOAK_OF_MAGIC_RESISTANCE": {
+    "appearance": null,
+    "name": "魔法抗性斗篷"
+  },
+  "CLOAK_OF_PROTECTION": {
+    "appearance": null,
+    "name": "保护斗篷"
+  },
+  "CLOVE_OF_GARLIC": {
+    "appearance": null,
+    "name": "大蒜"
+  },
+  "CLUB": {
+    "appearance": null,
+    "name": "棍棒"
+  },
+  "CORNUTHAUM": {
+    "appearance": "圆锥形帽",
+    "name": "巫师帽"
+  },
+  "CRAM_RATION": {
+    "appearance": null,
+    "name": "压缩口粮"
+  },
+  "CREAM_PIE": {
+    "appearance": null,
+    "name": "奶油派"
+  },
+  "CREDIT_CARD": {
+    "appearance": null,
+    "name": "信用卡"
+  },
+  "CROSSBOW": {
+    "appearance": null,
+    "name": "弩"
+  },
+  "CROSSBOW_BOLT": {
+    "appearance": null,
+    "name": "弩箭"
+  },
+  "CRYSKNIFE": {
+    "appearance": null,
+    "name": "迅捷小刀"
+  },
+  "CRYSTAL_BALL": {
+    "appearance": "玻璃球",
+    "name": "水晶球"
+  },
+  "CRYSTAL_PLATE_MAIL": {
+    "appearance": null,
+    "name": "水晶板甲"
+  },
+  "C_RATION": {
+    "appearance": null,
+    "name": "C-口粮"
+  },
+  "DAGGER": {
+    "appearance": null,
+    "name": "匕首"
+  },
+  "DART": {
+    "appearance": null,
+    "name": "飞镖"
+  },
+  "DENTED_POT": {
+    "appearance": null,
+    "name": "瘪锅"
+  },
+  "DIAMOND": {
+    "appearance": "白色的",
+    "name": "钻石"
+  },
+  "DILITHIUM_CRYSTAL": {
+    "appearance": "白色的",
+    "name": "双锂水晶"
+  },
+  "DRUM_OF_EARTHQUAKE": {
+    "appearance": "鼓",
+    "name": "地震鼓"
+  },
+  "DUNCE_CAP": {
+    "appearance": "圆锥形帽",
+    "name": "愚人帽"
+  },
+  "DWARVISH_CLOAK": {
+    "appearance": "带帽斗篷",
+    "name": "矮人斗篷"
+  },
+  "DWARVISH_IRON_HELM": {
+    "appearance": "安全帽",
+    "name": "矮人铁头盔"
+  },
+  "DWARVISH_MATTOCK": {
+    "appearance": "扁镐",
+    "name": "矮人镐"
+  },
+  "DWARVISH_MITHRIL_COAT": {
+    "appearance": null,
+    "name": "矮人秘银胶衣"
+  },
+  "DWARVISH_ROUNDSHIELD": {
+    "appearance": "大圆盾",
+    "name": "矮人圆盾"
+  },
+  "DWARVISH_SHORT_SWORD": {
+    "appearance": "宽阔短剑",
+    "name": "矮人短剑"
+  },
+  "DWARVISH_SPEAR": {
+    "appearance": "结实矛",
+    "name": "矮人矛"
+  },
+  "EGG": {
+    "appearance": null,
+    "name": "蛋"
+  },
+  "ELVEN_ARROW": {
+    "appearance": "符文箭",
+    "name": "精灵箭"
+  },
+  "ELVEN_BOOTS": {
+    "appearance": null,
+    "name": "精灵靴"
+  },
+  "ELVEN_BOW": {
+    "appearance": "符文弓",
+    "name": "精灵弓"
+  },
+  "ELVEN_BROADSWORD": {
+    "appearance": "符文阔剑",
+    "name": "精灵阔剑"
+  },
+  "ELVEN_CLOAK": {
+    "appearance": "褪色的斗篷",
+    "name": "精灵斗篷"
+  },
+  "ELVEN_DAGGER": {
+    "appearance": "符文匕首",
+    "name": "精灵匕首"
+  },
+  "ELVEN_LEATHER_HELM": {
+    "appearance": "皮帽",
+    "name": "精灵皮帽"
+  },
+  "ELVEN_MITHRIL_COAT": {
+    "appearance": null,
+    "name": "精灵秘银胶衣"
+  },
+  "ELVEN_SHIELD": {
+    "appearance": "蓝绿盾",
+    "name": "精灵盾"
+  },
+  "ELVEN_SHORT_SWORD": {
+    "appearance": "符文短剑",
+    "name": "精灵短剑"
+  },
+  "ELVEN_SPEAR": {
+    "appearance": "符文矛",
+    "name": "精灵矛"
+  },
+  "EMERALD": {
+    "appearance": "绿色的",
+    "name": "祖母绿"
+  },
+  "ENORMOUS_MEATBALL": {
+    "appearance": null,
+    "name": "大肉"
+  },
+  "EUCALYPTUS_LEAF": {
+    "appearance": null,
+    "name": "桉叶"
+  },
+  "EXPENSIVE_CAMERA": {
+    "appearance": null,
+    "name": "高档相机"
+  },
+  "FAKE_AMULET_OF_YENDOR": {
+    "appearance": "岩德护身符",
+    "name": "岩德护身符的廉价塑料仿制品"
+  },
+  "FAUCHARD": {
+    "appearance": "长柄镰刀",
+    "name": "斩矛"
+  },
+  "FEDORA": {
+    "appearance": null,
+    "name": "软呢帽"
+  },
+  "FIGURINE": {
+    "appearance": null,
+    "name": "小雕像"
+  },
+  "FIRE_HORN": {
+    "appearance": "号角",
+    "name": "火焰号角"
+  },
+  "FLAIL": {
+    "appearance": null,
+    "name": "连枷"
+  },
+  "FLINT": {
+    "appearance": "灰色的",
+    "name": "打火石"
+  },
+  "FLUORITE": {
+    "appearance": "紫色的",
+    "name": "萤石"
+  },
+  "FOOD_RATION": {
+    "appearance": null,
+    "name": "口粮"
+  },
+  "FORTUNE_COOKIE": {
+    "appearance": null,
+    "name": "幸运饼干"
+  },
+  "FROST_HORN": {
+    "appearance": "号角",
+    "name": "冰霜号角"
+  },
+  "FUMBLE_BOOTS": {
+    "appearance": null,
+    "name": "笨拙靴"
+  },
+  "GARNET": {
+    "appearance": "红色的",
+    "name": "石榴石"
+  },
+  "GAUNTLETS_OF_DEXTERITY": {
+    "appearance": null,
+    "name": "敏捷手套"
+  },
+  "GAUNTLETS_OF_FUMBLING": {
+    "appearance": null,
+    "name": "笨拙手套"
+  },
+  "GAUNTLETS_OF_POWER": {
+    "appearance": null,
+    "name": "力量手套"
+  },
+  "GLAIVE": {
+    "appearance": "单刃长柄武器",
+    "name": "剑刃戟"
+  },
+  "GOLD_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "金龙鳞"
+  },
+  "GOLD_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "金龙鳞甲"
+  },
+  "GRAPPLING_HOOK": {
+    "appearance": null,
+    "name": "爪钩"
+  },
+  "GRAY_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "灰龙鳞"
+  },
+  "GRAY_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "灰龙鳞甲"
+  },
+  "GREEN_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "绿龙鳞"
+  },
+  "GREEN_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "绿龙鳞甲"
+  },
+  "GUISARME": {
+    "appearance": "修枝刀",
+    "name": "长勾刀"
+  },
+  "HALBERD": {
+    "appearance": "成角的战斧",
+    "name": "斧枪"
+  },
+  "HAWAIIAN_SHIRT": {
+    "appearance": null,
+    "name": "夏威夷衬衫"
+  },
+  "HELMET": {
+    "appearance": null,
+    "name": "钢盔"
+  },
+  "HELM_OF_BRILLIANCE": {
+    "appearance": "水晶头盔",
+    "name": "卓越头盔"
+  },
+  "HELM_OF_CAUTION": {
+    "appearance": null,
+    "name": "警觉头盔"
+  },
+  "HELM_OF_OPPOSITE_ALIGNMENT": {
+    "appearance": null,
+    "name": "敌对阵营头盔"
+  },
+  "HELM_OF_TELEPATHY": {
+    "appearance": null,
+    "name": "感知头盔"
+  },
+  "HIGH_BOOTS": {
+    "appearance": "长筒靴",
+    "name": "高筒靴"
+  },
+  "HORN_OF_PLENTY": {
+    "appearance": "号角",
+    "name": "丰饶之角"
+  },
+  "ICE_BOX": {
+    "appearance": null,
+    "name": "冰盒子"
+  },
+  "IRON_SHOES": {
+    "appearance": "硬底鞋",
+    "name": "铁鞋"
+  },
+  "JACINTH": {
+    "appearance": "橙色的",
+    "name": "红锆石"
+  },
+  "JADE": {
+    "appearance": "绿色的",
+    "name": "翡翠"
+  },
+  "JASPER": {
+    "appearance": "红色的",
+    "name": "碧玉"
+  },
+  "JAVELIN": {
+    "appearance": "投掷矛",
+    "name": "标枪"
+  },
+  "JET": {
+    "appearance": "黑色的",
+    "name": "黑玉"
+  },
+  "JUMPING_BOOTS": {
+    "appearance": null,
+    "name": "跳跃靴"
+  },
+  "KATANA": {
+    "appearance": "日本刀",
+    "name": "武士刀"
+  },
+  "KELP_FROND": {
+    "appearance": null,
+    "name": "海藻叶子"
+  },
+  "KICKING_BOOTS": {
+    "appearance": null,
+    "name": "踢靴"
+  },
+  "KNIFE": {
+    "appearance": null,
+    "name": "小刀"
+  },
+  "K_RATION": {
+    "appearance": null,
+    "name": "K-口粮"
+  },
+  "LANCE": {
+    "appearance": null,
+    "name": "长戟"
+  },
+  "LAND_MINE": {
+    "appearance": null,
+    "name": "地雷"
+  },
+  "LARGE_BOX": {
+    "appearance": null,
+    "name": "大箱子"
+  },
+  "LARGE_SHIELD": {
+    "appearance": null,
+    "name": "大盾牌"
+  },
+  "LEASH": {
+    "appearance": null,
+    "name": "狗链"
+  },
+  "LEATHER_ARMOR": {
+    "appearance": null,
+    "name": "皮甲"
+  },
+  "LEATHER_CLOAK": {
+    "appearance": null,
+    "name": "皮斗篷"
+  },
+  "LEATHER_DRUM": {
+    "appearance": "鼓",
+    "name": "皮革鼓"
+  },
+  "LEATHER_GLOVES": {
+    "appearance": null,
+    "name": "皮手套"
+  },
+  "LEATHER_JACKET": {
+    "appearance": null,
+    "name": "皮夹克"
+  },
+  "LEMBAS_WAFER": {
+    "appearance": null,
+    "name": "兰巴斯"
+  },
+  "LENSES": {
+    "appearance": null,
+    "name": "眼镜"
+  },
+  "LEVITATION_BOOTS": {
+    "appearance": null,
+    "name": "飘浮靴"
+  },
+  "LOADSTONE": {
+    "appearance": "灰色的",
+    "name": "负重石"
+  },
+  "LOCK_PICK": {
+    "appearance": null,
+    "name": "开锁器"
+  },
+  "LONG_SWORD": {
+    "appearance": null,
+    "name": "长剑"
+  },
+  "LOW_BOOTS": {
+    "appearance": "步行鞋",
+    "name": "低跟鞋"
+  },
+  "LUCERN_HAMMER": {
+    "appearance": "分叉长柄武器",
+    "name": "苜蓿锤"
+  },
+  "LUCKSTONE": {
+    "appearance": "灰色的",
+    "name": "幸运石"
+  },
+  "LUMP_OF_ROYAL_JELLY": {
+    "appearance": null,
+    "name": "蜂王浆"
+  },
+  "MACE": {
+    "appearance": null,
+    "name": "钉头锤"
+  },
+  "MAGIC_FLUTE": {
+    "appearance": "长笛",
+    "name": "魔笛"
+  },
+  "MAGIC_HARP": {
+    "appearance": "竖琴",
+    "name": "魔幻竖琴"
+  },
+  "MAGIC_LAMP": {
+    "appearance": "灯",
+    "name": "神灯"
+  },
+  "MAGIC_MARKER": {
+    "appearance": null,
+    "name": "魔笔"
+  },
+  "MAGIC_WHISTLE": {
+    "appearance": "口哨",
+    "name": "魔法口哨"
+  },
+  "MEATBALL": {
+    "appearance": null,
+    "name": "肉丸"
+  },
+  "MEAT_RING": {
+    "appearance": null,
+    "name": "肉环"
+  },
+  "MEAT_STICK": {
+    "appearance": null,
+    "name": "肉棍"
+  },
+  "MELON": {
+    "appearance": null,
+    "name": "甜瓜"
+  },
+  "MIRROR": {
+    "appearance": "镜子",
+    "name": "反光镜"
+  },
+  "MORNING_STAR": {
+    "appearance": null,
+    "name": "流星锤"
+  },
+  "MUMMY_WRAPPING": {
+    "appearance": null,
+    "name": "木乃伊绷带"
+  },
+  "OBSIDIAN": {
+    "appearance": "黑色的",
+    "name": "黑曜石"
+  },
+  "OILSKIN_CLOAK": {
+    "appearance": "湿滑的斗篷",
+    "name": "油布斗篷"
+  },
+  "OILSKIN_SACK": {
+    "appearance": "袋子",
+    "name": "防水袋"
+  },
+  "OIL_LAMP": {
+    "appearance": "灯",
+    "name": "油灯"
+  },
+  "OPAL": {
+    "appearance": "白色的",
+    "name": "蛋白石"
+  },
+  "ORANGE": {
+    "appearance": null,
+    "name": "橙子"
+  },
+  "ORANGE_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "橙龙鳞"
+  },
+  "ORANGE_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "橙龙鳞甲"
+  },
+  "ORCISH_ARROW": {
+    "appearance": "粗糙箭",
+    "name": "兽人箭"
+  },
+  "ORCISH_BOW": {
+    "appearance": "粗糙弓",
+    "name": "兽人弓"
+  },
+  "ORCISH_CHAIN_MAIL": {
+    "appearance": "粗糙锁子甲",
+    "name": "兽人锁子甲"
+  },
+  "ORCISH_CLOAK": {
+    "appearance": "粗糙的小斗蓬",
+    "name": "兽人斗篷"
+  },
+  "ORCISH_DAGGER": {
+    "appearance": "粗糙匕首",
+    "name": "兽人匕首"
+  },
+  "ORCISH_HELM": {
+    "appearance": "铁骷髅帽",
+    "name": "兽人头盔"
+  },
+  "ORCISH_RING_MAIL": {
+    "appearance": "粗糙锁环甲",
+    "name": "兽人锁环甲"
+  },
+  "ORCISH_SHIELD": {
+    "appearance": "红眼盾",
+    "name": "兽人盾"
+  },
+  "ORCISH_SHORT_SWORD": {
+    "appearance": "粗糙短剑",
+    "name": "兽人短剑"
+  },
+  "ORCISH_SPEAR": {
+    "appearance": "粗糙矛",
+    "name": "兽人矛"
+  },
+  "PANCAKE": {
+    "appearance": null,
+    "name": "煎饼"
+  },
+  "PARTISAN": {
+    "appearance": "粗俗长柄武器",
+    "name": "戟"
+  },
+  "PEAR": {
+    "appearance": null,
+    "name": "梨"
+  },
+  "PICK_AXE": {
+    "appearance": null,
+    "name": "镐"
+  },
+  "PLATE_MAIL": {
+    "appearance": null,
+    "name": "板甲"
+  },
+  "POT_ACID": {
+    "appearance": null,
+    "name": "酸"
+  },
+  "POT_BLINDNESS": {
+    "appearance": null,
+    "name": "失明"
+  },
+  "POT_BOOZE": {
+    "appearance": null,
+    "name": "酒"
+  },
+  "POT_CONFUSION": {
+    "appearance": null,
+    "name": "混乱"
+  },
+  "POT_ENLIGHTENMENT": {
+    "appearance": null,
+    "name": "启蒙"
+  },
+  "POT_EXTRA_HEALING": {
+    "appearance": null,
+    "name": "强力治愈"
+  },
+  "POT_FRUIT_JUICE": {
+    "appearance": null,
+    "name": "果汁"
+  },
+  "POT_FULL_HEALING": {
+    "appearance": null,
+    "name": "完全治愈"
+  },
+  "POT_GAIN_ABILITY": {
+    "appearance": null,
+    "name": "增强能力"
+  },
+  "POT_GAIN_ENERGY": {
+    "appearance": null,
+    "name": "获得能量"
+  },
+  "POT_GAIN_LEVEL": {
+    "appearance": null,
+    "name": "升级"
+  },
+  "POT_HALLUCINATION": {
+    "appearance": null,
+    "name": "幻觉"
+  },
+  "POT_HEALING": {
+    "appearance": null,
+    "name": "治愈"
+  },
+  "POT_INVISIBILITY": {
+    "appearance": null,
+    "name": "隐身"
+  },
+  "POT_LEVITATION": {
+    "appearance": null,
+    "name": "飘浮"
+  },
+  "POT_MONSTER_DETECTION": {
+    "appearance": null,
+    "name": "怪物探测"
+  },
+  "POT_OBJECT_DETECTION": {
+    "appearance": null,
+    "name": "物品探测"
+  },
+  "POT_OIL": {
+    "appearance": null,
+    "name": "油"
+  },
+  "POT_PARALYSIS": {
+    "appearance": null,
+    "name": "麻痹"
+  },
+  "POT_POLYMORPH": {
+    "appearance": null,
+    "name": "变形"
+  },
+  "POT_RESTORE_ABILITY": {
+    "appearance": null,
+    "name": "恢复能力"
+  },
+  "POT_SEE_INVISIBLE": {
+    "appearance": null,
+    "name": "看见隐形"
+  },
+  "POT_SICKNESS": {
+    "appearance": null,
+    "name": "疾病"
+  },
+  "POT_SLEEPING": {
+    "appearance": null,
+    "name": "沉睡"
+  },
+  "POT_SPEED": {
+    "appearance": null,
+    "name": "加速"
+  },
+  "POT_WATER": {
+    "appearance": "清澈的",
+    "name": "水"
+  },
+  "QUARTERSTAFF": {
+    "appearance": "棒子",
+    "name": "铁头木棒"
+  },
+  "RANSEUR": {
+    "appearance": "大长柄武器",
+    "name": "三叉戟"
+  },
+  "RED_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "红龙鳞"
+  },
+  "RED_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "红龙鳞甲"
+  },
+  "RING_MAIL": {
+    "appearance": null,
+    "name": "锁环甲"
+  },
+  "RIN_ADORNMENT": {
+    "appearance": null,
+    "name": "装饰品"
+  },
+  "RIN_AGGRAVATE_MONSTER": {
+    "appearance": null,
+    "name": "激怒怪物"
+  },
+  "RIN_COLD_RESISTANCE": {
+    "appearance": null,
+    "name": "寒抗"
+  },
+  "RIN_CONFLICT": {
+    "appearance": null,
+    "name": "冲突"
+  },
+  "RIN_FIRE_RESISTANCE": {
+    "appearance": null,
+    "name": "火抗"
+  },
+  "RIN_FREE_ACTION": {
+    "appearance": null,
+    "name": "自由行动"
+  },
+  "RIN_GAIN_CONSTITUTION": {
+    "appearance": null,
+    "name": "增加体质"
+  },
+  "RIN_GAIN_STRENGTH": {
+    "appearance": null,
+    "name": "增加力量"
+  },
+  "RIN_HUNGER": {
+    "appearance": null,
+    "name": "饥饿"
+  },
+  "RIN_INCREASE_ACCURACY": {
+    "appearance": null,
+    "name": "增加精确"
+  },
+  "RIN_INCREASE_DAMAGE": {
+    "appearance": null,
+    "name": "增加伤害"
+  },
+  "RIN_INVISIBILITY": {
+    "appearance": null,
+    "name": "隐身"
+  },
+  "RIN_LEVITATION": {
+    "appearance": null,
+    "name": "飘浮"
+  },
+  "RIN_POISON_RESISTANCE": {
+    "appearance": null,
+    "name": "毒抗"
+  },
+  "RIN_POLYMORPH": {
+    "appearance": null,
+    "name": "变形"
+  },
+  "RIN_POLYMORPH_CONTROL": {
+    "appearance": null,
+    "name": "变形控制"
+  },
+  "RIN_PROTECTION": {
+    "appearance": null,
+    "name": "保护"
+  },
+  "RIN_PROTECTION_FROM_SHAPE_CHAN": {
+    "appearance": null,
+    "name": "怪物现形"
+  },
+  "RIN_REGENERATION": {
+    "appearance": null,
+    "name": "再生"
+  },
+  "RIN_SEARCHING": {
+    "appearance": null,
+    "name": "搜索"
+  },
+  "RIN_SEE_INVISIBLE": {
+    "appearance": null,
+    "name": "看见隐形"
+  },
+  "RIN_SHOCK_RESISTANCE": {
+    "appearance": null,
+    "name": "电抗"
+  },
+  "RIN_SLOW_DIGESTION": {
+    "appearance": null,
+    "name": "慢消化"
+  },
+  "RIN_STEALTH": {
+    "appearance": null,
+    "name": "潜行"
+  },
+  "RIN_SUSTAIN_ABILITY": {
+    "appearance": null,
+    "name": "维持能力"
+  },
+  "RIN_TELEPORTATION": {
+    "appearance": null,
+    "name": "传送"
+  },
+  "RIN_TELEPORT_CONTROL": {
+    "appearance": null,
+    "name": "传送控制"
+  },
+  "RIN_WARNING": {
+    "appearance": null,
+    "name": "警报"
+  },
+  "ROBE": {
+    "appearance": null,
+    "name": "长袍"
+  },
+  "ROCK": {
+    "appearance": null,
+    "name": "岩石"
+  },
+  "RUBBER_HOSE": {
+    "appearance": null,
+    "name": "橡胶管"
+  },
+  "RUBY": {
+    "appearance": "红色的",
+    "name": "红宝石"
+  },
+  "RUNESWORD": {
+    "appearance": "符文阔剑",
+    "name": "符文剑"
+  },
+  "SACK": {
+    "appearance": "袋子",
+    "name": "布袋"
+  },
+  "SADDLE": {
+    "appearance": null,
+    "name": "鞍"
+  },
+  "SAPPHIRE": {
+    "appearance": "蓝色的",
+    "name": "蓝宝石"
+  },
+  "SCALE_MAIL": {
+    "appearance": null,
+    "name": "鳞甲"
+  },
+  "SCALPEL": {
+    "appearance": null,
+    "name": "手术刀"
+  },
+  "SCIMITAR": {
+    "appearance": "弯刀",
+    "name": "短弯刀"
+  },
+  "SCR_AMNESIA": {
+    "appearance": null,
+    "name": "失忆"
+  },
+  "SCR_BLANK_PAPER": {
+    "appearance": "无标签的",
+    "name": "空白"
+  },
+  "SCR_CHARGING": {
+    "appearance": null,
+    "name": "充能"
+  },
+  "SCR_CONFUSE_MONSTER": {
+    "appearance": null,
+    "name": "混乱怪物"
+  },
+  "SCR_CREATE_MONSTER": {
+    "appearance": null,
+    "name": "制造怪物"
+  },
+  "SCR_DESTROY_ARMOR": {
+    "appearance": null,
+    "name": "防具毁坏"
+  },
+  "SCR_EARTH": {
+    "appearance": null,
+    "name": "大地"
+  },
+  "SCR_ENCHANT_ARMOR": {
+    "appearance": null,
+    "name": "防具附魔"
+  },
+  "SCR_ENCHANT_WEAPON": {
+    "appearance": null,
+    "name": "武器附魔"
+  },
+  "SCR_FIRE": {
+    "appearance": null,
+    "name": "火"
+  },
+  "SCR_FOOD_DETECTION": {
+    "appearance": null,
+    "name": "食物探测"
+  },
+  "SCR_GENOCIDE": {
+    "appearance": null,
+    "name": "灭绝"
+  },
+  "SCR_GOLD_DETECTION": {
+    "appearance": null,
+    "name": "金钱探测"
+  },
+  "SCR_IDENTIFY": {
+    "appearance": null,
+    "name": "鉴定"
+  },
+  "SCR_LIGHT": {
+    "appearance": null,
+    "name": "光亮"
+  },
+  "SCR_MAGIC_MAPPING": {
+    "appearance": null,
+    "name": "魔法地图"
+  },
+  "SCR_MAIL": {
+    "appearance": "有邮戳的",
+    "name": "邮件"
+  },
+  "SCR_PUNISHMENT": {
+    "appearance": null,
+    "name": "惩罚"
+  },
+  "SCR_REMOVE_CURSE": {
+    "appearance": null,
+    "name": "解除诅咒"
+  },
+  "SCR_SCARE_MONSTER": {
+    "appearance": null,
+    "name": "恐吓怪物"
+  },
+  "SCR_STINKING_CLOUD": {
+    "appearance": null,
+    "name": "臭云"
+  },
+  "SCR_TAMING": {
+    "appearance": null,
+    "name": "驯化"
+  },
+  "SCR_TELEPORTATION": {
+    "appearance": null,
+    "name": "传送"
+  },
+  "SHIELD_OF_DRAIN_RESISTANCE": {
+    "appearance": "木制盾牌",
+    "name": "抗等级吸收之盾"
+  },
+  "SHIELD_OF_REFLECTION": {
+    "appearance": "抛光银盾",
+    "name": "反射之盾"
+  },
+  "SHIELD_OF_SHOCK_RESISTANCE": {
+    "appearance": "木制盾牌",
+    "name": "抗电击之盾"
+  },
+  "SHORT_SWORD": {
+    "appearance": null,
+    "name": "短剑"
+  },
+  "SHURIKEN": {
+    "appearance": "投掷镖",
+    "name": "手里剑"
+  },
+  "SILVER_ARROW": {
+    "appearance": null,
+    "name": "银箭"
+  },
+  "SILVER_DAGGER": {
+    "appearance": null,
+    "name": "银匕首"
+  },
+  "SILVER_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "银龙鳞"
+  },
+  "SILVER_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "银龙鳞甲"
+  },
+  "SILVER_MACE": {
+    "appearance": null,
+    "name": "银钉头锤"
+  },
+  "SILVER_SABER": {
+    "appearance": null,
+    "name": "银剑"
+  },
+  "SILVER_SPEAR": {
+    "appearance": null,
+    "name": "银矛"
+  },
+  "SKELETON_KEY": {
+    "appearance": "钥匙",
+    "name": "万能钥匙"
+  },
+  "SLIME_MOLD": {
+    "appearance": null,
+    "name": "黏菌"
+  },
+  "SLING": {
+    "appearance": null,
+    "name": "投石器"
+  },
+  "SMALL_SHIELD": {
+    "appearance": "木制盾牌",
+    "name": "小盾牌"
+  },
+  "SPEAR": {
+    "appearance": null,
+    "name": "矛"
+  },
+  "SPEED_BOOTS": {
+    "appearance": null,
+    "name": "速度靴"
+  },
+  "SPETUM": {
+    "appearance": "长柄叉",
+    "name": "大战戟"
+  },
+  "SPE_BLANK_PAPER": {
+    "appearance": "空白",
+    "name": "白纸"
+  },
+  "SPE_BOOK_OF_THE_DEAD": {
+    "appearance": "莎草纸",
+    "name": "死亡之书"
+  },
+  "SPE_CANCELLATION": {
+    "appearance": null,
+    "name": "消除"
+  },
+  "SPE_CAUSE_FEAR": {
+    "appearance": null,
+    "name": "造成恐惧"
+  },
+  "SPE_CHAIN_LIGHTNING": {
+    "appearance": null,
+    "name": "连锁闪电"
+  },
+  "SPE_CHARM_MONSTER": {
+    "appearance": null,
+    "name": "魅惑怪物"
+  },
+  "SPE_CLAIRVOYANCE": {
+    "appearance": null,
+    "name": "千里眼"
+  },
+  "SPE_CONE_OF_COLD": {
+    "appearance": null,
+    "name": "冰锥"
+  },
+  "SPE_CONFUSE_MONSTER": {
+    "appearance": null,
+    "name": "混乱怪物"
+  },
+  "SPE_CREATE_FAMILIAR": {
+    "appearance": null,
+    "name": "生成宠物"
+  },
+  "SPE_CREATE_MONSTER": {
+    "appearance": null,
+    "name": "制造怪物"
+  },
+  "SPE_CURE_BLINDNESS": {
+    "appearance": null,
+    "name": "治疗失明"
+  },
+  "SPE_CURE_SICKNESS": {
+    "appearance": null,
+    "name": "治疗疾病"
+  },
+  "SPE_DETECT_FOOD": {
+    "appearance": null,
+    "name": "探测食物"
+  },
+  "SPE_DETECT_MONSTERS": {
+    "appearance": null,
+    "name": "探测怪物"
+  },
+  "SPE_DETECT_TREASURE": {
+    "appearance": null,
+    "name": "探测宝藏"
+  },
+  "SPE_DETECT_UNSEEN": {
+    "appearance": null,
+    "name": "探测隐形"
+  },
+  "SPE_DIG": {
+    "appearance": null,
+    "name": "挖掘"
+  },
+  "SPE_DRAIN_LIFE": {
+    "appearance": null,
+    "name": "吸血"
+  },
+  "SPE_EXTRA_HEALING": {
+    "appearance": null,
+    "name": "强力治愈"
+  },
+  "SPE_FINGER_OF_DEATH": {
+    "appearance": null,
+    "name": "死亡之指"
+  },
+  "SPE_FIREBALL": {
+    "appearance": null,
+    "name": "火球"
+  },
+  "SPE_FORCE_BOLT": {
+    "appearance": null,
+    "name": "力冲击"
+  },
+  "SPE_HASTE_SELF": {
+    "appearance": null,
+    "name": "自我加速"
+  },
+  "SPE_HEALING": {
+    "appearance": null,
+    "name": "治愈"
+  },
+  "SPE_IDENTIFY": {
+    "appearance": null,
+    "name": "鉴定"
+  },
+  "SPE_INVISIBILITY": {
+    "appearance": null,
+    "name": "隐身"
+  },
+  "SPE_JUMPING": {
+    "appearance": null,
+    "name": "跳跃"
+  },
+  "SPE_KNOCK": {
+    "appearance": null,
+    "name": "敲击"
+  },
+  "SPE_LEVITATION": {
+    "appearance": null,
+    "name": "飘浮"
+  },
+  "SPE_LIGHT": {
+    "appearance": null,
+    "name": "光亮"
+  },
+  "SPE_MAGIC_MAPPING": {
+    "appearance": null,
+    "name": "魔法地图"
+  },
+  "SPE_MAGIC_MISSILE": {
+    "appearance": null,
+    "name": "魔法飞弹"
+  },
+  "SPE_NOVEL": {
+    "appearance": "平装本",
+    "name": "小说"
+  },
+  "SPE_POLYMORPH": {
+    "appearance": null,
+    "name": "变形"
+  },
+  "SPE_PROTECTION": {
+    "appearance": null,
+    "name": "保护"
+  },
+  "SPE_REMOVE_CURSE": {
+    "appearance": null,
+    "name": "解除诅咒"
+  },
+  "SPE_RESTORE_ABILITY": {
+    "appearance": null,
+    "name": "恢复能力"
+  },
+  "SPE_SLEEP": {
+    "appearance": null,
+    "name": "沉睡"
+  },
+  "SPE_SLOW_MONSTER": {
+    "appearance": null,
+    "name": "减慢怪物"
+  },
+  "SPE_STONE_TO_FLESH": {
+    "appearance": null,
+    "name": "点石成肉"
+  },
+  "SPE_TELEPORT_AWAY": {
+    "appearance": null,
+    "name": "传送"
+  },
+  "SPE_TURN_UNDEAD": {
+    "appearance": null,
+    "name": "超度"
+  },
+  "SPE_WIZARD_LOCK": {
+    "appearance": null,
+    "name": "巫师锁"
+  },
+  "SPLINT_MAIL": {
+    "appearance": null,
+    "name": "板条甲"
+  },
+  "SPRIG_OF_WOLFSBANE": {
+    "appearance": null,
+    "name": "附子草"
+  },
+  "STETHOSCOPE": {
+    "appearance": null,
+    "name": "听诊器"
+  },
+  "STILETTO": {
+    "appearance": null,
+    "name": "小剑"
+  },
+  "STUDDED_LEATHER_ARMOR": {
+    "appearance": null,
+    "name": "嵌皮甲"
+  },
+  "TALLOW_CANDLE": {
+    "appearance": "蜡烛",
+    "name": "牛油烛"
+  },
+  "TIN": {
+    "appearance": null,
+    "name": "罐头"
+  },
+  "TINNING_KIT": {
+    "appearance": null,
+    "name": "装罐器"
+  },
+  "TIN_OPENER": {
+    "appearance": null,
+    "name": "开罐器"
+  },
+  "TIN_WHISTLE": {
+    "appearance": "口哨",
+    "name": "六孔哨"
+  },
+  "TOOLED_HORN": {
+    "appearance": "号角",
+    "name": "加工号角"
+  },
+  "TOPAZ": {
+    "appearance": "杏色的",
+    "name": "黄宝石"
+  },
+  "TOUCHSTONE": {
+    "appearance": "灰色的",
+    "name": "试金石"
+  },
+  "TOWEL": {
+    "appearance": null,
+    "name": "毛巾"
+  },
+  "TRIDENT": {
+    "appearance": null,
+    "name": "三叉矛"
+  },
+  "TRIPE_RATION": {
+    "appearance": null,
+    "name": "牛肚"
+  },
+  "TSURUGI": {
+    "appearance": "武士长剑",
+    "name": "武士剑"
+  },
+  "TURQUOISE": {
+    "appearance": "绿色的",
+    "name": "绿松石"
+  },
+  "TWO_HANDED_SWORD": {
+    "appearance": null,
+    "name": "双手剑"
+  },
+  "T_SHIRT": {
+    "appearance": null,
+    "name": "T恤衫"
+  },
+  "UNICORN_HORN": {
+    "appearance": null,
+    "name": "独角兽的角"
+  },
+  "URUK_HAI_SHIELD": {
+    "appearance": "白色手盾",
+    "name": "强兽人盾"
+  },
+  "VOULGE": {
+    "appearance": "长柄切肉刀",
+    "name": "长斧"
+  },
+  "WAN_CANCELLATION": {
+    "appearance": null,
+    "name": "消除"
+  },
+  "WAN_COLD": {
+    "appearance": null,
+    "name": "寒冰"
+  },
+  "WAN_CREATE_MONSTER": {
+    "appearance": null,
+    "name": "制造怪物"
+  },
+  "WAN_DEATH": {
+    "appearance": null,
+    "name": "死亡"
+  },
+  "WAN_DIGGING": {
+    "appearance": null,
+    "name": "挖掘"
+  },
+  "WAN_ENLIGHTENMENT": {
+    "appearance": null,
+    "name": "启蒙"
+  },
+  "WAN_FIRE": {
+    "appearance": null,
+    "name": "火焰"
+  },
+  "WAN_LIGHT": {
+    "appearance": null,
+    "name": "光亮"
+  },
+  "WAN_LIGHTNING": {
+    "appearance": null,
+    "name": "闪电"
+  },
+  "WAN_LOCKING": {
+    "appearance": null,
+    "name": "上锁"
+  },
+  "WAN_MAGIC_MISSILE": {
+    "appearance": null,
+    "name": "魔法飞弹"
+  },
+  "WAN_MAKE_INVISIBLE": {
+    "appearance": null,
+    "name": "隐身"
+  },
+  "WAN_NOTHING": {
+    "appearance": null,
+    "name": "无"
+  },
+  "WAN_OPENING": {
+    "appearance": null,
+    "name": "解锁"
+  },
+  "WAN_POLYMORPH": {
+    "appearance": null,
+    "name": "变形"
+  },
+  "WAN_PROBING": {
+    "appearance": null,
+    "name": "侦查"
+  },
+  "WAN_SECRET_DOOR_DETECTION": {
+    "appearance": null,
+    "name": "暗门探测"
+  },
+  "WAN_SLEEP": {
+    "appearance": null,
+    "name": "沉睡"
+  },
+  "WAN_SLOW_MONSTER": {
+    "appearance": null,
+    "name": "减慢怪物"
+  },
+  "WAN_SPEED_MONSTER": {
+    "appearance": null,
+    "name": "加速怪物"
+  },
+  "WAN_STASIS": {
+    "appearance": null,
+    "name": "停滞"
+  },
+  "WAN_STRIKING": {
+    "appearance": null,
+    "name": "冲击"
+  },
+  "WAN_TELEPORTATION": {
+    "appearance": null,
+    "name": "传送"
+  },
+  "WAN_UNDEAD_TURNING": {
+    "appearance": null,
+    "name": "超度"
+  },
+  "WAN_WISHING": {
+    "appearance": null,
+    "name": "许愿"
+  },
+  "WAR_HAMMER": {
+    "appearance": null,
+    "name": "战锤"
+  },
+  "WATER_WALKING_BOOTS": {
+    "appearance": null,
+    "name": "水上步靴"
+  },
+  "WAX_CANDLE": {
+    "appearance": "蜡烛",
+    "name": "蜡状蜡烛"
+  },
+  "WHITE_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "白龙鳞"
+  },
+  "WHITE_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "白龙鳞甲"
+  },
+  "WOODEN_FLUTE": {
+    "appearance": "长笛",
+    "name": "木笛"
+  },
+  "WOODEN_HARP": {
+    "appearance": "竖琴",
+    "name": "木竖琴"
+  },
+  "WORM_TOOTH": {
+    "appearance": null,
+    "name": "蠕虫齿"
+  },
+  "WORTHLESS_BLACK_GLASS": {
+    "appearance": "黑色的",
+    "name": "毫无价值的黑色玻璃碎片"
+  },
+  "WORTHLESS_BLUE_GLASS": {
+    "appearance": "蓝色的",
+    "name": "毫无价值的蓝色玻璃碎片"
+  },
+  "WORTHLESS_GREEN_GLASS": {
+    "appearance": "绿色的",
+    "name": "毫无价值的绿色玻璃碎片"
+  },
+  "WORTHLESS_ORANGE_GLASS": {
+    "appearance": "橙色的",
+    "name": "毫无价值的橙色玻璃碎片"
+  },
+  "WORTHLESS_RED_GLASS": {
+    "appearance": "红色的",
+    "name": "毫无价值的红色玻璃碎片"
+  },
+  "WORTHLESS_VIOLET_GLASS": {
+    "appearance": "紫色的",
+    "name": "毫无价值的紫色玻璃碎片"
+  },
+  "WORTHLESS_WHITE_GLASS": {
+    "appearance": "白色的",
+    "name": "毫无价值的白色玻璃碎片"
+  },
+  "WORTHLESS_YELLOWBROWN_GLASS": {
+    "appearance": "杏色的",
+    "name": "毫无价值的杏色玻璃碎片"
+  },
+  "WORTHLESS_YELLOW_GLASS": {
+    "appearance": "黄色的",
+    "name": "毫无价值的黄色玻璃碎片"
+  },
+  "YA": {
+    "appearance": "竹箭",
+    "name": "矢"
+  },
+  "YELLOW_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "黄龙鳞"
+  },
+  "YELLOW_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "黄龙鳞甲"
+  },
+  "YUMI": {
+    "appearance": "长弓",
+    "name": "和弓"
+  }
+}

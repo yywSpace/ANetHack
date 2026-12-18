@@ -1,14 +1,14 @@
 [
   {
-    "name": "arrow",
-    "appearance": null,
+    "id": "ARROW",
     "class": "weapon",
     "symbol": ")",
     "probability": 55,
     "weight": 1,
     "price": 2,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "merge",
@@ -27,15 +27,15 @@
     }
   },
   {
-    "name": "elven arrow",
-    "appearance": "runed arrow",
+    "id": "ELVEN_ARROW",
     "class": "weapon",
     "symbol": ")",
     "probability": 20,
     "weight": 1,
     "price": 2,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "merge",
       "usesKnown",
@@ -53,15 +53,15 @@
     }
   },
   {
-    "name": "orcish arrow",
-    "appearance": "crude arrow",
+    "id": "ORCISH_ARROW",
     "class": "weapon",
     "symbol": ")",
     "probability": 20,
     "weight": 1,
     "price": 2,
     "material": "iron",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "merge",
       "usesKnown",
@@ -79,15 +79,15 @@
     }
   },
   {
-    "name": "silver arrow",
-    "appearance": null,
+    "id": "SILVER_ARROW",
     "class": "weapon",
     "symbol": ")",
     "probability": 12,
     "weight": 1,
     "price": 5,
     "material": "silver",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "nameKnown",
       "merge",
@@ -106,15 +106,15 @@
     }
   },
   {
-    "name": "ya",
-    "appearance": "bamboo arrow",
+    "id": "YA",
     "class": "weapon",
     "symbol": ")",
     "probability": 15,
     "weight": 1,
     "price": 4,
     "material": "metal",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "merge",
       "usesKnown",
@@ -132,15 +132,15 @@
     }
   },
   {
-    "name": "crossbow bolt",
-    "appearance": null,
+    "id": "CROSSBOW_BOLT",
     "class": "weapon",
     "symbol": ")",
     "probability": 55,
     "weight": 1,
     "price": 2,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "merge",
@@ -159,15 +159,15 @@
     }
   },
   {
-    "name": "dart",
-    "appearance": null,
+    "id": "DART",
     "class": "weapon",
     "symbol": ")",
     "probability": 60,
     "weight": 1,
     "price": 2,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "merge",
@@ -186,15 +186,15 @@
     }
   },
   {
-    "name": "shuriken",
-    "appearance": "throwing star",
+    "id": "SHURIKEN",
     "class": "weapon",
     "symbol": ")",
     "probability": 35,
     "weight": 1,
     "price": 5,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "merge",
       "usesKnown",
@@ -212,15 +212,15 @@
     }
   },
   {
-    "name": "boomerang",
-    "appearance": null,
+    "id": "BOOMERANG",
     "class": "weapon",
     "symbol": ")",
     "probability": 15,
     "weight": 5,
     "price": 20,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "merge",
@@ -239,15 +239,15 @@
     }
   },
   {
-    "name": "spear",
-    "appearance": null,
+    "id": "SPEAR",
     "class": "weapon",
     "symbol": ")",
     "probability": 50,
     "weight": 30,
     "price": 3,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "merge",
@@ -266,15 +266,15 @@
     }
   },
   {
-    "name": "elven spear",
-    "appearance": "runed spear",
+    "id": "ELVEN_SPEAR",
     "class": "weapon",
     "symbol": ")",
     "probability": 10,
     "weight": 30,
     "price": 3,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "merge",
       "usesKnown",
@@ -292,15 +292,15 @@
     }
   },
   {
-    "name": "orcish spear",
-    "appearance": "crude spear",
+    "id": "ORCISH_SPEAR",
     "class": "weapon",
     "symbol": ")",
     "probability": 13,
     "weight": 30,
     "price": 3,
     "material": "iron",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "merge",
       "usesKnown",
@@ -318,15 +318,15 @@
     }
   },
   {
-    "name": "dwarvish spear",
-    "appearance": "stout spear",
+    "id": "DWARVISH_SPEAR",
     "class": "weapon",
     "symbol": ")",
     "probability": 12,
     "weight": 35,
     "price": 3,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "merge",
       "usesKnown",
@@ -344,15 +344,15 @@
     }
   },
   {
-    "name": "silver spear",
-    "appearance": null,
+    "id": "SILVER_SPEAR",
     "class": "weapon",
     "symbol": ")",
     "probability": 2,
     "weight": 36,
     "price": 40,
     "material": "silver",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "nameKnown",
       "merge",
@@ -371,15 +371,15 @@
     }
   },
   {
-    "name": "javelin",
-    "appearance": "throwing spear",
+    "id": "JAVELIN",
     "class": "weapon",
     "symbol": ")",
     "probability": 10,
     "weight": 20,
     "price": 3,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "merge",
       "usesKnown",
@@ -397,15 +397,15 @@
     }
   },
   {
-    "name": "trident",
-    "appearance": null,
+    "id": "TRIDENT",
     "class": "weapon",
     "symbol": ")",
     "probability": 8,
     "weight": 25,
     "price": 5,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -423,15 +423,15 @@
     }
   },
   {
-    "name": "dagger",
-    "appearance": null,
+    "id": "DAGGER",
     "class": "weapon",
     "symbol": ")",
     "probability": 30,
     "weight": 10,
     "price": 4,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "merge",
@@ -450,15 +450,15 @@
     }
   },
   {
-    "name": "elven dagger",
-    "appearance": "runed dagger",
+    "id": "ELVEN_DAGGER",
     "class": "weapon",
     "symbol": ")",
     "probability": 10,
     "weight": 10,
     "price": 4,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "merge",
       "usesKnown",
@@ -476,15 +476,15 @@
     }
   },
   {
-    "name": "orcish dagger",
-    "appearance": "crude dagger",
+    "id": "ORCISH_DAGGER",
     "class": "weapon",
     "symbol": ")",
     "probability": 12,
     "weight": 10,
     "price": 4,
     "material": "iron",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "merge",
       "usesKnown",
@@ -502,15 +502,15 @@
     }
   },
   {
-    "name": "silver dagger",
-    "appearance": null,
+    "id": "SILVER_DAGGER",
     "class": "weapon",
     "symbol": ")",
     "probability": 3,
     "weight": 12,
     "price": 40,
     "material": "silver",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "nameKnown",
       "merge",
@@ -529,15 +529,15 @@
     }
   },
   {
-    "name": "athame",
-    "appearance": null,
+    "id": "ATHAME",
     "class": "weapon",
     "symbol": ")",
     "probability": 0,
     "weight": 10,
     "price": 4,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "merge",
@@ -556,15 +556,15 @@
     }
   },
   {
-    "name": "scalpel",
-    "appearance": null,
+    "id": "SCALPEL",
     "class": "weapon",
     "symbol": ")",
     "probability": 0,
     "weight": 5,
     "price": 6,
     "material": "metal",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "merge",
@@ -583,15 +583,15 @@
     }
   },
   {
-    "name": "knife",
-    "appearance": null,
+    "id": "KNIFE",
     "class": "weapon",
     "symbol": ")",
     "probability": 20,
     "weight": 5,
     "price": 4,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "merge",
@@ -610,15 +610,15 @@
     }
   },
   {
-    "name": "stiletto",
-    "appearance": null,
+    "id": "STILETTO",
     "class": "weapon",
     "symbol": ")",
     "probability": 5,
     "weight": 5,
     "price": 4,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "merge",
@@ -637,15 +637,15 @@
     }
   },
   {
-    "name": "worm tooth",
-    "appearance": null,
+    "id": "WORM_TOOTH",
     "class": "weapon",
     "symbol": ")",
     "probability": 0,
     "weight": 20,
     "price": 2,
     "material": "bone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "nameKnown",
       "merge",
@@ -664,15 +664,15 @@
     }
   },
   {
-    "name": "crysknife",
-    "appearance": null,
+    "id": "CRYSKNIFE",
     "class": "weapon",
     "symbol": ")",
     "probability": 0,
     "weight": 20,
     "price": 100,
     "material": "bone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "nameKnown",
       "merge",
@@ -691,15 +691,15 @@
     }
   },
   {
-    "name": "axe",
-    "appearance": null,
+    "id": "AXE",
     "class": "weapon",
     "symbol": ")",
     "probability": 40,
     "weight": 60,
     "price": 8,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -717,15 +717,15 @@
     }
   },
   {
-    "name": "battle-axe",
-    "appearance": "double-headed axe",
+    "id": "BATTLE_AXE",
     "class": "weapon",
     "symbol": ")",
     "probability": 10,
     "weight": 120,
     "price": 40,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -742,15 +742,15 @@
     }
   },
   {
-    "name": "short sword",
-    "appearance": null,
+    "id": "SHORT_SWORD",
     "class": "weapon",
     "symbol": ")",
     "probability": 8,
     "weight": 30,
     "price": 10,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -768,15 +768,15 @@
     }
   },
   {
-    "name": "elven short sword",
-    "appearance": "runed short sword",
+    "id": "ELVEN_SHORT_SWORD",
     "class": "weapon",
     "symbol": ")",
     "probability": 2,
     "weight": 30,
     "price": 10,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "charged"
@@ -793,15 +793,15 @@
     }
   },
   {
-    "name": "orcish short sword",
-    "appearance": "crude short sword",
+    "id": "ORCISH_SHORT_SWORD",
     "class": "weapon",
     "symbol": ")",
     "probability": 3,
     "weight": 30,
     "price": 10,
     "material": "iron",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "usesKnown",
       "charged"
@@ -818,15 +818,15 @@
     }
   },
   {
-    "name": "dwarvish short sword",
-    "appearance": "broad short sword",
+    "id": "DWARVISH_SHORT_SWORD",
     "class": "weapon",
     "symbol": ")",
     "probability": 2,
     "weight": 30,
     "price": 10,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -843,15 +843,15 @@
     }
   },
   {
-    "name": "scimitar",
-    "appearance": "curved sword",
+    "id": "SCIMITAR",
     "class": "weapon",
     "symbol": ")",
     "probability": 15,
     "weight": 40,
     "price": 15,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -868,15 +868,15 @@
     }
   },
   {
-    "name": "silver saber",
-    "appearance": null,
+    "id": "SILVER_SABER",
     "class": "weapon",
     "symbol": ")",
     "probability": 6,
     "weight": 40,
     "price": 75,
     "material": "silver",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -894,15 +894,15 @@
     }
   },
   {
-    "name": "broadsword",
-    "appearance": null,
+    "id": "BROADSWORD",
     "class": "weapon",
     "symbol": ")",
     "probability": 8,
     "weight": 70,
     "price": 10,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -920,15 +920,15 @@
     }
   },
   {
-    "name": "elven broadsword",
-    "appearance": "runed broadsword",
+    "id": "ELVEN_BROADSWORD",
     "class": "weapon",
     "symbol": ")",
     "probability": 4,
     "weight": 70,
     "price": 10,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "charged"
@@ -945,15 +945,15 @@
     }
   },
   {
-    "name": "long sword",
-    "appearance": null,
+    "id": "LONG_SWORD",
     "class": "weapon",
     "symbol": ")",
     "probability": 50,
     "weight": 40,
     "price": 15,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -971,15 +971,15 @@
     }
   },
   {
-    "name": "two-handed sword",
-    "appearance": null,
+    "id": "TWO_HANDED_SWORD",
     "class": "weapon",
     "symbol": ")",
     "probability": 22,
     "weight": 150,
     "price": 50,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -997,15 +997,15 @@
     }
   },
   {
-    "name": "katana",
-    "appearance": "samurai sword",
+    "id": "KATANA",
     "class": "weapon",
     "symbol": ")",
     "probability": 4,
     "weight": 40,
     "price": 80,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1022,15 +1022,15 @@
     }
   },
   {
-    "name": "tsurugi",
-    "appearance": "long samurai sword",
+    "id": "TSURUGI",
     "class": "weapon",
     "symbol": ")",
     "probability": 0,
     "weight": 60,
     "price": 500,
     "material": "metal",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1047,15 +1047,15 @@
     }
   },
   {
-    "name": "runesword",
-    "appearance": "runed broadsword",
+    "id": "RUNESWORD",
     "class": "weapon",
     "symbol": ")",
     "probability": 0,
     "weight": 40,
     "price": 300,
     "material": "iron",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "usesKnown",
       "charged"
@@ -1072,15 +1072,15 @@
     }
   },
   {
-    "name": "partisan",
-    "appearance": "vulgar polearm",
+    "id": "PARTISAN",
     "class": "weapon",
     "symbol": ")",
     "probability": 5,
     "weight": 80,
     "price": 10,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1097,15 +1097,15 @@
     }
   },
   {
-    "name": "ranseur",
-    "appearance": "hilted polearm",
+    "id": "RANSEUR",
     "class": "weapon",
     "symbol": ")",
     "probability": 5,
     "weight": 50,
     "price": 6,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1122,15 +1122,15 @@
     }
   },
   {
-    "name": "spetum",
-    "appearance": "forked polearm",
+    "id": "SPETUM",
     "class": "weapon",
     "symbol": ")",
     "probability": 5,
     "weight": 50,
     "price": 5,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1147,15 +1147,15 @@
     }
   },
   {
-    "name": "glaive",
-    "appearance": "single-edged polearm",
+    "id": "GLAIVE",
     "class": "weapon",
     "symbol": ")",
     "probability": 8,
     "weight": 75,
     "price": 6,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1172,15 +1172,15 @@
     }
   },
   {
-    "name": "halberd",
-    "appearance": "angled poleaxe",
+    "id": "HALBERD",
     "class": "weapon",
     "symbol": ")",
     "probability": 8,
     "weight": 150,
     "price": 10,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1197,15 +1197,15 @@
     }
   },
   {
-    "name": "bardiche",
-    "appearance": "long poleaxe",
+    "id": "BARDICHE",
     "class": "weapon",
     "symbol": ")",
     "probability": 4,
     "weight": 120,
     "price": 7,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1222,15 +1222,15 @@
     }
   },
   {
-    "name": "voulge",
-    "appearance": "pole cleaver",
+    "id": "VOULGE",
     "class": "weapon",
     "symbol": ")",
     "probability": 4,
     "weight": 125,
     "price": 5,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1247,15 +1247,15 @@
     }
   },
   {
-    "name": "fauchard",
-    "appearance": "pole sickle",
+    "id": "FAUCHARD",
     "class": "weapon",
     "symbol": ")",
     "probability": 6,
     "weight": 60,
     "price": 5,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1272,15 +1272,15 @@
     }
   },
   {
-    "name": "guisarme",
-    "appearance": "pruning hook",
+    "id": "GUISARME",
     "class": "weapon",
     "symbol": ")",
     "probability": 6,
     "weight": 80,
     "price": 5,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1297,15 +1297,15 @@
     }
   },
   {
-    "name": "bill-guisarme",
-    "appearance": "hooked polearm",
+    "id": "BILL_GUISARME",
     "class": "weapon",
     "symbol": ")",
     "probability": 4,
     "weight": 120,
     "price": 7,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1322,15 +1322,15 @@
     }
   },
   {
-    "name": "lucern hammer",
-    "appearance": "pronged polearm",
+    "id": "LUCERN_HAMMER",
     "class": "weapon",
     "symbol": ")",
     "probability": 5,
     "weight": 150,
     "price": 7,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1347,15 +1347,15 @@
     }
   },
   {
-    "name": "bec de corbin",
-    "appearance": "beaked polearm",
+    "id": "BEC_DE_CORBIN",
     "class": "weapon",
     "symbol": ")",
     "probability": 4,
     "weight": 100,
     "price": 8,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1372,15 +1372,15 @@
     }
   },
   {
-    "name": "dwarvish mattock",
-    "appearance": "broad pick",
+    "id": "DWARVISH_MATTOCK",
     "class": "weapon",
     "symbol": ")",
     "probability": 13,
     "weight": 120,
     "price": 50,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1397,15 +1397,15 @@
     }
   },
   {
-    "name": "lance",
-    "appearance": null,
+    "id": "LANCE",
     "class": "weapon",
     "symbol": ")",
     "probability": 4,
     "weight": 180,
     "price": 10,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -1423,15 +1423,15 @@
     }
   },
   {
-    "name": "mace",
-    "appearance": null,
+    "id": "MACE",
     "class": "weapon",
     "symbol": ")",
     "probability": 40,
     "weight": 30,
     "price": 5,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -1449,15 +1449,15 @@
     }
   },
   {
-    "name": "silver mace",
-    "appearance": null,
+    "id": "SILVER_MACE",
     "class": "weapon",
     "symbol": ")",
     "probability": 2,
     "weight": 36,
     "price": 60,
     "material": "silver",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -1475,15 +1475,15 @@
     }
   },
   {
-    "name": "morning star",
-    "appearance": null,
+    "id": "MORNING_STAR",
     "class": "weapon",
     "symbol": ")",
     "probability": 12,
     "weight": 120,
     "price": 10,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -1501,15 +1501,15 @@
     }
   },
   {
-    "name": "war hammer",
-    "appearance": null,
+    "id": "WAR_HAMMER",
     "class": "weapon",
     "symbol": ")",
     "probability": 15,
     "weight": 50,
     "price": 5,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -1527,15 +1527,15 @@
     }
   },
   {
-    "name": "club",
-    "appearance": null,
+    "id": "CLUB",
     "class": "weapon",
     "symbol": ")",
     "probability": 12,
     "weight": 30,
     "price": 3,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -1553,15 +1553,15 @@
     }
   },
   {
-    "name": "rubber hose",
-    "appearance": null,
+    "id": "RUBBER_HOSE",
     "class": "weapon",
     "symbol": ")",
     "probability": 0,
     "weight": 20,
     "price": 3,
     "material": "plastic",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -1579,15 +1579,15 @@
     }
   },
   {
-    "name": "quarterstaff",
-    "appearance": "staff",
+    "id": "QUARTERSTAFF",
     "class": "weapon",
     "symbol": ")",
     "probability": 11,
     "weight": 40,
     "price": 5,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "charged"
@@ -1604,15 +1604,15 @@
     }
   },
   {
-    "name": "aklys",
-    "appearance": "thonged club",
+    "id": "AKLYS",
     "class": "weapon",
     "symbol": ")",
     "probability": 8,
     "weight": 15,
     "price": 4,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "charged"
@@ -1629,15 +1629,15 @@
     }
   },
   {
-    "name": "flail",
-    "appearance": null,
+    "id": "FLAIL",
     "class": "weapon",
     "symbol": ")",
     "probability": 40,
     "weight": 15,
     "price": 4,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -1655,15 +1655,15 @@
     }
   },
   {
-    "name": "bullwhip",
-    "appearance": null,
+    "id": "BULLWHIP",
     "class": "weapon",
     "symbol": ")",
     "probability": 2,
     "weight": 20,
     "price": 4,
     "material": "leather",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -1681,15 +1681,15 @@
     }
   },
   {
-    "name": "bow",
-    "appearance": null,
+    "id": "BOW",
     "class": "weapon",
     "symbol": ")",
     "probability": 24,
     "weight": 30,
     "price": 60,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -1707,15 +1707,15 @@
     }
   },
   {
-    "name": "elven bow",
-    "appearance": "runed bow",
+    "id": "ELVEN_BOW",
     "class": "weapon",
     "symbol": ")",
     "probability": 12,
     "weight": 30,
     "price": 60,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "charged"
@@ -1732,15 +1732,15 @@
     }
   },
   {
-    "name": "orcish bow",
-    "appearance": "crude bow",
+    "id": "ORCISH_BOW",
     "class": "weapon",
     "symbol": ")",
     "probability": 12,
     "weight": 30,
     "price": 60,
     "material": "wood",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "usesKnown",
       "charged"
@@ -1757,15 +1757,15 @@
     }
   },
   {
-    "name": "yumi",
-    "appearance": "long bow",
+    "id": "YUMI",
     "class": "weapon",
     "symbol": ")",
     "probability": 0,
     "weight": 30,
     "price": 60,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "charged"
@@ -1782,15 +1782,15 @@
     }
   },
   {
-    "name": "sling",
-    "appearance": null,
+    "id": "SLING",
     "class": "weapon",
     "symbol": ")",
     "probability": 40,
     "weight": 3,
     "price": 20,
     "material": "leather",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -1808,15 +1808,15 @@
     }
   },
   {
-    "name": "crossbow",
-    "appearance": null,
+    "id": "CROSSBOW",
     "class": "weapon",
     "symbol": ")",
     "probability": 45,
     "weight": 50,
     "price": 40,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "usesKnown",

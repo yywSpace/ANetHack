@@ -1,94 +1,94 @@
 [
   {
-    "name": "large box",
-    "appearance": null,
+    "id": "LARGE_BOX",
     "class": "tool",
     "symbol": "(",
     "probability": 40,
     "weight": 350,
     "price": 8,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "chest",
-    "appearance": null,
+    "id": "CHEST",
     "class": "tool",
     "symbol": "(",
     "probability": 35,
     "weight": 600,
     "price": 16,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "ice box",
-    "appearance": null,
+    "id": "ICE_BOX",
     "class": "tool",
     "symbol": "(",
     "probability": 5,
     "weight": 900,
     "price": 42,
     "material": "plastic",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "sack",
-    "appearance": "bag",
+    "id": "SACK",
     "class": "tool",
     "symbol": "(",
     "probability": 35,
     "weight": 15,
     "price": 2,
     "material": "cloth",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": []
   },
   {
-    "name": "oilskin sack",
-    "appearance": "bag",
+    "id": "OILSKIN_SACK",
     "class": "tool",
     "symbol": "(",
     "probability": 5,
     "weight": 15,
     "price": 100,
     "material": "cloth",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": []
   },
   {
-    "name": "bag of holding",
-    "appearance": "bag",
+    "id": "BAG_OF_HOLDING",
     "class": "tool",
     "symbol": "(",
     "probability": 20,
     "weight": 15,
     "price": 100,
     "material": "cloth",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "bag of tricks",
-    "appearance": "bag",
+    "id": "BAG_OF_TRICKS",
     "class": "tool",
     "symbol": "(",
     "probability": 20,
     "weight": 15,
     "price": 100,
     "material": "cloth",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "magic",
@@ -96,123 +96,123 @@
     ]
   },
   {
-    "name": "skeleton key",
-    "appearance": "key",
+    "id": "SKELETON_KEY",
     "class": "tool",
     "symbol": "(",
     "probability": 80,
     "weight": 3,
     "price": 10,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": []
   },
   {
-    "name": "lock pick",
-    "appearance": null,
+    "id": "LOCK_PICK",
     "class": "tool",
     "symbol": "(",
     "probability": 60,
     "weight": 4,
     "price": 20,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "credit card",
-    "appearance": null,
+    "id": "CREDIT_CARD",
     "class": "tool",
     "symbol": "(",
     "probability": 15,
     "weight": 1,
     "price": 10,
     "material": "plastic",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "tallow candle",
-    "appearance": "candle",
+    "id": "TALLOW_CANDLE",
     "class": "tool",
     "symbol": "(",
     "probability": 20,
     "weight": 2,
     "price": 10,
     "material": "wax",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge"
     ]
   },
   {
-    "name": "wax candle",
-    "appearance": "candle",
+    "id": "WAX_CANDLE",
     "class": "tool",
     "symbol": "(",
     "probability": 5,
     "weight": 2,
     "price": 20,
     "material": "wax",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge"
     ]
   },
   {
-    "name": "brass lantern",
-    "appearance": null,
+    "id": "BRASS_LANTERN",
     "class": "tool",
     "symbol": "(",
     "probability": 30,
     "weight": 30,
     "price": 12,
     "material": "copper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "oil lamp",
-    "appearance": "lamp",
+    "id": "OIL_LAMP",
     "class": "tool",
     "symbol": "(",
     "probability": 45,
     "weight": 20,
     "price": 10,
     "material": "copper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": []
   },
   {
-    "name": "magic lamp",
-    "appearance": "lamp",
+    "id": "MAGIC_LAMP",
     "class": "tool",
     "symbol": "(",
     "probability": 15,
     "weight": 20,
     "price": 50,
     "material": "copper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "expensive camera",
-    "appearance": null,
+    "id": "EXPENSIVE_CAMERA",
     "class": "tool",
     "symbol": "(",
     "probability": 15,
     "weight": 12,
     "price": 200,
     "material": "plastic",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -220,27 +220,27 @@
     ]
   },
   {
-    "name": "mirror",
-    "appearance": "looking glass",
+    "id": "MIRROR",
     "class": "tool",
     "symbol": "(",
     "probability": 45,
     "weight": 13,
     "price": 10,
     "material": "glass",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": []
   },
   {
-    "name": "crystal ball",
-    "appearance": "glass orb",
+    "id": "CRYSTAL_BALL",
     "class": "tool",
     "symbol": "(",
     "probability": 15,
     "weight": 150,
     "price": 60,
     "material": "glass",
-    "color": "CLR_BRIGHT_CYAN",
+    "color": "bright cyan",
+    "colorCode": 14,
     "flags": [
       "usesKnown",
       "magic",
@@ -248,29 +248,29 @@
     ]
   },
   {
-    "name": "lenses",
-    "appearance": null,
+    "id": "LENSES",
     "class": "tool",
     "symbol": "(",
     "probability": 5,
     "weight": 3,
     "price": 80,
     "material": "glass",
-    "color": "CLR_BRIGHT_CYAN",
+    "color": "bright cyan",
+    "colorCode": 14,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "blindfold",
-    "appearance": null,
+    "id": "BLINDFOLD",
     "class": "tool",
     "symbol": "(",
     "probability": 50,
     "weight": 2,
     "price": 20,
     "material": "cloth",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "nameKnown"
     ],
@@ -279,15 +279,15 @@
     ]
   },
   {
-    "name": "towel",
-    "appearance": null,
+    "id": "TOWEL",
     "class": "tool",
     "symbol": "(",
     "probability": 50,
     "weight": 5,
     "price": 50,
     "material": "cloth",
-    "color": "CLR_MAGENTA",
+    "color": "magenta",
+    "colorCode": 5,
     "flags": [
       "nameKnown"
     ],
@@ -296,57 +296,57 @@
     ]
   },
   {
-    "name": "saddle",
-    "appearance": null,
+    "id": "SADDLE",
     "class": "tool",
     "symbol": "(",
     "probability": 5,
     "weight": 200,
     "price": 150,
     "material": "leather",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "leash",
-    "appearance": null,
+    "id": "LEASH",
     "class": "tool",
     "symbol": "(",
     "probability": 65,
     "weight": 12,
     "price": 20,
     "material": "leather",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "stethoscope",
-    "appearance": null,
+    "id": "STETHOSCOPE",
     "class": "tool",
     "symbol": "(",
     "probability": 25,
     "weight": 4,
     "price": 75,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "tinning kit",
-    "appearance": null,
+    "id": "TINNING_KIT",
     "class": "tool",
     "symbol": "(",
     "probability": 15,
     "weight": 100,
     "price": 30,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -354,29 +354,29 @@
     ]
   },
   {
-    "name": "tin opener",
-    "appearance": null,
+    "id": "TIN_OPENER",
     "class": "tool",
     "symbol": "(",
     "probability": 35,
     "weight": 4,
     "price": 30,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "can of grease",
-    "appearance": null,
+    "id": "CAN_OF_GREASE",
     "class": "tool",
     "symbol": "(",
     "probability": 15,
     "weight": 15,
     "price": 20,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -384,30 +384,30 @@
     ]
   },
   {
-    "name": "figurine",
-    "appearance": null,
+    "id": "FIGURINE",
     "class": "tool",
     "symbol": "(",
     "probability": 25,
     "weight": 50,
     "price": 80,
     "material": "mineral",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "nameKnown",
       "magic"
     ]
   },
   {
-    "name": "magic marker",
-    "appearance": null,
+    "id": "MAGIC_MARKER",
     "class": "tool",
     "symbol": "(",
     "probability": 15,
     "weight": 2,
     "price": 50,
     "material": "plastic",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -416,81 +416,81 @@
     ]
   },
   {
-    "name": "land mine",
-    "appearance": null,
+    "id": "LAND_MINE",
     "class": "tool",
     "symbol": "(",
     "probability": 0,
     "weight": 200,
     "price": 180,
     "material": "iron",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "beartrap",
-    "appearance": null,
+    "id": "BEARTRAP",
     "class": "tool",
     "symbol": "(",
     "probability": 0,
     "weight": 200,
     "price": 60,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "tin whistle",
-    "appearance": "whistle",
+    "id": "TIN_WHISTLE",
     "class": "tool",
     "symbol": "(",
     "probability": 100,
     "weight": 3,
     "price": 10,
     "material": "metal",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": []
   },
   {
-    "name": "magic whistle",
-    "appearance": "whistle",
+    "id": "MAGIC_WHISTLE",
     "class": "tool",
     "symbol": "(",
     "probability": 30,
     "weight": 3,
     "price": 10,
     "material": "metal",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "wooden flute",
-    "appearance": "flute",
+    "id": "WOODEN_FLUTE",
     "class": "tool",
     "symbol": "(",
     "probability": 4,
     "weight": 5,
     "price": 12,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": []
   },
   {
-    "name": "magic flute",
-    "appearance": "flute",
+    "id": "MAGIC_FLUTE",
     "class": "tool",
     "symbol": "(",
     "probability": 2,
     "weight": 5,
     "price": 36,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "magic",
@@ -498,27 +498,27 @@
     ]
   },
   {
-    "name": "tooled horn",
-    "appearance": "horn",
+    "id": "TOOLED_HORN",
     "class": "tool",
     "symbol": "(",
     "probability": 5,
     "weight": 18,
     "price": 15,
     "material": "bone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": []
   },
   {
-    "name": "frost horn",
-    "appearance": "horn",
+    "id": "FROST_HORN",
     "class": "tool",
     "symbol": "(",
     "probability": 2,
     "weight": 18,
     "price": 50,
     "material": "bone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "usesKnown",
       "magic",
@@ -526,15 +526,15 @@
     ]
   },
   {
-    "name": "fire horn",
-    "appearance": "horn",
+    "id": "FIRE_HORN",
     "class": "tool",
     "symbol": "(",
     "probability": 2,
     "weight": 18,
     "price": 50,
     "material": "bone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "usesKnown",
       "magic",
@@ -542,15 +542,15 @@
     ]
   },
   {
-    "name": "horn of plenty",
-    "appearance": "horn",
+    "id": "HORN_OF_PLENTY",
     "class": "tool",
     "symbol": "(",
     "probability": 2,
     "weight": 18,
     "price": 50,
     "material": "bone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "usesKnown",
       "magic",
@@ -558,27 +558,27 @@
     ]
   },
   {
-    "name": "wooden harp",
-    "appearance": "harp",
+    "id": "WOODEN_HARP",
     "class": "tool",
     "symbol": "(",
     "probability": 4,
     "weight": 30,
     "price": 50,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": []
   },
   {
-    "name": "magic harp",
-    "appearance": "harp",
+    "id": "MAGIC_HARP",
     "class": "tool",
     "symbol": "(",
     "probability": 2,
     "weight": 30,
     "price": 50,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "magic",
@@ -586,55 +586,55 @@
     ]
   },
   {
-    "name": "bell",
-    "appearance": null,
+    "id": "BELL",
     "class": "tool",
     "symbol": "(",
     "probability": 2,
     "weight": 30,
     "price": 50,
     "material": "copper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "bugle",
-    "appearance": null,
+    "id": "BUGLE",
     "class": "tool",
     "symbol": "(",
     "probability": 4,
     "weight": 10,
     "price": 15,
     "material": "copper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "nameKnown"
     ]
   },
   {
-    "name": "leather drum",
-    "appearance": "drum",
+    "id": "LEATHER_DRUM",
     "class": "tool",
     "symbol": "(",
     "probability": 4,
     "weight": 25,
     "price": 25,
     "material": "leather",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": []
   },
   {
-    "name": "drum of earthquake",
-    "appearance": "drum",
+    "id": "DRUM_OF_EARTHQUAKE",
     "class": "tool",
     "symbol": "(",
     "probability": 2,
     "weight": 25,
     "price": 25,
     "material": "leather",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "magic",
@@ -642,15 +642,15 @@
     ]
   },
   {
-    "name": "pick-axe",
-    "appearance": null,
+    "id": "PICK_AXE",
     "class": "tool",
     "symbol": "(",
     "probability": 20,
     "weight": 100,
     "price": 50,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -668,15 +668,15 @@
     }
   },
   {
-    "name": "grappling hook",
-    "appearance": null,
+    "id": "GRAPPLING_HOOK",
     "class": "tool",
     "symbol": "(",
     "probability": 5,
     "weight": 30,
     "price": 50,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -694,15 +694,15 @@
     }
   },
   {
-    "name": "unicorn horn",
-    "appearance": null,
+    "id": "UNICORN_HORN",
     "class": "tool",
     "symbol": "(",
     "probability": 0,
     "weight": 20,
     "price": 100,
     "material": "bone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "nameKnown",
       "usesKnown",
@@ -721,15 +721,15 @@
     }
   },
   {
-    "name": "Candelabrum of Invocation",
-    "appearance": "candelabrum",
+    "id": "CANDELABRUM_OF_INVOCATION",
     "class": "tool",
     "symbol": "(",
     "probability": 0,
     "weight": 10,
     "price": 5000,
     "material": "gold",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "usesKnown",
       "magic",
@@ -738,15 +738,15 @@
     ]
   },
   {
-    "name": "Bell of Opening",
-    "appearance": "silver bell",
+    "id": "BELL_OF_OPENING",
     "class": "tool",
     "symbol": "(",
     "probability": 0,
     "weight": 10,
     "price": 5000,
     "material": "silver",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "usesKnown",
       "magic",

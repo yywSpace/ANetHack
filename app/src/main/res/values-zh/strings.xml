@@ -148,7 +148,7 @@
     <string name="item_section_spellbook">法术书</string>
     <string name="item_section_writing">书写</string>
     <string name="item_writing_ink">魔笔墨水：%1$d–%2$d 点</string>
-    <string name="item_section_flags">标志</string>
+    <string name="item_section_flags">特性</string>
     <string name="item_lookup_title">物品</string>
     <string name="item_lookup_hint">搜索物品</string>
     <string name="item_lookup_search">搜索</string>

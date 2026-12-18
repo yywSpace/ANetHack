@@ -1,14 +1,14 @@
 [
   {
-    "name": "enchant armor",
-    "appearance": null,
+    "id": "SCR_ENCHANT_ARMOR",
     "class": "scroll",
     "symbol": "?",
     "probability": 63,
     "weight": 5,
     "price": 80,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -19,15 +19,15 @@
     }
   },
   {
-    "name": "destroy armor",
-    "appearance": null,
+    "id": "SCR_DESTROY_ARMOR",
     "class": "scroll",
     "symbol": "?",
     "probability": 45,
     "weight": 5,
     "price": 100,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -38,15 +38,15 @@
     }
   },
   {
-    "name": "confuse monster",
-    "appearance": null,
+    "id": "SCR_CONFUSE_MONSTER",
     "class": "scroll",
     "symbol": "?",
     "probability": 53,
     "weight": 5,
     "price": 100,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -57,15 +57,15 @@
     }
   },
   {
-    "name": "scare monster",
-    "appearance": null,
+    "id": "SCR_SCARE_MONSTER",
     "class": "scroll",
     "symbol": "?",
     "probability": 35,
     "weight": 5,
     "price": 100,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -76,15 +76,15 @@
     }
   },
   {
-    "name": "remove curse",
-    "appearance": null,
+    "id": "SCR_REMOVE_CURSE",
     "class": "scroll",
     "symbol": "?",
     "probability": 65,
     "weight": 5,
     "price": 80,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -95,15 +95,15 @@
     }
   },
   {
-    "name": "enchant weapon",
-    "appearance": null,
+    "id": "SCR_ENCHANT_WEAPON",
     "class": "scroll",
     "symbol": "?",
     "probability": 80,
     "weight": 5,
     "price": 60,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -114,15 +114,15 @@
     }
   },
   {
-    "name": "create monster",
-    "appearance": null,
+    "id": "SCR_CREATE_MONSTER",
     "class": "scroll",
     "symbol": "?",
     "probability": 45,
     "weight": 5,
     "price": 200,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -133,15 +133,15 @@
     }
   },
   {
-    "name": "taming",
-    "appearance": null,
+    "id": "SCR_TAMING",
     "class": "scroll",
     "symbol": "?",
     "probability": 15,
     "weight": 5,
     "price": 200,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -152,15 +152,15 @@
     }
   },
   {
-    "name": "genocide",
-    "appearance": null,
+    "id": "SCR_GENOCIDE",
     "class": "scroll",
     "symbol": "?",
     "probability": 15,
     "weight": 5,
     "price": 300,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -171,15 +171,15 @@
     }
   },
   {
-    "name": "light",
-    "appearance": null,
+    "id": "SCR_LIGHT",
     "class": "scroll",
     "symbol": "?",
     "probability": 90,
     "weight": 5,
     "price": 50,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -190,15 +190,15 @@
     }
   },
   {
-    "name": "teleportation",
-    "appearance": null,
+    "id": "SCR_TELEPORTATION",
     "class": "scroll",
     "symbol": "?",
     "probability": 55,
     "weight": 5,
     "price": 100,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -209,15 +209,15 @@
     }
   },
   {
-    "name": "gold detection",
-    "appearance": null,
+    "id": "SCR_GOLD_DETECTION",
     "class": "scroll",
     "symbol": "?",
     "probability": 33,
     "weight": 5,
     "price": 100,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -228,15 +228,15 @@
     }
   },
   {
-    "name": "food detection",
-    "appearance": null,
+    "id": "SCR_FOOD_DETECTION",
     "class": "scroll",
     "symbol": "?",
     "probability": 25,
     "weight": 5,
     "price": 100,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -247,15 +247,15 @@
     }
   },
   {
-    "name": "identify",
-    "appearance": null,
+    "id": "SCR_IDENTIFY",
     "class": "scroll",
     "symbol": "?",
     "probability": 180,
     "weight": 5,
     "price": 20,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -266,15 +266,15 @@
     }
   },
   {
-    "name": "magic mapping",
-    "appearance": null,
+    "id": "SCR_MAGIC_MAPPING",
     "class": "scroll",
     "symbol": "?",
     "probability": 45,
     "weight": 5,
     "price": 100,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -285,15 +285,15 @@
     }
   },
   {
-    "name": "amnesia",
-    "appearance": null,
+    "id": "SCR_AMNESIA",
     "class": "scroll",
     "symbol": "?",
     "probability": 35,
     "weight": 5,
     "price": 200,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -304,15 +304,15 @@
     }
   },
   {
-    "name": "fire",
-    "appearance": null,
+    "id": "SCR_FIRE",
     "class": "scroll",
     "symbol": "?",
     "probability": 30,
     "weight": 5,
     "price": 100,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -323,15 +323,15 @@
     }
   },
   {
-    "name": "earth",
-    "appearance": null,
+    "id": "SCR_EARTH",
     "class": "scroll",
     "symbol": "?",
     "probability": 18,
     "weight": 5,
     "price": 200,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -342,15 +342,15 @@
     }
   },
   {
-    "name": "punishment",
-    "appearance": null,
+    "id": "SCR_PUNISHMENT",
     "class": "scroll",
     "symbol": "?",
     "probability": 15,
     "weight": 5,
     "price": 300,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -361,15 +361,15 @@
     }
   },
   {
-    "name": "charging",
-    "appearance": null,
+    "id": "SCR_CHARGING",
     "class": "scroll",
     "symbol": "?",
     "probability": 15,
     "weight": 5,
     "price": 300,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -380,15 +380,15 @@
     }
   },
   {
-    "name": "stinking cloud",
-    "appearance": null,
+    "id": "SCR_STINKING_CLOUD",
     "class": "scroll",
     "symbol": "?",
     "probability": 15,
     "weight": 5,
     "price": 300,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
@@ -399,15 +399,15 @@
     }
   },
   {
-    "name": "mail",
-    "appearance": "stamped",
+    "id": "SCR_MAIL",
     "class": "scroll",
     "symbol": "?",
     "probability": 0,
     "weight": 5,
     "price": 0,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge"
     ],
@@ -417,15 +417,15 @@
     }
   },
   {
-    "name": "blank paper",
-    "appearance": "unlabeled",
+    "id": "SCR_BLANK_PAPER",
     "class": "scroll",
     "symbol": "?",
     "probability": 28,
     "weight": 5,
     "price": 60,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge"
     ]

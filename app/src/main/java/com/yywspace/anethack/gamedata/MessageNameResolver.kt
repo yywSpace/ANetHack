@@ -9,7 +9,7 @@ import android.view.View
 import android.widget.TextView
 import com.yywspace.anethack.SharedPreferencesUtils
 
-/** 一条消息里的怪物匹配结果；同名多形态怪物会有多个。 */
+/** 一条消息里的怪物匹配结果；同一名称可能匹配多个怪物。 */
 data class MonsterMatch(
     val label: String,
     val monsters: List<Monster>
@@ -35,7 +35,9 @@ sealed interface ResolvedName {
 object MessageNameResolver {
 
     private val monsterNamesByLower: Map<String, List<Monster>> by lazy {
-        GameData.monsters.groupBy { it.name.lowercase() }
+        GameData.monsters
+            .flatMap { monster -> monster.allNames.map { it.lowercase() to monster } }
+            .groupBy({ it.first }, { it.second })
     }
 
     fun resolve(context: Context, line: String): ResolvedName? {

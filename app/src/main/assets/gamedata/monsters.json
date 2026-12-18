@@ -1,8 +1,9 @@
 [
   {
+    "id": "PM_ABBOT",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "abbot",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 8,
     "attacks": [
       "Claw 8d2 physical",
@@ -35,9 +36,10 @@
     ]
   },
   {
+    "id": "PM_ACID_BLOB",
     "symbol": "b",
-    "color": "CLR_GREEN",
-    "name": "acid blob",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 2,
     "attacks": [
       "Passive 1d8 acid"
@@ -77,9 +79,10 @@
     ]
   },
   {
+    "id": "PM_ACOLYTE",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "acolyte",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 8,
     "attacks": [
       "Weapon 1d6 physical",
@@ -111,9 +114,10 @@
     ]
   },
   {
+    "id": "PM_AIR_ELEMENTAL",
     "symbol": "E",
-    "color": "CLR_CYAN",
-    "name": "air elemental",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 10,
     "attacks": [
       "Engulf 1d10 physical"
@@ -148,9 +152,10 @@
     ]
   },
   {
+    "id": "PM_ALEAX",
     "symbol": "A",
-    "color": "CLR_YELLOW",
-    "name": "Aleax",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d6 physical",
@@ -187,9 +192,10 @@
     ]
   },
   {
+    "id": "PM_ALIGNED_CLERIC",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "aligned cleric",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 15,
     "attacks": [
       "Weapon 4d10 physical",
@@ -224,9 +230,10 @@
     ]
   },
   {
+    "id": "PM_AMOROUS_DEMON",
     "symbol": "&",
-    "color": "CLR_GRAY",
-    "name": "amorous demon",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 8,
     "attacks": [
       "Bite 0d0 seduction",
@@ -263,9 +270,10 @@
     ]
   },
   {
+    "id": "PM_ANGEL",
     "symbol": "A",
-    "color": "CLR_WHITE",
-    "name": "Angel",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 19,
     "attacks": [
       "Weapon 1d6 physical",
@@ -306,9 +314,10 @@
     ]
   },
   {
+    "id": "PM_APE",
     "symbol": "Y",
-    "color": "CLR_BROWN",
-    "name": "ape",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 6,
     "attacks": [
       "Claw 1d3 physical",
@@ -338,9 +347,10 @@
     ]
   },
   {
+    "id": "PM_APPRENTICE",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "apprentice",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 8,
     "attacks": [
       "Weapon 1d6 physical",
@@ -373,9 +383,10 @@
     ]
   },
   {
+    "id": "PM_ARCH_PRIEST",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "Arch Priest",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 30,
     "attacks": [
       "Weapon 4d10 physical",
@@ -417,9 +428,10 @@
     ]
   },
   {
+    "id": "PM_ARCH_LICH",
     "symbol": "L",
-    "color": "CLR_MAGENTA",
-    "name": "arch-lich",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 29,
     "attacks": [
       "Touch 5d6 cold",
@@ -460,9 +472,10 @@
     ]
   },
   {
+    "id": "PM_ARCHEOLOGIST",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "archeologist",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d6 physical",
@@ -495,9 +508,10 @@
     ]
   },
   {
+    "id": "PM_ARCHON",
     "symbol": "A",
-    "color": "CLR_MAGENTA",
-    "name": "Archon",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 26,
     "attacks": [
       "Weapon 2d4 physical",
@@ -543,9 +557,10 @@
     ]
   },
   {
+    "id": "PM_ASHIKAGA_TAKAUJI",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Ashikaga Takauji",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 19,
     "attacks": [
       "Weapon 2d6 physical",
@@ -584,9 +599,10 @@
     ]
   },
   {
+    "id": "PM_ASMODEUS",
     "symbol": "&",
-    "color": "CLR_MAGENTA",
-    "name": "Asmodeus",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 53,
     "attacks": [
       "Claw 4d4 physical",
@@ -628,9 +644,10 @@
     ]
   },
   {
+    "id": "PM_ATTENDANT",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "attendant",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Weapon 1d6 physical"
@@ -663,9 +680,10 @@
     ]
   },
   {
+    "id": "PM_BAALZEBUB",
     "symbol": "&",
-    "color": "CLR_MAGENTA",
-    "name": "Baalzebub",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 45,
     "attacks": [
       "Bite 2d6 poison",
@@ -704,9 +722,10 @@
     ]
   },
   {
+    "id": "PM_BABY_BLACK_DRAGON",
     "symbol": "D",
-    "color": "CLR_BLACK",
-    "name": "baby black dragon",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 13,
     "attacks": [
       "Bite 2d6 physical"
@@ -739,9 +758,10 @@
     ]
   },
   {
+    "id": "PM_BABY_BLUE_DRAGON",
     "symbol": "D",
-    "color": "CLR_BLUE",
-    "name": "baby blue dragon",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 13,
     "attacks": [
       "Bite 2d6 physical"
@@ -774,9 +794,10 @@
     ]
   },
   {
+    "id": "PM_BABY_CROCODILE",
     "symbol": ":",
-    "color": "CLR_BROWN",
-    "name": "baby crocodile",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 4,
     "attacks": [
       "Bite 1d4 physical"
@@ -805,9 +826,10 @@
     ]
   },
   {
+    "id": "PM_BABY_GOLD_DRAGON",
     "symbol": "D",
-    "color": "CLR_YELLOW",
-    "name": "baby gold dragon",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 13,
     "attacks": [
       "Bite 2d6 physical"
@@ -839,9 +861,10 @@
     ]
   },
   {
+    "id": "PM_BABY_GRAY_DRAGON",
     "symbol": "D",
-    "color": "CLR_GRAY",
-    "name": "baby gray dragon",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 13,
     "attacks": [
       "Bite 2d6 physical"
@@ -872,9 +895,10 @@
     ]
   },
   {
+    "id": "PM_BABY_GREEN_DRAGON",
     "symbol": "D",
-    "color": "CLR_GREEN",
-    "name": "baby green dragon",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 13,
     "attacks": [
       "Bite 2d6 physical"
@@ -908,9 +932,10 @@
     ]
   },
   {
+    "id": "PM_BABY_LONG_WORM",
     "symbol": "w",
-    "color": "CLR_BROWN",
-    "name": "baby long worm",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 6,
     "attacks": [
       "Bite 1d4 physical"
@@ -939,9 +964,10 @@
     ]
   },
   {
+    "id": "PM_BABY_ORANGE_DRAGON",
     "symbol": "D",
-    "color": "CLR_ORANGE",
-    "name": "baby orange dragon",
+    "color": "orange",
+    "colorCode": 9,
     "difficulty": 13,
     "attacks": [
       "Bite 2d6 physical"
@@ -974,9 +1000,10 @@
     ]
   },
   {
+    "id": "PM_BABY_PURPLE_WORM",
     "symbol": "w",
-    "color": "CLR_MAGENTA",
-    "name": "baby purple worm",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 9,
     "attacks": [
       "Bite 1d6 physical"
@@ -1004,9 +1031,10 @@
     ]
   },
   {
+    "id": "PM_BABY_RED_DRAGON",
     "symbol": "D",
-    "color": "CLR_RED",
-    "name": "baby red dragon",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 13,
     "attacks": [
       "Bite 2d6 physical"
@@ -1040,9 +1068,10 @@
     ]
   },
   {
+    "id": "PM_BABY_SILVER_DRAGON",
     "symbol": "D",
-    "color": "CLR_BRIGHT_CYAN",
-    "name": "baby silver dragon",
+    "color": "bright cyan",
+    "colorCode": 14,
     "attacks": [
       "Bite 2d6 physical"
     ],
@@ -1072,9 +1101,10 @@
     ]
   },
   {
+    "id": "PM_BABY_WHITE_DRAGON",
     "symbol": "D",
-    "color": "CLR_WHITE",
-    "name": "baby white dragon",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 13,
     "attacks": [
       "Bite 2d6 physical"
@@ -1107,9 +1137,10 @@
     ]
   },
   {
+    "id": "PM_BABY_YELLOW_DRAGON",
     "symbol": "D",
-    "color": "CLR_YELLOW",
-    "name": "baby yellow dragon",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 13,
     "attacks": [
       "Bite 2d6 physical"
@@ -1144,9 +1175,10 @@
     ]
   },
   {
+    "id": "PM_BALROG",
     "symbol": "&",
-    "color": "CLR_RED",
-    "name": "balrog",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 20,
     "attacks": [
       "Weapon 8d4 physical",
@@ -1184,9 +1216,10 @@
     ]
   },
   {
+    "id": "PM_BALUCHITHERIUM",
     "symbol": "q",
-    "color": "CLR_GRAY",
-    "name": "baluchitherium",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 15,
     "attacks": [
       "Claw 5d4 physical",
@@ -1217,9 +1250,10 @@
     ]
   },
   {
+    "id": "PM_BARBARIAN",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "barbarian",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d6 physical",
@@ -1252,9 +1286,10 @@
     ]
   },
   {
+    "id": "PM_BARBED_DEVIL",
     "symbol": "&",
-    "color": "CLR_RED",
-    "name": "barbed devil",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 11,
     "attacks": [
       "Claw 2d4 physical",
@@ -1290,9 +1325,10 @@
     ]
   },
   {
+    "id": "PM_BARROW_WIGHT",
     "symbol": "W",
-    "color": "CLR_GRAY",
-    "name": "barrow wight",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 8,
     "attacks": [
       "Weapon 0d0 drain life",
@@ -1328,9 +1364,10 @@
     ]
   },
   {
+    "id": "PM_BAT",
     "symbol": "B",
-    "color": "CLR_BROWN",
-    "name": "bat",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 2,
     "attacks": [
       "Bite 1d4 physical"
@@ -1359,9 +1396,10 @@
     ]
   },
   {
+    "id": "PM_BLACK_DRAGON",
     "symbol": "D",
-    "color": "CLR_BLACK",
-    "name": "black dragon",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 20,
     "attacks": [
       "Breath 1d255 disintegration",
@@ -1403,9 +1441,10 @@
     ]
   },
   {
+    "id": "PM_BLACK_LIGHT",
     "symbol": "y",
-    "color": "CLR_BLACK",
-    "name": "black light",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 7,
     "attacks": [
       "Explode 10d12 hallucination"
@@ -1449,9 +1488,10 @@
     ]
   },
   {
+    "id": "PM_BLACK_NAGA",
     "symbol": "N",
-    "color": "CLR_BLACK",
-    "name": "black naga",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 10,
     "attacks": [
       "Bite 2d6 physical",
@@ -1491,9 +1531,10 @@
     ]
   },
   {
+    "id": "PM_BLACK_NAGA_HATCHLING",
     "symbol": "N",
-    "color": "CLR_BLACK",
-    "name": "black naga hatchling",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 4,
     "attacks": [
       "Bite 1d4 physical"
@@ -1529,9 +1570,10 @@
     ]
   },
   {
+    "id": "PM_BLACK_PUDDING",
     "symbol": "P",
-    "color": "CLR_BLACK",
-    "name": "black pudding",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 12,
     "attacks": [
       "Bite 3d8 corr",
@@ -1575,9 +1617,10 @@
     ]
   },
   {
+    "id": "PM_BLACK_UNICORN",
     "symbol": "u",
-    "color": "CLR_BLACK",
-    "name": "black unicorn",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 6,
     "attacks": [
       "Butt 1d12 physical",
@@ -1611,9 +1654,10 @@
     ]
   },
   {
+    "id": "PM_BLUE_DRAGON",
     "symbol": "D",
-    "color": "CLR_BLUE",
-    "name": "blue dragon",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 20,
     "attacks": [
       "Breath 4d6 shock",
@@ -1655,9 +1699,10 @@
     ]
   },
   {
+    "id": "PM_BLUE_JELLY",
     "symbol": "j",
-    "color": "CLR_BLUE",
-    "name": "blue jelly",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 5,
     "attacks": [
       "Passive 0d6 cold"
@@ -1695,9 +1740,10 @@
     ]
   },
   {
+    "id": "PM_BONE_DEVIL",
     "symbol": "&",
-    "color": "CLR_GRAY",
-    "name": "bone devil",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 13,
     "attacks": [
       "Weapon 3d4 physical",
@@ -1732,9 +1778,10 @@
     ]
   },
   {
+    "id": "PM_BROWN_MOLD",
     "symbol": "F",
-    "color": "CLR_BROWN",
-    "name": "brown mold",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 2,
     "attacks": [
       "Passive 0d6 cold"
@@ -1771,9 +1818,10 @@
     ]
   },
   {
+    "id": "PM_BROWN_PUDDING",
     "symbol": "P",
-    "color": "CLR_BROWN",
-    "name": "brown pudding",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 6,
     "attacks": [
       "Bite 0d0 decay"
@@ -1816,9 +1864,10 @@
     ]
   },
   {
+    "id": "PM_BUGBEAR",
     "symbol": "h",
-    "color": "CLR_BROWN",
-    "name": "bugbear",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 5,
     "attacks": [
       "Weapon 2d4 physical"
@@ -1847,9 +1896,10 @@
     ]
   },
   {
+    "id": "PM_CAPTAIN",
     "symbol": "@",
-    "color": "CLR_BLUE",
-    "name": "captain",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 14,
     "attacks": [
       "Weapon 4d4 physical",
@@ -1883,9 +1933,10 @@
     ]
   },
   {
+    "id": "PM_CARNIVOROUS_APE",
     "symbol": "Y",
-    "color": "CLR_BLACK",
-    "name": "carnivorous ape",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 8,
     "attacks": [
       "Claw 1d4 physical",
@@ -1916,9 +1967,10 @@
     ]
   },
   {
+    "id": "PM_CAVE_DWELLER",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "cave dweller",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 2d4 physical"
@@ -1948,9 +2000,10 @@
     ]
   },
   {
+    "id": "PM_CAVE_SPIDER",
     "symbol": "s",
-    "color": "CLR_GRAY",
-    "name": "cave spider",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 3,
     "attacks": [
       "Bite 1d2 physical"
@@ -1983,73 +2036,10 @@
     ]
   },
   {
-    "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "caveman",
-    "difficulty": 12,
-    "attacks": [
-      "Weapon 2d4 physical"
-    ],
-    "baseLevel": 10,
-    "experience": null,
-    "speed": 12,
-    "baseAC": 10,
-    "baseMR": 0,
-    "alignment": 1,
-    "alignmentName": "lawful",
-    "frequency": 0,
-    "genocidable": true,
-    "weight": 1450,
-    "nutrition": 400,
-    "size": "medium",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "nopoly",
-      "human",
-      "strong",
-      "collect",
-      "infravisible"
-    ]
-  },
-  {
-    "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "cavewoman",
-    "difficulty": 12,
-    "attacks": [
-      "Weapon 2d4 physical"
-    ],
-    "baseLevel": 10,
-    "experience": null,
-    "speed": 12,
-    "baseAC": 10,
-    "baseMR": 0,
-    "alignment": 1,
-    "alignmentName": "lawful",
-    "frequency": 0,
-    "genocidable": true,
-    "weight": 1450,
-    "nutrition": 400,
-    "size": "medium",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "nopoly",
-      "human",
-      "strong",
-      "collect",
-      "infravisible"
-    ]
-  },
-  {
+    "id": "PM_CENTIPEDE",
     "symbol": "s",
-    "color": "CLR_YELLOW",
-    "name": "centipede",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 4,
     "attacks": [
       "Bite 1d3 poison"
@@ -2082,9 +2072,10 @@
     ]
   },
   {
+    "id": "PM_CERBERUS",
     "symbol": "d",
-    "color": "CLR_RED",
-    "name": "Cerberus",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 14,
     "attacks": [
       "Bite 3d6 physical",
@@ -2121,9 +2112,10 @@
     ]
   },
   {
+    "id": "PM_CHAMELEON",
     "symbol": ":",
-    "color": "CLR_BROWN",
-    "name": "chameleon",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 7,
     "attacks": [
       "Bite 4d2 physical"
@@ -2151,9 +2143,10 @@
     ]
   },
   {
+    "id": "PM_CHARON",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "Charon",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 38,
     "attacks": [
       "Weapon 1d8 physical",
@@ -2192,9 +2185,10 @@
     ]
   },
   {
+    "id": "PM_CHICKATRICE",
     "symbol": "c",
-    "color": "CLR_BROWN",
-    "name": "chickatrice",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 7,
     "attacks": [
       "Bite 1d2 physical",
@@ -2230,9 +2224,10 @@
     ]
   },
   {
+    "id": "PM_CHIEFTAIN",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "chieftain",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Weapon 1d6 physical"
@@ -2265,9 +2260,10 @@
     ]
   },
   {
+    "id": "PM_CHROMATIC_DRAGON",
     "symbol": "D",
-    "color": "CLR_MAGENTA",
-    "name": "Chromatic Dragon",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 23,
     "attacks": [
       "Breath 6d6 rbre",
@@ -2329,9 +2325,10 @@
     ]
   },
   {
+    "id": "PM_CLAY_GOLEM",
     "symbol": "'",
-    "color": "CLR_BROWN",
-    "name": "clay golem",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 12,
     "attacks": [
       "Claw 3d10 physical"
@@ -2363,9 +2360,10 @@
     ]
   },
   {
+    "id": "PM_CLERIC",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "cleric",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d6 physical",
@@ -2396,9 +2394,10 @@
     ]
   },
   {
+    "id": "PM_COBRA",
     "symbol": "S",
-    "color": "CLR_BLUE",
-    "name": "cobra",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 10,
     "attacks": [
       "Bite 2d4 poison",
@@ -2436,9 +2435,10 @@
     ]
   },
   {
+    "id": "PM_COCKATRICE",
     "symbol": "c",
-    "color": "CLR_YELLOW",
-    "name": "cockatrice",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 8,
     "attacks": [
       "Bite 1d3 physical",
@@ -2475,9 +2475,10 @@
     ]
   },
   {
+    "id": "PM_COUATL",
     "symbol": "A",
-    "color": "CLR_GREEN",
-    "name": "couatl",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 11,
     "attacks": [
       "Bite 2d4 poison",
@@ -2513,9 +2514,10 @@
     ]
   },
   {
+    "id": "PM_COYOTE",
     "symbol": "d",
-    "color": "CLR_BROWN",
-    "name": "coyote",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 2,
     "attacks": [
       "Bite 1d4 physical"
@@ -2543,9 +2545,10 @@
     ]
   },
   {
+    "id": "PM_CROCODILE",
     "symbol": ":",
-    "color": "CLR_BROWN",
-    "name": "crocodile",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 7,
     "attacks": [
       "Bite 4d2 physical",
@@ -2578,9 +2581,10 @@
     ]
   },
   {
+    "id": "PM_CROESUS",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Croesus",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 22,
     "attacks": [
       "Weapon 4d10 physical"
@@ -2619,9 +2623,10 @@
     ]
   },
   {
+    "id": "PM_CYCLOPS",
     "symbol": "H",
-    "color": "CLR_GRAY",
-    "name": "Cyclops",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 23,
     "attacks": [
       "Weapon 4d8 physical",
@@ -2662,9 +2667,10 @@
     ]
   },
   {
+    "id": "PM_DARK_ONE",
     "symbol": "@",
-    "color": "CLR_BLACK",
-    "name": "Dark One",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 20,
     "attacks": [
       "Weapon 1d6 physical",
@@ -2703,9 +2709,10 @@
     ]
   },
   {
+    "id": "PM_DEATH",
     "symbol": "&",
-    "color": "CLR_BRIGHT_MAGENTA",
-    "name": "Death",
+    "color": "bright magenta",
+    "colorCode": 13,
     "difficulty": 34,
     "attacks": [
       "Touch 8d8 deth",
@@ -2748,9 +2755,10 @@
     ]
   },
   {
+    "id": "PM_DEMILICH",
     "symbol": "L",
-    "color": "CLR_RED",
-    "name": "demilich",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 18,
     "attacks": [
       "Touch 3d4 cold",
@@ -2788,9 +2796,10 @@
     ]
   },
   {
+    "id": "PM_DEMOGORGON",
     "symbol": "&",
-    "color": "CLR_MAGENTA",
-    "name": "Demogorgon",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 57,
     "attacks": [
       "Spell-casting 8d6 magical",
@@ -2832,9 +2841,10 @@
     ]
   },
   {
+    "id": "PM_DINGO",
     "symbol": "d",
-    "color": "CLR_YELLOW",
-    "name": "dingo",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 5,
     "attacks": [
       "Bite 1d6 physical"
@@ -2862,9 +2872,10 @@
     ]
   },
   {
+    "id": "PM_DISENCHANTER",
     "symbol": "R",
-    "color": "CLR_BLUE",
-    "name": "disenchanter",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 14,
     "attacks": [
       "Claw 4d4 disenchantment",
@@ -2892,9 +2903,10 @@
     ]
   },
   {
+    "id": "PM_DISPATER",
     "symbol": "&",
-    "color": "CLR_MAGENTA",
-    "name": "Dispater",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 40,
     "attacks": [
       "Weapon 4d6 physical",
@@ -2935,9 +2947,10 @@
     ]
   },
   {
+    "id": "PM_DISPLACER_BEAST",
     "symbol": "f",
-    "color": "CLR_BLUE",
-    "name": "displacer beast",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 14,
     "attacks": [
       "Claw 4d4 physical",
@@ -2969,9 +2982,10 @@
     ]
   },
   {
+    "id": "PM_DJINNI",
     "symbol": "&",
-    "color": "CLR_YELLOW",
-    "name": "djinni",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 8,
     "attacks": [
       "Weapon 2d8 physical"
@@ -3004,9 +3018,10 @@
     ]
   },
   {
+    "id": "PM_DOG",
     "symbol": "d",
-    "color": "CLR_WHITE",
-    "name": "dog",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 5,
     "attacks": [
       "Bite 1d6 physical"
@@ -3034,9 +3049,10 @@
     ]
   },
   {
+    "id": "PM_DOPPELGANGER",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "doppelganger",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 11,
     "attacks": [
       "Weapon 1d12 physical"
@@ -3069,9 +3085,10 @@
     ]
   },
   {
+    "id": "PM_DUST_VORTEX",
     "symbol": "v",
-    "color": "CLR_BROWN",
-    "name": "dust vortex",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 6,
     "attacks": [
       "Engulf 2d8 blindness"
@@ -3106,9 +3123,10 @@
     ]
   },
   {
+    "id": "PM_DWARF",
     "symbol": "h",
-    "color": "CLR_RED",
-    "name": "dwarf",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 4,
     "attacks": [
       "Weapon 1d8 physical"
@@ -3142,9 +3160,10 @@
     ]
   },
   {
+    "id": "PM_DWARF_RULER",
     "symbol": "h",
-    "color": "CLR_MAGENTA",
-    "name": "dwarf king",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 8,
     "attacks": [
       "Weapon 2d6 physical",
@@ -3180,9 +3199,10 @@
     ]
   },
   {
+    "id": "PM_DWARF_LEADER",
     "symbol": "h",
-    "color": "CLR_BLUE",
-    "name": "dwarf lady",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 6,
     "attacks": [
       "Weapon 2d4 physical",
@@ -3218,85 +3238,10 @@
     ]
   },
   {
-    "symbol": "h",
-    "color": "CLR_BLUE",
-    "name": "dwarf leader",
-    "difficulty": 6,
-    "attacks": [
-      "Weapon 2d4 physical",
-      "Weapon 2d4 physical"
-    ],
-    "baseLevel": 4,
-    "experience": 51,
-    "speed": 6,
-    "baseAC": 10,
-    "baseMR": 10,
-    "alignment": 5,
-    "alignmentName": "lawful",
-    "frequency": 2,
-    "genocidable": true,
-    "weight": 900,
-    "nutrition": 300,
-    "size": "medium",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "tunnel",
-      "needpick",
-      "humanoid",
-      "omnivore",
-      "dwarf",
-      "strong",
-      "lord",
-      "greedy",
-      "jewels",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
-    "symbol": "h",
-    "color": "CLR_BLUE",
-    "name": "dwarf lord",
-    "difficulty": 6,
-    "attacks": [
-      "Weapon 2d4 physical",
-      "Weapon 2d4 physical"
-    ],
-    "baseLevel": 4,
-    "experience": 51,
-    "speed": 6,
-    "baseAC": 10,
-    "baseMR": 10,
-    "alignment": 5,
-    "alignmentName": "lawful",
-    "frequency": 2,
-    "genocidable": true,
-    "weight": 900,
-    "nutrition": 300,
-    "size": "medium",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "tunnel",
-      "needpick",
-      "humanoid",
-      "omnivore",
-      "dwarf",
-      "strong",
-      "lord",
-      "greedy",
-      "jewels",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
+    "id": "PM_DWARF_MUMMY",
     "symbol": "M",
-    "color": "CLR_RED",
-    "name": "dwarf mummy",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 6,
     "attacks": [
       "Claw 1d6 physical"
@@ -3333,85 +3278,10 @@
     ]
   },
   {
-    "symbol": "h",
-    "color": "CLR_MAGENTA",
-    "name": "dwarf queen",
-    "difficulty": 8,
-    "attacks": [
-      "Weapon 2d6 physical",
-      "Weapon 2d6 physical"
-    ],
-    "baseLevel": 6,
-    "experience": 112,
-    "speed": 6,
-    "baseAC": 10,
-    "baseMR": 20,
-    "alignment": 6,
-    "alignmentName": "lawful",
-    "frequency": 1,
-    "genocidable": true,
-    "weight": 900,
-    "nutrition": 300,
-    "size": "medium",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "tunnel",
-      "needpick",
-      "humanoid",
-      "omnivore",
-      "dwarf",
-      "strong",
-      "prince",
-      "greedy",
-      "jewels",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
-    "symbol": "h",
-    "color": "CLR_MAGENTA",
-    "name": "dwarf ruler",
-    "difficulty": 8,
-    "attacks": [
-      "Weapon 2d6 physical",
-      "Weapon 2d6 physical"
-    ],
-    "baseLevel": 6,
-    "experience": 83,
-    "speed": 6,
-    "baseAC": 10,
-    "baseMR": 20,
-    "alignment": 6,
-    "alignmentName": "lawful",
-    "frequency": 1,
-    "genocidable": true,
-    "weight": 900,
-    "nutrition": 300,
-    "size": "medium",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "tunnel",
-      "needpick",
-      "humanoid",
-      "omnivore",
-      "dwarf",
-      "strong",
-      "prince",
-      "greedy",
-      "jewels",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
+    "id": "PM_DWARF_ZOMBIE",
     "symbol": "Z",
-    "color": "CLR_RED",
-    "name": "dwarf zombie",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 3,
     "attacks": [
       "Claw 1d6 physical"
@@ -3447,9 +3317,10 @@
     ]
   },
   {
+    "id": "PM_EARTH_ELEMENTAL",
     "symbol": "E",
-    "color": "CLR_BROWN",
-    "name": "earth elemental",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 10,
     "attacks": [
       "Claw 4d6 physical"
@@ -3486,9 +3357,10 @@
     ]
   },
   {
+    "id": "PM_ELECTRIC_EEL",
     "symbol": ";",
-    "color": "CLR_BRIGHT_BLUE",
-    "name": "electric eel",
+    "color": "bright blue",
+    "colorCode": 12,
     "difficulty": 10,
     "attacks": [
       "Bite 4d6 shock",
@@ -3526,9 +3398,10 @@
     ]
   },
   {
+    "id": "PM_ELF",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "elf",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 1,
     "attacks": [
       "Weapon 1d8 physical"
@@ -3563,9 +3436,10 @@
     ]
   },
   {
+    "id": "PM_ELF_MUMMY",
     "symbol": "M",
-    "color": "CLR_GREEN",
-    "name": "elf mummy",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 7,
     "attacks": [
       "Claw 2d4 physical"
@@ -3600,9 +3474,10 @@
     ]
   },
   {
+    "id": "PM_ELF_ZOMBIE",
     "symbol": "Z",
-    "color": "CLR_GREEN",
-    "name": "elf zombie",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 4,
     "attacks": [
       "Claw 1d7 physical"
@@ -3637,9 +3512,10 @@
     ]
   },
   {
+    "id": "PM_ELF_NOBLE",
     "symbol": "@",
-    "color": "CLR_BRIGHT_BLUE",
-    "name": "elf-lady",
+    "color": "bright blue",
+    "colorCode": 12,
     "difficulty": 11,
     "attacks": [
       "Weapon 2d4 physical",
@@ -3676,87 +3552,10 @@
     ]
   },
   {
+    "id": "PM_ELVEN_MONARCH",
     "symbol": "@",
-    "color": "CLR_BRIGHT_BLUE",
-    "name": "elf-lord",
-    "difficulty": 11,
-    "attacks": [
-      "Weapon 2d4 physical",
-      "Weapon 2d4 physical"
-    ],
-    "baseLevel": 8,
-    "experience": 123,
-    "speed": 12,
-    "baseAC": 10,
-    "baseMR": 20,
-    "alignment": -9,
-    "alignmentName": "chaotic",
-    "frequency": 2,
-    "genocidable": true,
-    "weight": 800,
-    "nutrition": 350,
-    "size": "medium",
-    "resistances": [
-      "Sleep"
-    ],
-    "resistancesConveyed": [
-      "Sleep (53%)"
-    ],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "seeinvis",
-      "elf",
-      "strong",
-      "lord",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
-    "symbol": "@",
-    "color": "CLR_BRIGHT_BLUE",
-    "name": "elf-noble",
-    "difficulty": 11,
-    "attacks": [
-      "Weapon 2d4 physical",
-      "Weapon 2d4 physical"
-    ],
-    "baseLevel": 8,
-    "experience": 123,
-    "speed": 12,
-    "baseAC": 10,
-    "baseMR": 20,
-    "alignment": -9,
-    "alignmentName": "chaotic",
-    "frequency": 2,
-    "genocidable": true,
-    "weight": 800,
-    "nutrition": 350,
-    "size": "medium",
-    "resistances": [
-      "Sleep"
-    ],
-    "resistancesConveyed": [
-      "Sleep (53%)"
-    ],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "seeinvis",
-      "elf",
-      "strong",
-      "lord",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
-    "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "elven monarch",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 11,
     "attacks": [
       "Weapon 2d4 physical",
@@ -3793,87 +3592,10 @@
     ]
   },
   {
-    "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Elvenking",
-    "difficulty": 11,
-    "attacks": [
-      "Weapon 2d4 physical",
-      "Weapon 2d4 physical"
-    ],
-    "baseLevel": 9,
-    "experience": 196,
-    "speed": 12,
-    "baseAC": 10,
-    "baseMR": 25,
-    "alignment": -10,
-    "alignmentName": "chaotic",
-    "frequency": 1,
-    "genocidable": true,
-    "weight": 800,
-    "nutrition": 350,
-    "size": "medium",
-    "resistances": [
-      "Sleep"
-    ],
-    "resistancesConveyed": [
-      "Sleep (60%)"
-    ],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "seeinvis",
-      "elf",
-      "strong",
-      "prince",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
-    "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Elvenqueen",
-    "difficulty": 11,
-    "attacks": [
-      "Weapon 2d4 physical",
-      "Weapon 2d4 physical"
-    ],
-    "baseLevel": 9,
-    "experience": 330,
-    "speed": 12,
-    "baseAC": 10,
-    "baseMR": 25,
-    "alignment": -10,
-    "alignmentName": "chaotic",
-    "frequency": 1,
-    "genocidable": true,
-    "weight": 800,
-    "nutrition": 350,
-    "size": "medium",
-    "resistances": [
-      "Sleep"
-    ],
-    "resistancesConveyed": [
-      "Sleep (60%)"
-    ],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "seeinvis",
-      "elf",
-      "strong",
-      "prince",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
+    "id": "PM_ENERGY_VORTEX",
     "symbol": "v",
-    "color": "CLR_BRIGHT_BLUE",
-    "name": "energy vortex",
+    "color": "bright blue",
+    "colorCode": 12,
     "difficulty": 9,
     "attacks": [
       "Engulf 1d6 shock",
@@ -3913,9 +3635,10 @@
     ]
   },
   {
+    "id": "PM_ERINYS",
     "symbol": "&",
-    "color": "CLR_RED",
-    "name": "erinys",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 10,
     "attacks": [
       "Weapon 2d4 poison"
@@ -3952,9 +3675,10 @@
     ]
   },
   {
+    "id": "PM_ETTIN",
     "symbol": "H",
-    "color": "CLR_BROWN",
-    "name": "ettin",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 13,
     "attacks": [
       "Weapon 2d8 physical",
@@ -3987,9 +3711,10 @@
     ]
   },
   {
+    "id": "PM_ETTIN_MUMMY",
     "symbol": "M",
-    "color": "CLR_BLUE",
-    "name": "ettin mummy",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 8,
     "attacks": [
       "Claw 2d6 physical",
@@ -4025,9 +3750,10 @@
     ]
   },
   {
+    "id": "PM_ETTIN_ZOMBIE",
     "symbol": "Z",
-    "color": "CLR_BLUE",
-    "name": "ettin zombie",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 7,
     "attacks": [
       "Claw 1d10 physical",
@@ -4063,9 +3789,10 @@
     ]
   },
   {
+    "id": "PM_FAMINE",
     "symbol": "&",
-    "color": "CLR_BRIGHT_MAGENTA",
-    "name": "Famine",
+    "color": "bright magenta",
+    "colorCode": 13,
     "difficulty": 34,
     "attacks": [
       "Touch 8d8 hunger",
@@ -4108,9 +3835,10 @@
     ]
   },
   {
+    "id": "PM_FIRE_ANT",
     "symbol": "a",
-    "color": "CLR_RED",
-    "name": "fire ant",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 6,
     "attacks": [
       "Bite 2d4 physical",
@@ -4144,9 +3872,10 @@
     ]
   },
   {
+    "id": "PM_FIRE_ELEMENTAL",
     "symbol": "E",
-    "color": "CLR_YELLOW",
-    "name": "fire elemental",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 10,
     "attacks": [
       "Claw 3d6 fire",
@@ -4185,9 +3914,10 @@
     ]
   },
   {
+    "id": "PM_FIRE_GIANT",
     "symbol": "H",
-    "color": "CLR_YELLOW",
-    "name": "fire giant",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 11,
     "attacks": [
       "Weapon 2d10 physical"
@@ -4224,9 +3954,10 @@
     ]
   },
   {
+    "id": "PM_FIRE_VORTEX",
     "symbol": "v",
-    "color": "CLR_YELLOW",
-    "name": "fire vortex",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 10,
     "attacks": [
       "Engulf 1d10 fire",
@@ -4265,9 +3996,10 @@
     ]
   },
   {
+    "id": "PM_FLAMING_SPHERE",
     "symbol": "e",
-    "color": "CLR_RED",
-    "name": "flaming sphere",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 9,
     "attacks": [
       "Explode 4d6 fire"
@@ -4303,9 +4035,10 @@
     ]
   },
   {
+    "id": "PM_FLESH_GOLEM",
     "symbol": "'",
-    "color": "CLR_RED",
-    "name": "flesh golem",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 10,
     "attacks": [
       "Claw 2d8 physical",
@@ -4346,9 +4079,10 @@
     ]
   },
   {
+    "id": "PM_FLOATING_EYE",
     "symbol": "e",
-    "color": "CLR_BLUE",
-    "name": "floating eye",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 3,
     "attacks": [
       "Passive 0d70 paralysis"
@@ -4379,9 +4113,10 @@
     ]
   },
   {
+    "id": "PM_FOG_CLOUD",
     "symbol": "v",
-    "color": "CLR_GRAY",
-    "name": "fog cloud",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 4,
     "attacks": [
       "Engulf 1d6 physical"
@@ -4418,9 +4153,10 @@
     ]
   },
   {
+    "id": "PM_FOREST_CENTAUR",
     "symbol": "C",
-    "color": "CLR_GREEN",
-    "name": "forest centaur",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 8,
     "attacks": [
       "Weapon 1d8 physical",
@@ -4450,9 +4186,10 @@
     ]
   },
   {
+    "id": "PM_FOX",
     "symbol": "d",
-    "color": "CLR_RED",
-    "name": "fox",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 1,
     "attacks": [
       "Bite 1d3 physical"
@@ -4480,9 +4217,10 @@
     ]
   },
   {
+    "id": "PM_FREEZING_SPHERE",
     "symbol": "e",
-    "color": "CLR_WHITE",
-    "name": "freezing sphere",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 9,
     "attacks": [
       "Explode 4d6 cold"
@@ -4518,9 +4256,10 @@
     ]
   },
   {
+    "id": "PM_FROST_GIANT",
     "symbol": "H",
-    "color": "CLR_WHITE",
-    "name": "frost giant",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 13,
     "attacks": [
       "Weapon 2d12 physical"
@@ -4557,9 +4296,10 @@
     ]
   },
   {
+    "id": "PM_GARGOYLE",
     "symbol": "g",
-    "color": "CLR_BROWN",
-    "name": "gargoyle",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 8,
     "attacks": [
       "Claw 2d6 physical",
@@ -4593,9 +4333,10 @@
     ]
   },
   {
+    "id": "PM_GARTER_SNAKE",
     "symbol": "S",
-    "color": "CLR_GREEN",
-    "name": "garter snake",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 3,
     "attacks": [
       "Bite 1d2 physical"
@@ -4626,9 +4367,10 @@
     ]
   },
   {
+    "id": "PM_GAS_SPORE",
     "symbol": "e",
-    "color": "CLR_GRAY",
-    "name": "gas spore",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 2,
     "attacks": [
       "Boom 4d6 physical"
@@ -4658,9 +4400,10 @@
     ]
   },
   {
+    "id": "PM_GECKO",
     "symbol": ":",
-    "color": "CLR_GREEN",
-    "name": "gecko",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 2,
     "attacks": [
       "Bite 1d3 physical"
@@ -4687,9 +4430,10 @@
     ]
   },
   {
+    "id": "PM_GELATINOUS_CUBE",
     "symbol": "b",
-    "color": "CLR_CYAN",
-    "name": "gelatinous cube",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 8,
     "attacks": [
       "Touch 2d4 paralysis",
@@ -4735,9 +4479,10 @@
     ]
   },
   {
+    "id": "PM_GENETIC_ENGINEER",
     "symbol": "Q",
-    "color": "CLR_GREEN",
-    "name": "genetic engineer",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 14,
     "attacks": [
       "Claw 1d4 polymorph"
@@ -4769,9 +4514,10 @@
     ]
   },
   {
+    "id": "PM_GERYON",
     "symbol": "&",
-    "color": "CLR_MAGENTA",
-    "name": "Geryon",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 36,
     "attacks": [
       "Claw 3d6 physical",
@@ -4812,9 +4558,10 @@
     ]
   },
   {
+    "id": "PM_GHOST",
     "symbol": " ",
-    "color": "CLR_GRAY",
-    "name": "ghost",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 12,
     "attacks": [
       "Touch 1d1 physical"
@@ -4853,9 +4600,10 @@
     ]
   },
   {
+    "id": "PM_GHOUL",
     "symbol": "Z",
-    "color": "CLR_BLACK",
-    "name": "ghoul",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 5,
     "attacks": [
       "Claw 1d2 paralysis",
@@ -4892,9 +4640,10 @@
     ]
   },
   {
+    "id": "PM_GIANT",
     "symbol": "H",
-    "color": "CLR_RED",
-    "name": "giant",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 8,
     "attacks": [
       "Weapon 2d10 physical"
@@ -4927,9 +4676,10 @@
     ]
   },
   {
+    "id": "PM_GIANT_ANT",
     "symbol": "a",
-    "color": "CLR_BROWN",
-    "name": "giant ant",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 4,
     "attacks": [
       "Bite 1d4 physical"
@@ -4957,9 +4707,10 @@
     ]
   },
   {
+    "id": "PM_GIANT_BAT",
     "symbol": "B",
-    "color": "CLR_RED",
-    "name": "giant bat",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 3,
     "attacks": [
       "Bite 1d6 physical"
@@ -4989,9 +4740,10 @@
     ]
   },
   {
+    "id": "PM_GIANT_BEETLE",
     "symbol": "a",
-    "color": "CLR_BLACK",
-    "name": "giant beetle",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 6,
     "attacks": [
       "Bite 3d6 physical"
@@ -5023,9 +4775,10 @@
     ]
   },
   {
+    "id": "PM_GIANT_EEL",
     "symbol": ";",
-    "color": "CLR_CYAN",
-    "name": "giant eel",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 7,
     "attacks": [
       "Bite 3d6 physical",
@@ -5059,9 +4812,10 @@
     ]
   },
   {
+    "id": "PM_GIANT_MIMIC",
     "symbol": "m",
-    "color": "CLR_MAGENTA",
-    "name": "giant mimic",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 11,
     "attacks": [
       "Claw 3d6 sticky",
@@ -5098,9 +4852,10 @@
     ]
   },
   {
+    "id": "PM_GIANT_MUMMY",
     "symbol": "M",
-    "color": "CLR_CYAN",
-    "name": "giant mummy",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 10,
     "attacks": [
       "Claw 3d4 physical",
@@ -5138,9 +4893,10 @@
     ]
   },
   {
+    "id": "PM_GIANT_RAT",
     "symbol": "r",
-    "color": "CLR_BROWN",
-    "name": "giant rat",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 2,
     "attacks": [
       "Bite 1d3 physical"
@@ -5168,9 +4924,10 @@
     ]
   },
   {
+    "id": "PM_GIANT_SPIDER",
     "symbol": "s",
-    "color": "CLR_MAGENTA",
-    "name": "giant spider",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 7,
     "attacks": [
       "Bite 2d4 poison"
@@ -5204,9 +4961,10 @@
     ]
   },
   {
+    "id": "PM_GIANT_ZOMBIE",
     "symbol": "Z",
-    "color": "CLR_CYAN",
-    "name": "giant zombie",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 9,
     "attacks": [
       "Claw 2d8 physical",
@@ -5243,9 +5001,10 @@
     ]
   },
   {
+    "id": "PM_GLASS_GOLEM",
     "symbol": "'",
-    "color": "CLR_CYAN",
-    "name": "glass golem",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 18,
     "attacks": [
       "Claw 2d8 physical",
@@ -5279,9 +5038,10 @@
     ]
   },
   {
+    "id": "PM_GLASS_PIERCER",
     "symbol": "p",
-    "color": "CLR_WHITE",
-    "name": "glass piercer",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 9,
     "attacks": [
       "Bite 4d6 physical"
@@ -5313,9 +5073,10 @@
     ]
   },
   {
+    "id": "PM_GNOME",
     "symbol": "G",
-    "color": "CLR_BROWN",
-    "name": "gnome",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 3,
     "attacks": [
       "Weapon 1d6 physical"
@@ -5344,9 +5105,10 @@
     ]
   },
   {
+    "id": "PM_GNOME_RULER",
     "symbol": "G",
-    "color": "CLR_MAGENTA",
-    "name": "gnome king",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 6,
     "attacks": [
       "Weapon 2d6 physical"
@@ -5376,9 +5138,10 @@
     ]
   },
   {
+    "id": "PM_GNOME_LEADER",
     "symbol": "G",
-    "color": "CLR_BLUE",
-    "name": "gnome lady",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 4,
     "attacks": [
       "Weapon 1d8 physical"
@@ -5408,73 +5171,10 @@
     ]
   },
   {
-    "symbol": "G",
-    "color": "CLR_BLUE",
-    "name": "gnome leader",
-    "difficulty": 4,
-    "attacks": [
-      "Weapon 1d8 physical"
-    ],
-    "baseLevel": 3,
-    "experience": 33,
-    "speed": 8,
-    "baseAC": 10,
-    "baseMR": 4,
-    "alignment": 0,
-    "alignmentName": "neutral",
-    "frequency": 2,
-    "genocidable": true,
-    "weight": 700,
-    "nutrition": 120,
-    "size": "small",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "gnome",
-      "lord",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
-    "symbol": "G",
-    "color": "CLR_BLUE",
-    "name": "gnome lord",
-    "difficulty": 4,
-    "attacks": [
-      "Weapon 1d8 physical"
-    ],
-    "baseLevel": 3,
-    "experience": 33,
-    "speed": 8,
-    "baseAC": 10,
-    "baseMR": 4,
-    "alignment": 0,
-    "alignmentName": "neutral",
-    "frequency": 2,
-    "genocidable": true,
-    "weight": 700,
-    "nutrition": 120,
-    "size": "small",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "gnome",
-      "lord",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
+    "id": "PM_GNOME_MUMMY",
     "symbol": "M",
-    "color": "CLR_RED",
-    "name": "gnome mummy",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 5,
     "attacks": [
       "Claw 1d6 physical"
@@ -5509,73 +5209,10 @@
     ]
   },
   {
-    "symbol": "G",
-    "color": "CLR_MAGENTA",
-    "name": "gnome queen",
-    "difficulty": 6,
-    "attacks": [
-      "Weapon 2d6 physical"
-    ],
-    "baseLevel": 5,
-    "experience": 84,
-    "speed": 10,
-    "baseAC": 10,
-    "baseMR": 20,
-    "alignment": 0,
-    "alignmentName": "neutral",
-    "frequency": 1,
-    "genocidable": true,
-    "weight": 750,
-    "nutrition": 150,
-    "size": "small",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "gnome",
-      "prince",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
-    "symbol": "G",
-    "color": "CLR_MAGENTA",
-    "name": "gnome ruler",
-    "difficulty": 6,
-    "attacks": [
-      "Weapon 2d6 physical"
-    ],
-    "baseLevel": 5,
-    "experience": 61,
-    "speed": 10,
-    "baseAC": 10,
-    "baseMR": 20,
-    "alignment": 0,
-    "alignmentName": "neutral",
-    "frequency": 1,
-    "genocidable": true,
-    "weight": 750,
-    "nutrition": 150,
-    "size": "small",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "gnome",
-      "prince",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
+    "id": "PM_GNOME_ZOMBIE",
     "symbol": "Z",
-    "color": "CLR_BROWN",
-    "name": "gnome zombie",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 2,
     "attacks": [
       "Claw 1d5 physical"
@@ -5611,9 +5248,10 @@
     ]
   },
   {
+    "id": "PM_GNOMISH_WIZARD",
     "symbol": "G",
-    "color": "CLR_BRIGHT_BLUE",
-    "name": "gnomish wizard",
+    "color": "bright blue",
+    "colorCode": 12,
     "difficulty": 5,
     "attacks": [
       "Spell-casting 0d0 magical"
@@ -5642,9 +5280,10 @@
     ]
   },
   {
+    "id": "PM_GOBLIN",
     "symbol": "o",
-    "color": "CLR_GRAY",
-    "name": "goblin",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 1,
     "attacks": [
       "Weapon 1d4 physical"
@@ -5673,9 +5312,10 @@
     ]
   },
   {
+    "id": "PM_GOLD_DRAGON",
     "symbol": "D",
-    "color": "CLR_YELLOW",
-    "name": "gold dragon",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 20,
     "attacks": [
       "Breath 4d6 fire",
@@ -5716,9 +5356,10 @@
     ]
   },
   {
+    "id": "PM_GOLD_GOLEM",
     "symbol": "'",
-    "color": "CLR_YELLOW",
-    "name": "gold golem",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 6,
     "attacks": [
       "Claw 2d3 physical",
@@ -5752,9 +5393,10 @@
     ]
   },
   {
+    "id": "PM_GOLDEN_NAGA",
     "symbol": "N",
-    "color": "CLR_YELLOW",
-    "name": "golden naga",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 13,
     "attacks": [
       "Bite 2d6 physical",
@@ -5789,9 +5431,10 @@
     ]
   },
   {
+    "id": "PM_GOLDEN_NAGA_HATCHLING",
     "symbol": "N",
-    "color": "CLR_YELLOW",
-    "name": "golden naga hatchling",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 4,
     "attacks": [
       "Bite 1d4 physical"
@@ -5824,9 +5467,10 @@
     ]
   },
   {
+    "id": "PM_GRAND_MASTER",
     "symbol": "@",
-    "color": "CLR_BLACK",
-    "name": "Grand Master",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 30,
     "attacks": [
       "Claw 4d10 physical",
@@ -5868,9 +5512,10 @@
     ]
   },
   {
+    "id": "PM_GRAY_DRAGON",
     "symbol": "D",
-    "color": "CLR_GRAY",
-    "name": "gray dragon",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 20,
     "attacks": [
       "Breath 4d6 magic missile",
@@ -5908,9 +5553,10 @@
     ]
   },
   {
+    "id": "PM_GRAY_OOZE",
     "symbol": "P",
-    "color": "CLR_GRAY",
-    "name": "gray ooze",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 4,
     "attacks": [
       "Bite 2d8 rust"
@@ -5953,9 +5599,10 @@
     ]
   },
   {
+    "id": "PM_GRAY_UNICORN",
     "symbol": "u",
-    "color": "CLR_GRAY",
-    "name": "gray unicorn",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 6,
     "attacks": [
       "Butt 1d12 physical",
@@ -5989,9 +5636,10 @@
     ]
   },
   {
+    "id": "PM_GREEN_DRAGON",
     "symbol": "D",
-    "color": "CLR_GREEN",
-    "name": "green dragon",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 20,
     "attacks": [
       "Breath 4d6 poison",
@@ -6034,9 +5682,10 @@
     ]
   },
   {
+    "id": "PM_GREEN_MOLD",
     "symbol": "F",
-    "color": "CLR_GREEN",
-    "name": "green mold",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 2,
     "attacks": [
       "Passive 0d4 acid"
@@ -6074,9 +5723,10 @@
     ]
   },
   {
+    "id": "PM_GREEN_SLIME",
     "symbol": "P",
-    "color": "CLR_GREEN",
-    "name": "green slime",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 8,
     "attacks": [
       "Touch 1d4 sliming",
@@ -6120,9 +5770,10 @@
     ]
   },
   {
+    "id": "PM_GREEN_ELF",
     "symbol": "@",
-    "color": "CLR_BRIGHT_GREEN",
-    "name": "Green-elf",
+    "color": "bright green",
+    "colorCode": 10,
     "difficulty": 7,
     "attacks": [
       "Weapon 2d4 physical"
@@ -6156,9 +5807,10 @@
     ]
   },
   {
+    "id": "PM_GREMLIN",
     "symbol": "g",
-    "color": "CLR_GREEN",
-    "name": "gremlin",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 8,
     "attacks": [
       "Claw 1d6 physical",
@@ -6193,9 +5845,10 @@
     ]
   },
   {
+    "id": "PM_GREY_ELF",
     "symbol": "@",
-    "color": "CLR_GRAY",
-    "name": "Grey-elf",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 8,
     "attacks": [
       "Weapon 2d4 physical"
@@ -6229,9 +5882,10 @@
     ]
   },
   {
+    "id": "PM_GRID_BUG",
     "symbol": "x",
-    "color": "CLR_MAGENTA",
-    "name": "grid bug",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 1,
     "attacks": [
       "Bite 1d1 shock"
@@ -6261,9 +5915,10 @@
     ]
   },
   {
+    "id": "PM_GUARD",
     "symbol": "@",
-    "color": "CLR_BLUE",
-    "name": "guard",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 14,
     "attacks": [
       "Weapon 4d10 physical"
@@ -6295,9 +5950,10 @@
     ]
   },
   {
+    "id": "PM_GUARDIAN_NAGA",
     "symbol": "N",
-    "color": "CLR_GREEN",
-    "name": "guardian naga",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 17,
     "attacks": [
       "Spit 1d6 poison",
@@ -6335,9 +5991,10 @@
     ]
   },
   {
+    "id": "PM_GUARDIAN_NAGA_HATCHLING",
     "symbol": "N",
-    "color": "CLR_GREEN",
-    "name": "guardian naga hatchling",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 4,
     "attacks": [
       "Bite 1d4 physical"
@@ -6370,9 +6027,10 @@
     ]
   },
   {
+    "id": "PM_GUIDE",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "guide",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 8,
     "attacks": [
       "Weapon 1d6 physical",
@@ -6405,9 +6063,10 @@
     ]
   },
   {
+    "id": "PM_HEALER",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "healer",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d6 physical"
@@ -6439,9 +6098,10 @@
     ]
   },
   {
+    "id": "PM_HELL_HOUND",
     "symbol": "d",
-    "color": "CLR_RED",
-    "name": "hell hound",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 14,
     "attacks": [
       "Bite 3d6 physical",
@@ -6475,9 +6135,10 @@
     ]
   },
   {
+    "id": "PM_HELL_HOUND_PUP",
     "symbol": "d",
-    "color": "CLR_RED",
-    "name": "hell hound pup",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 9,
     "attacks": [
       "Bite 2d6 physical",
@@ -6510,9 +6171,10 @@
     ]
   },
   {
+    "id": "PM_HEZROU",
     "symbol": "&",
-    "color": "CLR_GREEN",
-    "name": "hezrou",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 12,
     "attacks": [
       "Claw 1d3 physical",
@@ -6548,9 +6210,10 @@
     ]
   },
   {
+    "id": "PM_HIGH_CLERIC",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "high cleric",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 30,
     "attacks": [
       "Weapon 4d10 physical",
@@ -6591,95 +6254,10 @@
     ]
   },
   {
-    "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "high priest",
-    "difficulty": 30,
-    "attacks": [
-      "Weapon 4d10 physical",
-      "Kick 2d8 physical",
-      "Spell-casting 2d8 clerical",
-      "Spell-casting 2d8 clerical"
-    ],
-    "baseLevel": 25,
-    "experience": 1054,
-    "speed": 15,
-    "baseAC": 7,
-    "baseMR": 70,
-    "alignment": 0,
-    "alignmentName": "neutral",
-    "frequency": 0,
-    "genocidable": false,
-    "weight": 1450,
-    "nutrition": 400,
-    "size": "medium",
-    "resistances": [
-      "Fire",
-      "Shock",
-      "Sleep",
-      "Poison"
-    ],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "seeinvis",
-      "omnivore",
-      "nopoly",
-      "human",
-      "prince",
-      "nasty",
-      "collect",
-      "magic",
-      "infravisible"
-    ]
-  },
-  {
-    "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "high priestess",
-    "difficulty": 30,
-    "attacks": [
-      "Weapon 4d10 physical",
-      "Kick 2d8 physical",
-      "Spell-casting 2d8 clerical",
-      "Spell-casting 2d8 clerical"
-    ],
-    "baseLevel": 25,
-    "experience": 1054,
-    "speed": 15,
-    "baseAC": 7,
-    "baseMR": 70,
-    "alignment": 0,
-    "alignmentName": "neutral",
-    "frequency": 0,
-    "genocidable": false,
-    "weight": 1450,
-    "nutrition": 400,
-    "size": "medium",
-    "resistances": [
-      "Fire",
-      "Shock",
-      "Sleep",
-      "Poison"
-    ],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "seeinvis",
-      "omnivore",
-      "nopoly",
-      "human",
-      "prince",
-      "nasty",
-      "collect",
-      "magic",
-      "infravisible"
-    ]
-  },
-  {
+    "id": "PM_HILL_GIANT",
     "symbol": "H",
-    "color": "CLR_CYAN",
-    "name": "hill giant",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 10,
     "attacks": [
       "Weapon 2d8 physical"
@@ -6712,9 +6290,10 @@
     ]
   },
   {
+    "id": "PM_HILL_ORC",
     "symbol": "o",
-    "color": "CLR_YELLOW",
-    "name": "hill orc",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 4,
     "attacks": [
       "Weapon 1d6 physical"
@@ -6748,9 +6327,10 @@
     ]
   },
   {
+    "id": "PM_HIPPOCRATES",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Hippocrates",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 26,
     "attacks": [
       "Weapon 1d6 physical",
@@ -6787,9 +6367,10 @@
     ]
   },
   {
+    "id": "PM_HOBBIT",
     "symbol": "h",
-    "color": "CLR_GREEN",
-    "name": "hobbit",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 2,
     "attacks": [
       "Weapon 1d6 physical"
@@ -6817,9 +6398,10 @@
     ]
   },
   {
+    "id": "PM_HOBGOBLIN",
     "symbol": "o",
-    "color": "CLR_BROWN",
-    "name": "hobgoblin",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 3,
     "attacks": [
       "Weapon 1d6 physical"
@@ -6849,9 +6431,10 @@
     ]
   },
   {
+    "id": "PM_HOMUNCULUS",
     "symbol": "i",
-    "color": "CLR_GREEN",
-    "name": "homunculus",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 3,
     "attacks": [
       "Bite 1d3 sleep"
@@ -6885,9 +6468,10 @@
     ]
   },
   {
+    "id": "PM_HORNED_DEVIL",
     "symbol": "&",
-    "color": "CLR_BROWN",
-    "name": "horned devil",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 9,
     "attacks": [
       "Weapon 1d4 physical",
@@ -6924,9 +6508,10 @@
     ]
   },
   {
+    "id": "PM_HORSE",
     "symbol": "u",
-    "color": "CLR_BROWN",
-    "name": "horse",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 7,
     "attacks": [
       "Kick 1d8 physical",
@@ -6957,9 +6542,10 @@
     ]
   },
   {
+    "id": "PM_HOUSECAT",
     "symbol": "f",
-    "color": "CLR_WHITE",
-    "name": "housecat",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 5,
     "attacks": [
       "Bite 1d6 physical"
@@ -6988,9 +6574,10 @@
     ]
   },
   {
+    "id": "PM_HUMAN",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "human",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 2,
     "attacks": [
       "Weapon 1d6 physical"
@@ -7020,9 +6607,10 @@
     ]
   },
   {
+    "id": "PM_HUMAN_MUMMY",
     "symbol": "M",
-    "color": "CLR_GRAY",
-    "name": "human mummy",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 7,
     "attacks": [
       "Claw 2d4 physical",
@@ -7057,9 +6645,10 @@
     ]
   },
   {
+    "id": "PM_HUMAN_ZOMBIE",
     "symbol": "Z",
-    "color": "CLR_WHITE",
-    "name": "human zombie",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 5,
     "attacks": [
       "Claw 1d8 physical"
@@ -7093,9 +6682,10 @@
     ]
   },
   {
+    "id": "PM_HUNTER",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "hunter",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Weapon 1d4 physical"
@@ -7128,9 +6718,10 @@
     ]
   },
   {
+    "id": "PM_ICE_DEVIL",
     "symbol": "&",
-    "color": "CLR_WHITE",
-    "name": "ice devil",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 15,
     "attacks": [
       "Claw 1d4 physical",
@@ -7169,9 +6760,10 @@
     ]
   },
   {
+    "id": "PM_ICE_TROLL",
     "symbol": "T",
-    "color": "CLR_WHITE",
-    "name": "ice troll",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 2d6 physical",
@@ -7208,9 +6800,10 @@
     ]
   },
   {
+    "id": "PM_ICE_VORTEX",
     "symbol": "v",
-    "color": "CLR_CYAN",
-    "name": "ice vortex",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 7,
     "attacks": [
       "Engulf 1d6 cold"
@@ -7247,9 +6840,10 @@
     ]
   },
   {
+    "id": "PM_IGUANA",
     "symbol": ":",
-    "color": "CLR_BROWN",
-    "name": "iguana",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 3,
     "attacks": [
       "Bite 1d4 physical"
@@ -7276,9 +6870,10 @@
     ]
   },
   {
+    "id": "PM_IMP",
     "symbol": "i",
-    "color": "CLR_RED",
-    "name": "imp",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 4,
     "attacks": [
       "Claw 1d4 physical"
@@ -7306,48 +6901,10 @@
     ]
   },
   {
-    "symbol": "&",
-    "color": "CLR_GRAY",
-    "name": "incubus",
-    "difficulty": 8,
-    "attacks": [
-      "Bite 0d0 seduction",
-      "Claw 1d3 physical",
-      "Claw 1d3 physical"
-    ],
-    "baseLevel": 6,
-    "experience": 122,
-    "speed": 12,
-    "baseAC": 0,
-    "baseMR": 70,
-    "alignment": -9,
-    "alignmentName": "chaotic",
-    "frequency": 1,
-    "genocidable": false,
-    "weight": 1450,
-    "nutrition": 400,
-    "size": "medium",
-    "resistances": [
-      "Fire",
-      "Poison"
-    ],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "fly",
-      "pois",
-      "demon",
-      "stalk",
-      "hostile",
-      "nasty",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
+    "id": "PM_IRON_GOLEM",
     "symbol": "'",
-    "color": "CLR_CYAN",
-    "name": "iron golem",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 22,
     "attacks": [
       "Weapon 4d10 physical",
@@ -7385,9 +6942,10 @@
     ]
   },
   {
+    "id": "PM_IRON_PIERCER",
     "symbol": "p",
-    "color": "CLR_CYAN",
-    "name": "iron piercer",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 6,
     "attacks": [
       "Bite 3d6 physical"
@@ -7417,9 +6975,10 @@
     ]
   },
   {
+    "id": "PM_IXOTH",
     "symbol": "D",
-    "color": "CLR_RED",
-    "name": "Ixoth",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 22,
     "attacks": [
       "Breath 8d6 fire",
@@ -7466,9 +7025,10 @@
     ]
   },
   {
+    "id": "PM_JABBERWOCK",
     "symbol": "J",
-    "color": "CLR_ORANGE",
-    "name": "jabberwock",
+    "color": "orange",
+    "colorCode": 9,
     "difficulty": 18,
     "attacks": [
       "Bite 2d10 physical",
@@ -7502,9 +7062,10 @@
     ]
   },
   {
+    "id": "PM_JACKAL",
     "symbol": "d",
-    "color": "CLR_BROWN",
-    "name": "jackal",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 1,
     "attacks": [
       "Bite 1d2 physical"
@@ -7532,9 +7093,10 @@
     ]
   },
   {
+    "id": "PM_JAGUAR",
     "symbol": "f",
-    "color": "CLR_BROWN",
-    "name": "jaguar",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 6,
     "attacks": [
       "Claw 1d4 physical",
@@ -7565,9 +7127,10 @@
     ]
   },
   {
+    "id": "PM_JELLYFISH",
     "symbol": ";",
-    "color": "CLR_BLUE",
-    "name": "jellyfish",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 5,
     "attacks": [
       "Sting 3d3 poison"
@@ -7601,9 +7164,10 @@
     ]
   },
   {
+    "id": "PM_JUIBLEX",
     "symbol": "&",
-    "color": "CLR_BRIGHT_GREEN",
-    "name": "Juiblex",
+    "color": "bright green",
+    "colorCode": 10,
     "difficulty": 26,
     "attacks": [
       "Engulf 4d10 disease",
@@ -7647,9 +7211,10 @@
     ]
   },
   {
+    "id": "PM_KEYSTONE_KOP",
     "symbol": "K",
-    "color": "CLR_BLUE",
-    "name": "Keystone Kop",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 3,
     "attacks": [
       "Weapon 1d4 physical"
@@ -7679,9 +7244,10 @@
     ]
   },
   {
+    "id": "PM_KI_RIN",
     "symbol": "A",
-    "color": "CLR_YELLOW",
-    "name": "ki-rin",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 21,
     "attacks": [
       "Kick 2d4 physical",
@@ -7719,9 +7285,10 @@
     ]
   },
   {
+    "id": "PM_KILLER_BEE",
     "symbol": "a",
-    "color": "CLR_YELLOW",
-    "name": "killer bee",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 6,
     "attacks": [
       "Sting 1d3 poison"
@@ -7754,9 +7321,10 @@
     ]
   },
   {
+    "id": "PM_KING_ARTHUR",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "King Arthur",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 24,
     "attacks": [
       "Weapon 4d10 physical",
@@ -7790,9 +7358,10 @@
     ]
   },
   {
+    "id": "PM_KITTEN",
     "symbol": "f",
-    "color": "CLR_WHITE",
-    "name": "kitten",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 3,
     "attacks": [
       "Bite 1d6 physical"
@@ -7822,9 +7391,10 @@
     ]
   },
   {
+    "id": "PM_KNIGHT",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "knight",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d6 physical",
@@ -7855,9 +7425,10 @@
     ]
   },
   {
+    "id": "PM_KOBOLD",
     "symbol": "k",
-    "color": "CLR_BROWN",
-    "name": "kobold",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 1,
     "attacks": [
       "Weapon 1d4 physical"
@@ -7889,9 +7460,10 @@
     ]
   },
   {
+    "id": "PM_KOBOLD_LEADER",
     "symbol": "k",
-    "color": "CLR_MAGENTA",
-    "name": "kobold lady",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 3,
     "attacks": [
       "Weapon 2d4 physical"
@@ -7924,79 +7496,10 @@
     ]
   },
   {
-    "symbol": "k",
-    "color": "CLR_MAGENTA",
-    "name": "kobold leader",
-    "difficulty": 3,
-    "attacks": [
-      "Weapon 2d4 physical"
-    ],
-    "baseLevel": 2,
-    "experience": 22,
-    "speed": 6,
-    "baseAC": 10,
-    "baseMR": 0,
-    "alignment": -4,
-    "alignmentName": "chaotic",
-    "frequency": 1,
-    "genocidable": true,
-    "weight": 500,
-    "nutrition": 200,
-    "size": "small",
-    "resistances": [
-      "Poison"
-    ],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "pois",
-      "omnivore",
-      "hostile",
-      "lord",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
-    "symbol": "k",
-    "color": "CLR_MAGENTA",
-    "name": "kobold lord",
-    "difficulty": 3,
-    "attacks": [
-      "Weapon 2d4 physical"
-    ],
-    "baseLevel": 2,
-    "experience": 22,
-    "speed": 6,
-    "baseAC": 10,
-    "baseMR": 0,
-    "alignment": -4,
-    "alignmentName": "chaotic",
-    "frequency": 1,
-    "genocidable": true,
-    "weight": 500,
-    "nutrition": 200,
-    "size": "small",
-    "resistances": [
-      "Poison"
-    ],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "pois",
-      "omnivore",
-      "hostile",
-      "lord",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
+    "id": "PM_KOBOLD_MUMMY",
     "symbol": "M",
-    "color": "CLR_BROWN",
-    "name": "kobold mummy",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 4,
     "attacks": [
       "Claw 1d4 physical"
@@ -8030,9 +7533,10 @@
     ]
   },
   {
+    "id": "PM_KOBOLD_SHAMAN",
     "symbol": "k",
-    "color": "CLR_BRIGHT_BLUE",
-    "name": "kobold shaman",
+    "color": "bright blue",
+    "colorCode": 12,
     "difficulty": 4,
     "attacks": [
       "Spell-casting 0d0 magical"
@@ -8064,9 +7568,10 @@
     ]
   },
   {
+    "id": "PM_KOBOLD_ZOMBIE",
     "symbol": "Z",
-    "color": "CLR_BROWN",
-    "name": "kobold zombie",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 1,
     "attacks": [
       "Claw 1d4 physical"
@@ -8101,9 +7606,10 @@
     ]
   },
   {
+    "id": "PM_KOP_KAPTAIN",
     "symbol": "K",
-    "color": "CLR_MAGENTA",
-    "name": "Kop Kaptain",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 6,
     "attacks": [
       "Weapon 2d6 physical"
@@ -8134,9 +7640,10 @@
     ]
   },
   {
+    "id": "PM_KOP_LIEUTENANT",
     "symbol": "K",
-    "color": "CLR_CYAN",
-    "name": "Kop Lieutenant",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 5,
     "attacks": [
       "Weapon 1d8 physical"
@@ -8167,9 +7674,10 @@
     ]
   },
   {
+    "id": "PM_KOP_SERGEANT",
     "symbol": "K",
-    "color": "CLR_BLUE",
-    "name": "Kop Sergeant",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 4,
     "attacks": [
       "Weapon 1d6 physical"
@@ -8200,9 +7708,10 @@
     ]
   },
   {
+    "id": "PM_KRAKEN",
     "symbol": ";",
-    "color": "CLR_RED",
-    "name": "kraken",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 22,
     "attacks": [
       "Claw 2d4 physical",
@@ -8237,9 +7746,10 @@
     ]
   },
   {
+    "id": "PM_LARGE_CAT",
     "symbol": "f",
-    "color": "CLR_WHITE",
-    "name": "large cat",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Bite 2d4 physical"
@@ -8269,9 +7779,10 @@
     ]
   },
   {
+    "id": "PM_LARGE_DOG",
     "symbol": "d",
-    "color": "CLR_WHITE",
-    "name": "large dog",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Bite 2d4 physical"
@@ -8300,9 +7811,10 @@
     ]
   },
   {
+    "id": "PM_LARGE_KOBOLD",
     "symbol": "k",
-    "color": "CLR_RED",
-    "name": "large kobold",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 2,
     "attacks": [
       "Weapon 1d6 physical"
@@ -8334,9 +7846,10 @@
     ]
   },
   {
+    "id": "PM_LARGE_MIMIC",
     "symbol": "m",
-    "color": "CLR_RED",
-    "name": "large mimic",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 9,
     "attacks": [
       "Claw 3d4 sticky"
@@ -8372,9 +7885,10 @@
     ]
   },
   {
+    "id": "PM_LEATHER_GOLEM",
     "symbol": "'",
-    "color": "CLR_BROWN",
-    "name": "leather golem",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 7,
     "attacks": [
       "Claw 1d6 physical",
@@ -8406,9 +7920,10 @@
     ]
   },
   {
+    "id": "PM_LEMURE",
     "symbol": "i",
-    "color": "CLR_BROWN",
-    "name": "lemure",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 5,
     "attacks": [
       "Claw 1d3 physical"
@@ -8444,9 +7959,10 @@
     ]
   },
   {
+    "id": "PM_LEOCROTTA",
     "symbol": "q",
-    "color": "CLR_RED",
-    "name": "leocrotta",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 8,
     "attacks": [
       "Claw 2d6 physical",
@@ -8477,9 +7993,10 @@
     ]
   },
   {
+    "id": "PM_LEPRECHAUN",
     "symbol": "l",
-    "color": "CLR_GREEN",
-    "name": "leprechaun",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 4,
     "attacks": [
       "Claw 1d2 gold theft"
@@ -8507,9 +8024,10 @@
     ]
   },
   {
+    "id": "PM_LICH",
     "symbol": "L",
-    "color": "CLR_BROWN",
-    "name": "lich",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 14,
     "attacks": [
       "Touch 1d10 cold",
@@ -8547,9 +8065,10 @@
     ]
   },
   {
+    "id": "PM_LICHEN",
     "symbol": "F",
-    "color": "CLR_BRIGHT_GREEN",
-    "name": "lichen",
+    "color": "bright green",
+    "colorCode": 10,
     "difficulty": 1,
     "attacks": [
       "Touch 0d0 sticky"
@@ -8580,9 +8099,10 @@
     ]
   },
   {
+    "id": "PM_LIEUTENANT",
     "symbol": "@",
-    "color": "CLR_GREEN",
-    "name": "lieutenant",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 12,
     "attacks": [
       "Weapon 3d4 physical",
@@ -8616,9 +8136,10 @@
     ]
   },
   {
+    "id": "PM_LITTLE_DOG",
     "symbol": "d",
-    "color": "CLR_WHITE",
-    "name": "little dog",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 3,
     "attacks": [
       "Bite 1d6 physical"
@@ -8646,9 +8167,10 @@
     ]
   },
   {
+    "id": "PM_LIZARD",
     "symbol": ":",
-    "color": "CLR_GREEN",
-    "name": "lizard",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 6,
     "attacks": [
       "Bite 1d6 physical"
@@ -8679,9 +8201,10 @@
     ]
   },
   {
+    "id": "PM_LONG_WORM",
     "symbol": "w",
-    "color": "CLR_BROWN",
-    "name": "long worm",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 10,
     "attacks": [
       "Bite 2d4 physical"
@@ -8713,9 +8236,10 @@
     ]
   },
   {
+    "id": "PM_LONG_WORM_TAIL",
     "symbol": "~",
-    "color": "CLR_BROWN",
-    "name": "long worm tail",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 1,
     "attacks": [],
     "baseLevel": 0,
@@ -8729,6 +8253,7 @@
     "genocidable": false,
     "weight": 0,
     "nutrition": 0,
+    "size": "tiny",
     "resistances": [],
     "resistancesConveyed": [],
     "attributes": [
@@ -8736,9 +8261,10 @@
     ]
   },
   {
+    "id": "PM_LORD_CARNARVON",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Lord Carnarvon",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 24,
     "attacks": [
       "Weapon 4d10 physical",
@@ -8774,9 +8300,10 @@
     ]
   },
   {
+    "id": "PM_LORD_SATO",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Lord Sato",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 24,
     "attacks": [
       "Weapon 4d10 physical",
@@ -8810,9 +8337,10 @@
     ]
   },
   {
+    "id": "PM_LORD_SURTUR",
     "symbol": "H",
-    "color": "CLR_MAGENTA",
-    "name": "Lord Surtur",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 19,
     "attacks": [
       "Weapon 2d10 physical",
@@ -8856,9 +8384,10 @@
     ]
   },
   {
+    "id": "PM_LURKER_ABOVE",
     "symbol": "t",
-    "color": "CLR_GRAY",
-    "name": "lurker above",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 12,
     "attacks": [
       "Engulf 1d6 wrap",
@@ -8892,9 +8421,10 @@
     ]
   },
   {
+    "id": "PM_LYNX",
     "symbol": "f",
-    "color": "CLR_CYAN",
-    "name": "lynx",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 7,
     "attacks": [
       "Claw 1d4 physical",
@@ -8925,9 +8455,10 @@
     ]
   },
   {
+    "id": "PM_MAIL_DAEMON",
     "symbol": "&",
-    "color": "CLR_BRIGHT_BLUE",
-    "name": "mail daemon",
+    "color": "bright blue",
+    "colorCode": 12,
     "difficulty": 26,
     "attacks": [],
     "baseLevel": 56,
@@ -8966,9 +8497,10 @@
     ]
   },
   {
+    "id": "PM_MANES",
     "symbol": "i",
-    "color": "CLR_RED",
-    "name": "manes",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 3,
     "attacks": [
       "Claw 1d3 physical",
@@ -9001,9 +8533,10 @@
     ]
   },
   {
+    "id": "PM_MARILITH",
     "symbol": "&",
-    "color": "CLR_RED",
-    "name": "marilith",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 11,
     "attacks": [
       "Weapon 2d4 physical",
@@ -9046,9 +8579,10 @@
     ]
   },
   {
+    "id": "PM_MASTER_ASSASSIN",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Master Assassin",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 20,
     "attacks": [
       "Weapon 2d6 poison",
@@ -9087,9 +8621,10 @@
     ]
   },
   {
+    "id": "PM_MASTER_KAEN",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Master Kaen",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 31,
     "attacks": [
       "Claw 16d2 physical",
@@ -9133,9 +8668,10 @@
     ]
   },
   {
+    "id": "PM_MASTER_LICH",
     "symbol": "L",
-    "color": "CLR_MAGENTA",
-    "name": "master lich",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 21,
     "attacks": [
       "Touch 3d6 cold",
@@ -9175,9 +8711,10 @@
     ]
   },
   {
+    "id": "PM_MASTER_MIND_FLAYER",
     "symbol": "h",
-    "color": "CLR_BRIGHT_MAGENTA",
-    "name": "master mind flayer",
+    "color": "bright magenta",
+    "colorCode": 13,
     "difficulty": 19,
     "attacks": [
       "Weapon 1d8 physical",
@@ -9216,9 +8753,10 @@
     ]
   },
   {
+    "id": "PM_MASTER_OF_THIEVES",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Master of Thieves",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 24,
     "attacks": [
       "Weapon 4d10 physical",
@@ -9257,9 +8795,10 @@
     ]
   },
   {
+    "id": "PM_MASTODON",
     "symbol": "q",
-    "color": "CLR_BLACK",
-    "name": "mastodon",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 22,
     "attacks": [
       "Butt 4d8 physical",
@@ -9290,9 +8829,10 @@
     ]
   },
   {
+    "id": "PM_MEDUSA",
     "symbol": "@",
-    "color": "CLR_BRIGHT_GREEN",
-    "name": "Medusa",
+    "color": "bright green",
+    "colorCode": 10,
     "difficulty": 25,
     "attacks": [
       "Weapon 2d4 physical",
@@ -9335,9 +8875,10 @@
     ]
   },
   {
+    "id": "PM_MIND_FLAYER",
     "symbol": "h",
-    "color": "CLR_BRIGHT_MAGENTA",
-    "name": "mind flayer",
+    "color": "bright magenta",
+    "colorCode": 13,
     "difficulty": 13,
     "attacks": [
       "Weapon 1d4 physical",
@@ -9374,9 +8915,10 @@
     ]
   },
   {
+    "id": "PM_MINION_OF_HUHETOTL",
     "symbol": "&",
-    "color": "CLR_ORANGE",
-    "name": "Minion of Huhetotl",
+    "color": "orange",
+    "colorCode": 9,
     "difficulty": 23,
     "attacks": [
       "Weapon 8d4 physical",
@@ -9418,9 +8960,10 @@
     ]
   },
   {
+    "id": "PM_MINOTAUR",
     "symbol": "H",
-    "color": "CLR_BROWN",
-    "name": "minotaur",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 17,
     "attacks": [
       "Claw 3d10 physical",
@@ -9453,9 +8996,10 @@
     ]
   },
   {
+    "id": "PM_MONK",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "monk",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 11,
     "attacks": [
       "Claw 1d8 physical",
@@ -9486,9 +9030,10 @@
     ]
   },
   {
+    "id": "PM_MONKEY",
     "symbol": "Y",
-    "color": "CLR_GRAY",
-    "name": "monkey",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 4,
     "attacks": [
       "Claw 0d0 item theft",
@@ -9516,9 +9061,10 @@
     ]
   },
   {
+    "id": "PM_MORDOR_ORC",
     "symbol": "o",
-    "color": "CLR_BLUE",
-    "name": "Mordor orc",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 5,
     "attacks": [
       "Weapon 1d6 physical"
@@ -9552,9 +9098,10 @@
     ]
   },
   {
+    "id": "PM_MOUNTAIN_CENTAUR",
     "symbol": "C",
-    "color": "CLR_CYAN",
-    "name": "mountain centaur",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 9,
     "attacks": [
       "Weapon 1d10 physical",
@@ -9585,9 +9132,10 @@
     ]
   },
   {
+    "id": "PM_MOUNTAIN_NYMPH",
     "symbol": "n",
-    "color": "CLR_BROWN",
-    "name": "mountain nymph",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 5,
     "attacks": [
       "Claw 0d0 item theft",
@@ -9617,9 +9165,10 @@
     ]
   },
   {
+    "id": "PM_MUMAK",
     "symbol": "q",
-    "color": "CLR_GRAY",
-    "name": "mumak",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 7,
     "attacks": [
       "Butt 4d12 physical",
@@ -9650,9 +9199,10 @@
     ]
   },
   {
+    "id": "PM_NALFESHNEE",
     "symbol": "&",
-    "color": "CLR_RED",
-    "name": "nalfeshnee",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 15,
     "attacks": [
       "Claw 1d4 physical",
@@ -9689,9 +9239,10 @@
     ]
   },
   {
+    "id": "PM_NALZOK",
     "symbol": "&",
-    "color": "CLR_ORANGE",
-    "name": "Nalzok",
+    "color": "orange",
+    "colorCode": 9,
     "difficulty": 23,
     "attacks": [
       "Weapon 8d4 physical",
@@ -9734,9 +9285,10 @@
     ]
   },
   {
+    "id": "PM_NAZGUL",
     "symbol": "W",
-    "color": "CLR_MAGENTA",
-    "name": "Nazgul",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 17,
     "attacks": [
       "Weapon 1d4 drain life",
@@ -9774,9 +9326,10 @@
     ]
   },
   {
+    "id": "PM_NEANDERTHAL",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "neanderthal",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Weapon 2d4 physical"
@@ -9807,9 +9360,10 @@
     ]
   },
   {
+    "id": "PM_NEFERET_THE_GREEN",
     "symbol": "@",
-    "color": "CLR_GREEN",
-    "name": "Neferet the Green",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 25,
     "attacks": [
       "Weapon 4d10 physical",
@@ -9844,9 +9398,10 @@
     ]
   },
   {
+    "id": "PM_NEWT",
     "symbol": ":",
-    "color": "CLR_YELLOW",
-    "name": "newt",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 1,
     "attacks": [
       "Bite 1d2 physical"
@@ -9875,9 +9430,10 @@
     ]
   },
   {
+    "id": "PM_NINJA",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "ninja",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Weapon 1d8 physical",
@@ -9909,9 +9465,10 @@
     ]
   },
   {
+    "id": "PM_NORN",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Norn",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 24,
     "attacks": [
       "Weapon 4d10 physical",
@@ -9947,9 +9504,10 @@
     ]
   },
   {
+    "id": "PM_NURSE",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "nurse",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 13,
     "attacks": [
       "Claw 2d6 healing"
@@ -9982,9 +9540,10 @@
     ]
   },
   {
+    "id": "PM_OCHRE_JELLY",
     "symbol": "j",
-    "color": "CLR_BROWN",
-    "name": "ochre jelly",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 8,
     "attacks": [
       "Engulf 3d6 acid",
@@ -10024,9 +9583,10 @@
     ]
   },
   {
+    "id": "PM_OGRE",
     "symbol": "O",
-    "color": "CLR_BROWN",
-    "name": "ogre",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 7,
     "attacks": [
       "Weapon 2d5 physical"
@@ -10057,9 +9617,10 @@
     ]
   },
   {
+    "id": "PM_OGRE_TYRANT",
     "symbol": "O",
-    "color": "CLR_MAGENTA",
-    "name": "ogre king",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 11,
     "attacks": [
       "Weapon 3d5 physical"
@@ -10091,9 +9652,10 @@
     ]
   },
   {
+    "id": "PM_OGRE_LEADER",
     "symbol": "O",
-    "color": "CLR_RED",
-    "name": "ogre lady",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 9,
     "attacks": [
       "Weapon 2d6 physical"
@@ -10125,145 +9687,10 @@
     ]
   },
   {
-    "symbol": "O",
-    "color": "CLR_RED",
-    "name": "ogre leader",
-    "difficulty": 9,
-    "attacks": [
-      "Weapon 2d6 physical"
-    ],
-    "baseLevel": 7,
-    "experience": 97,
-    "speed": 12,
-    "baseAC": 3,
-    "baseMR": 30,
-    "alignment": -5,
-    "alignmentName": "chaotic",
-    "frequency": 2,
-    "genocidable": true,
-    "weight": 1700,
-    "nutrition": 700,
-    "size": "large",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "carnivore",
-      "strong",
-      "lord",
-      "greedy",
-      "jewels",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
-    "symbol": "O",
-    "color": "CLR_RED",
-    "name": "ogre lord",
-    "difficulty": 9,
-    "attacks": [
-      "Weapon 2d6 physical"
-    ],
-    "baseLevel": 7,
-    "experience": 97,
-    "speed": 12,
-    "baseAC": 3,
-    "baseMR": 30,
-    "alignment": -5,
-    "alignmentName": "chaotic",
-    "frequency": 2,
-    "genocidable": true,
-    "weight": 1700,
-    "nutrition": 700,
-    "size": "large",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "carnivore",
-      "strong",
-      "lord",
-      "greedy",
-      "jewels",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
-    "symbol": "O",
-    "color": "CLR_MAGENTA",
-    "name": "ogre queen",
-    "difficulty": 11,
-    "attacks": [
-      "Weapon 3d5 physical"
-    ],
-    "baseLevel": 9,
-    "experience": 194,
-    "speed": 14,
-    "baseAC": 4,
-    "baseMR": 60,
-    "alignment": -7,
-    "alignmentName": "chaotic",
-    "frequency": 2,
-    "genocidable": true,
-    "weight": 1700,
-    "nutrition": 750,
-    "size": "large",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "carnivore",
-      "strong",
-      "prince",
-      "greedy",
-      "jewels",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
-    "symbol": "O",
-    "color": "CLR_MAGENTA",
-    "name": "ogre tyrant",
-    "difficulty": 11,
-    "attacks": [
-      "Weapon 3d5 physical"
-    ],
-    "baseLevel": 9,
-    "experience": 194,
-    "speed": 14,
-    "baseAC": 4,
-    "baseMR": 60,
-    "alignment": -7,
-    "alignmentName": "chaotic",
-    "frequency": 2,
-    "genocidable": true,
-    "weight": 1700,
-    "nutrition": 750,
-    "size": "large",
-    "resistances": [],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "carnivore",
-      "strong",
-      "prince",
-      "greedy",
-      "jewels",
-      "collect",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
+    "id": "PM_OLOG_HAI",
     "symbol": "T",
-    "color": "CLR_MAGENTA",
-    "name": "Olog-hai",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 16,
     "attacks": [
       "Weapon 3d6 physical",
@@ -10297,9 +9724,10 @@
     ]
   },
   {
+    "id": "PM_ORACLE",
     "symbol": "@",
-    "color": "CLR_BRIGHT_BLUE",
-    "name": "Oracle",
+    "color": "bright blue",
+    "colorCode": 12,
     "difficulty": 13,
     "attacks": [
       "Passive 0d4 magic missile"
@@ -10329,9 +9757,10 @@
     ]
   },
   {
+    "id": "PM_ORANGE_DRAGON",
     "symbol": "D",
-    "color": "CLR_ORANGE",
-    "name": "orange dragon",
+    "color": "orange",
+    "colorCode": 9,
     "difficulty": 20,
     "attacks": [
       "Breath 4d25 sleep",
@@ -10373,9 +9802,10 @@
     ]
   },
   {
+    "id": "PM_ORC",
     "symbol": "o",
-    "color": "CLR_RED",
-    "name": "orc",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 3,
     "attacks": [
       "Weapon 1d8 physical"
@@ -10410,9 +9840,10 @@
     ]
   },
   {
+    "id": "PM_ORC_MUMMY",
     "symbol": "M",
-    "color": "CLR_GRAY",
-    "name": "orc mummy",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 6,
     "attacks": [
       "Claw 1d6 physical"
@@ -10450,9 +9881,10 @@
     ]
   },
   {
+    "id": "PM_ORC_SHAMAN",
     "symbol": "o",
-    "color": "CLR_BRIGHT_BLUE",
-    "name": "orc shaman",
+    "color": "bright blue",
+    "colorCode": 12,
     "difficulty": 5,
     "attacks": [
       "Spell-casting 0d0 magical"
@@ -10485,9 +9917,10 @@
     ]
   },
   {
+    "id": "PM_ORC_ZOMBIE",
     "symbol": "Z",
-    "color": "CLR_GRAY",
-    "name": "orc zombie",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 3,
     "attacks": [
       "Claw 1d6 physical"
@@ -10523,9 +9956,10 @@
     ]
   },
   {
+    "id": "PM_ORC_CAPTAIN",
     "symbol": "o",
-    "color": "CLR_MAGENTA",
-    "name": "orc-captain",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 7,
     "attacks": [
       "Weapon 2d4 physical",
@@ -10560,9 +9994,10 @@
     ]
   },
   {
+    "id": "PM_ORCUS",
     "symbol": "&",
-    "color": "CLR_MAGENTA",
-    "name": "Orcus",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 36,
     "attacks": [
       "Weapon 3d6 physical",
@@ -10605,9 +10040,10 @@
     ]
   },
   {
+    "id": "PM_ORION",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Orion",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 24,
     "attacks": [
       "Weapon 4d10 physical",
@@ -10645,9 +10081,10 @@
     ]
   },
   {
+    "id": "PM_OWLBEAR",
     "symbol": "Y",
-    "color": "CLR_BROWN",
-    "name": "owlbear",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 7,
     "attacks": [
       "Claw 1d6 physical",
@@ -10679,9 +10116,10 @@
     ]
   },
   {
+    "id": "PM_PAGE",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "page",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Weapon 1d6 physical",
@@ -10713,9 +10151,10 @@
     ]
   },
   {
+    "id": "PM_PANTHER",
     "symbol": "f",
-    "color": "CLR_BLACK",
-    "name": "panther",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 7,
     "attacks": [
       "Claw 1d6 physical",
@@ -10746,9 +10185,10 @@
     ]
   },
   {
+    "id": "PM_PAPER_GOLEM",
     "symbol": "'",
-    "color": "CLR_WHITE",
-    "name": "paper golem",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 4,
     "attacks": [
       "Claw 1d3 physical"
@@ -10780,9 +10220,10 @@
     ]
   },
   {
+    "id": "PM_PELIAS",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Pelias",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 24,
     "attacks": [
       "Weapon 4d10 physical",
@@ -10818,9 +10259,10 @@
     ]
   },
   {
+    "id": "PM_PESTILENCE",
     "symbol": "&",
-    "color": "CLR_BRIGHT_MAGENTA",
-    "name": "Pestilence",
+    "color": "bright magenta",
+    "colorCode": 13,
     "difficulty": 34,
     "attacks": [
       "Touch 8d8 pest",
@@ -10863,9 +10305,10 @@
     ]
   },
   {
+    "id": "PM_PIRANHA",
     "symbol": ";",
-    "color": "CLR_RED",
-    "name": "piranha",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 7,
     "attacks": [
       "Bite 2d6 physical",
@@ -10897,9 +10340,10 @@
     ]
   },
   {
+    "id": "PM_PIT_FIEND",
     "symbol": "&",
-    "color": "CLR_RED",
-    "name": "pit fiend",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 16,
     "attacks": [
       "Weapon 4d2 physical",
@@ -10936,9 +10380,10 @@
     ]
   },
   {
+    "id": "PM_PIT_VIPER",
     "symbol": "S",
-    "color": "CLR_BLUE",
-    "name": "pit viper",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 9,
     "attacks": [
       "Bite 1d4 poison",
@@ -10977,9 +10422,10 @@
     ]
   },
   {
+    "id": "PM_PLAINS_CENTAUR",
     "symbol": "C",
-    "color": "CLR_BROWN",
-    "name": "plains centaur",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 6,
     "attacks": [
       "Weapon 1d6 physical",
@@ -11009,9 +10455,10 @@
     ]
   },
   {
+    "id": "PM_PONY",
     "symbol": "u",
-    "color": "CLR_BROWN",
-    "name": "pony",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 4,
     "attacks": [
       "Kick 1d6 physical",
@@ -11042,83 +10489,10 @@
     ]
   },
   {
+    "id": "PM_PRISONER",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "priest",
-    "difficulty": 15,
-    "attacks": [
-      "Weapon 4d10 physical",
-      "Kick 1d4 physical",
-      "Spell-casting 0d0 clerical"
-    ],
-    "baseLevel": 12,
-    "experience": null,
-    "speed": 12,
-    "baseAC": 10,
-    "baseMR": 50,
-    "alignment": 0,
-    "alignmentName": "neutral",
-    "frequency": 0,
-    "genocidable": true,
-    "weight": 1450,
-    "nutrition": 400,
-    "size": "medium",
-    "resistances": [
-      "Shock"
-    ],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "nopoly",
-      "human",
-      "lord",
-      "peaceful",
-      "collect",
-      "infravisible"
-    ]
-  },
-  {
-    "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "priestess",
-    "difficulty": 15,
-    "attacks": [
-      "Weapon 4d10 physical",
-      "Kick 1d4 physical",
-      "Spell-casting 0d0 clerical"
-    ],
-    "baseLevel": 12,
-    "experience": null,
-    "speed": 12,
-    "baseAC": 10,
-    "baseMR": 50,
-    "alignment": 0,
-    "alignmentName": "neutral",
-    "frequency": 0,
-    "genocidable": true,
-    "weight": 1450,
-    "nutrition": 400,
-    "size": "medium",
-    "resistances": [
-      "Shock"
-    ],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "omnivore",
-      "nopoly",
-      "human",
-      "lord",
-      "peaceful",
-      "collect",
-      "infravisible"
-    ]
-  },
-  {
-    "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "prisoner",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 14,
     "attacks": [
       "Weapon 1d6 physical"
@@ -11149,9 +10523,10 @@
     ]
   },
   {
+    "id": "PM_PURPLE_WORM",
     "symbol": "w",
-    "color": "CLR_MAGENTA",
-    "name": "purple worm",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 17,
     "attacks": [
       "Bite 2d8 physical",
@@ -11183,9 +10558,10 @@
     ]
   },
   {
+    "id": "PM_PYROLISK",
     "symbol": "c",
-    "color": "CLR_RED",
-    "name": "pyrolisk",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 8,
     "attacks": [
       "Gaze 2d6 fire",
@@ -11221,9 +10597,10 @@
     ]
   },
   {
+    "id": "PM_PYTHON",
     "symbol": "S",
-    "color": "CLR_MAGENTA",
-    "name": "python",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 8,
     "attacks": [
       "Bite 1d4 physical",
@@ -11259,9 +10636,10 @@
     ]
   },
   {
+    "id": "PM_QUANTUM_MECHANIC",
     "symbol": "Q",
-    "color": "CLR_CYAN",
-    "name": "quantum mechanic",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 9,
     "attacks": [
       "Claw 1d4 teleport"
@@ -11292,9 +10670,10 @@
     ]
   },
   {
+    "id": "PM_QUASIT",
     "symbol": "i",
-    "color": "CLR_BLUE",
-    "name": "quasit",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 7,
     "attacks": [
       "Claw 1d2 dexterity drain",
@@ -11327,9 +10706,10 @@
     ]
   },
   {
+    "id": "PM_QUEEN_BEE",
     "symbol": "a",
-    "color": "CLR_MAGENTA",
-    "name": "queen bee",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 12,
     "attacks": [
       "Sting 1d8 poison"
@@ -11364,9 +10744,10 @@
     ]
   },
   {
+    "id": "PM_QUIVERING_BLOB",
     "symbol": "b",
-    "color": "CLR_WHITE",
-    "name": "quivering blob",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 6,
     "attacks": [
       "Touch 1d8 physical"
@@ -11401,9 +10782,10 @@
     ]
   },
   {
+    "id": "PM_RABID_RAT",
     "symbol": "r",
-    "color": "CLR_BROWN",
-    "name": "rabid rat",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 4,
     "attacks": [
       "Bite 2d4 constitution drain"
@@ -11434,9 +10816,10 @@
     ]
   },
   {
+    "id": "PM_RANGER",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "ranger",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d4 physical"
@@ -11466,9 +10849,10 @@
     ]
   },
   {
+    "id": "PM_RAVEN",
     "symbol": "B",
-    "color": "CLR_BLACK",
-    "name": "raven",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 6,
     "attacks": [
       "Bite 1d6 physical",
@@ -11500,9 +10884,10 @@
     ]
   },
   {
+    "id": "PM_RED_DRAGON",
     "symbol": "D",
-    "color": "CLR_RED",
-    "name": "red dragon",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 20,
     "attacks": [
       "Breath 6d6 fire",
@@ -11546,9 +10931,10 @@
     ]
   },
   {
+    "id": "PM_RED_MOLD",
     "symbol": "F",
-    "color": "CLR_RED",
-    "name": "red mold",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 2,
     "attacks": [
       "Passive 0d4 fire"
@@ -11586,9 +10972,10 @@
     ]
   },
   {
+    "id": "PM_RED_NAGA",
     "symbol": "N",
-    "color": "CLR_RED",
-    "name": "red naga",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 8,
     "attacks": [
       "Bite 2d4 physical",
@@ -11626,9 +11013,10 @@
     ]
   },
   {
+    "id": "PM_RED_NAGA_HATCHLING",
     "symbol": "N",
-    "color": "CLR_RED",
-    "name": "red naga hatchling",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 4,
     "attacks": [
       "Bite 1d4 physical"
@@ -11663,9 +11051,10 @@
     ]
   },
   {
+    "id": "PM_ROCK_MOLE",
     "symbol": "r",
-    "color": "CLR_GRAY",
-    "name": "rock mole",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 4,
     "attacks": [
       "Bite 1d6 physical"
@@ -11697,9 +11086,10 @@
     ]
   },
   {
+    "id": "PM_ROCK_PIERCER",
     "symbol": "p",
-    "color": "CLR_GRAY",
-    "name": "rock piercer",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 4,
     "attacks": [
       "Bite 2d6 physical"
@@ -11729,9 +11119,10 @@
     ]
   },
   {
+    "id": "PM_ROCK_TROLL",
     "symbol": "T",
-    "color": "CLR_CYAN",
-    "name": "rock troll",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 12,
     "attacks": [
       "Weapon 3d6 physical",
@@ -11765,9 +11156,10 @@
     ]
   },
   {
+    "id": "PM_ROGUE",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "rogue",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d6 physical",
@@ -11800,9 +11192,10 @@
     ]
   },
   {
+    "id": "PM_ROPE_GOLEM",
     "symbol": "'",
-    "color": "CLR_BROWN",
-    "name": "rope golem",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 6,
     "attacks": [
       "Claw 1d4 physical",
@@ -11835,9 +11228,10 @@
     ]
   },
   {
+    "id": "PM_ROSHI",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "roshi",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Weapon 1d8 physical",
@@ -11869,9 +11263,10 @@
     ]
   },
   {
+    "id": "PM_ROTHE",
     "symbol": "q",
-    "color": "CLR_BROWN",
-    "name": "rothe",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 4,
     "attacks": [
       "Claw 1d3 physical",
@@ -11901,9 +11296,10 @@
     ]
   },
   {
+    "id": "PM_RUST_MONSTER",
     "symbol": "R",
-    "color": "CLR_BROWN",
-    "name": "rust monster",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 8,
     "attacks": [
       "Touch 0d0 rust",
@@ -11934,9 +11330,10 @@
     ]
   },
   {
+    "id": "PM_SALAMANDER",
     "symbol": ":",
-    "color": "CLR_ORANGE",
-    "name": "salamander",
+    "color": "orange",
+    "colorCode": 9,
     "difficulty": 12,
     "attacks": [
       "Weapon 2d8 physical",
@@ -11976,9 +11373,10 @@
     ]
   },
   {
+    "id": "PM_SAMURAI",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "samurai",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d8 physical",
@@ -12009,9 +11407,10 @@
     ]
   },
   {
+    "id": "PM_SANDESTIN",
     "symbol": "&",
-    "color": "CLR_GRAY",
-    "name": "sandestin",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 15,
     "attacks": [
       "Weapon 2d6 physical",
@@ -12044,9 +11443,10 @@
     ]
   },
   {
+    "id": "PM_SASQUATCH",
     "symbol": "Y",
-    "color": "CLR_GRAY",
-    "name": "sasquatch",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 9,
     "attacks": [
       "Claw 1d6 physical",
@@ -12077,9 +11477,10 @@
     ]
   },
   {
+    "id": "PM_SCORPION",
     "symbol": "s",
-    "color": "CLR_RED",
-    "name": "scorpion",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 8,
     "attacks": [
       "Claw 1d2 physical",
@@ -12115,9 +11516,10 @@
     ]
   },
   {
+    "id": "PM_SCORPIUS",
     "symbol": "s",
-    "color": "CLR_MAGENTA",
-    "name": "Scorpius",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 17,
     "attacks": [
       "Claw 2d6 physical",
@@ -12160,9 +11562,10 @@
     ]
   },
   {
+    "id": "PM_SERGEANT",
     "symbol": "@",
-    "color": "CLR_RED",
-    "name": "sergeant",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 10,
     "attacks": [
       "Weapon 2d6 physical"
@@ -12195,9 +11598,10 @@
     ]
   },
   {
+    "id": "PM_SEWER_RAT",
     "symbol": "r",
-    "color": "CLR_BROWN",
-    "name": "sewer rat",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 1,
     "attacks": [
       "Bite 1d3 physical"
@@ -12225,9 +11629,10 @@
     ]
   },
   {
+    "id": "PM_SHADE",
     "symbol": " ",
-    "color": "CLR_BLACK",
-    "name": "shade",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 14,
     "attacks": [
       "Touch 2d6 paralysis",
@@ -12270,9 +11675,10 @@
     ]
   },
   {
+    "id": "PM_SHAMAN_KARNOV",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Shaman Karnov",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 24,
     "attacks": [
       "Weapon 4d10 physical",
@@ -12306,9 +11712,10 @@
     ]
   },
   {
+    "id": "PM_SHARK",
     "symbol": ";",
-    "color": "CLR_GRAY",
-    "name": "shark",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 9,
     "attacks": [
       "Bite 5d6 physical"
@@ -12340,9 +11747,10 @@
     ]
   },
   {
+    "id": "PM_SHOCKING_SPHERE",
     "symbol": "e",
-    "color": "CLR_BRIGHT_BLUE",
-    "name": "shocking sphere",
+    "color": "bright blue",
+    "colorCode": 12,
     "difficulty": 10,
     "attacks": [
       "Explode 4d6 shock"
@@ -12378,9 +11786,10 @@
     ]
   },
   {
+    "id": "PM_SHOPKEEPER",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "shopkeeper",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 15,
     "attacks": [
       "Weapon 4d4 physical",
@@ -12413,9 +11822,10 @@
     ]
   },
   {
+    "id": "PM_SHRIEKER",
     "symbol": "F",
-    "color": "CLR_MAGENTA",
-    "name": "shrieker",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 2,
     "attacks": [],
     "baseLevel": 3,
@@ -12448,9 +11858,10 @@
     ]
   },
   {
+    "id": "PM_SILVER_DRAGON",
     "symbol": "D",
-    "color": "CLR_BRIGHT_CYAN",
-    "name": "silver dragon",
+    "color": "bright cyan",
+    "colorCode": 14,
     "attacks": [
       "Breath 4d6 cold",
       "Bite 3d8 physical",
@@ -12489,9 +11900,10 @@
     ]
   },
   {
+    "id": "PM_SKELETON",
     "symbol": "Z",
-    "color": "CLR_WHITE",
-    "name": "skeleton",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 14,
     "attacks": [
       "Weapon 2d6 physical",
@@ -12531,9 +11943,10 @@
     ]
   },
   {
+    "id": "PM_SMALL_MIMIC",
     "symbol": "m",
-    "color": "CLR_BROWN",
-    "name": "small mimic",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 8,
     "attacks": [
       "Claw 3d4 physical"
@@ -12568,9 +11981,10 @@
     ]
   },
   {
+    "id": "PM_SNAKE",
     "symbol": "S",
-    "color": "CLR_BROWN",
-    "name": "snake",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 6,
     "attacks": [
       "Bite 1d6 poison"
@@ -12607,9 +12021,10 @@
     ]
   },
   {
+    "id": "PM_SOLDIER",
     "symbol": "@",
-    "color": "CLR_GRAY",
-    "name": "soldier",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 8,
     "attacks": [
       "Weapon 1d8 physical"
@@ -12642,9 +12057,10 @@
     ]
   },
   {
+    "id": "PM_SOLDIER_ANT",
     "symbol": "a",
-    "color": "CLR_BLUE",
-    "name": "soldier ant",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 7,
     "attacks": [
       "Bite 2d4 physical",
@@ -12678,9 +12094,10 @@
     ]
   },
   {
+    "id": "PM_SPOTTED_JELLY",
     "symbol": "j",
-    "color": "CLR_GREEN",
-    "name": "spotted jelly",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 6,
     "attacks": [
       "Passive 0d6 acid"
@@ -12719,9 +12136,10 @@
     ]
   },
   {
+    "id": "PM_STALKER",
     "symbol": "E",
-    "color": "CLR_WHITE",
-    "name": "stalker",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 9,
     "attacks": [
       "Claw 4d4 physical"
@@ -12752,9 +12170,10 @@
     ]
   },
   {
+    "id": "PM_STEAM_VORTEX",
     "symbol": "v",
-    "color": "CLR_BLUE",
-    "name": "steam vortex",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 9,
     "attacks": [
       "Engulf 1d8 fire"
@@ -12792,9 +12211,10 @@
     ]
   },
   {
+    "id": "PM_STONE_GIANT",
     "symbol": "H",
-    "color": "CLR_GRAY",
-    "name": "stone giant",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 8,
     "attacks": [
       "Weapon 2d10 physical"
@@ -12827,9 +12247,10 @@
     ]
   },
   {
+    "id": "PM_STONE_GOLEM",
     "symbol": "'",
-    "color": "CLR_GRAY",
-    "name": "stone golem",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 15,
     "attacks": [
       "Claw 3d8 physical"
@@ -12862,9 +12283,10 @@
     ]
   },
   {
+    "id": "PM_STORM_GIANT",
     "symbol": "H",
-    "color": "CLR_BLUE",
-    "name": "storm giant",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 19,
     "attacks": [
       "Weapon 2d12 physical"
@@ -12901,9 +12323,10 @@
     ]
   },
   {
+    "id": "PM_STRAW_GOLEM",
     "symbol": "'",
-    "color": "CLR_YELLOW",
-    "name": "straw golem",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 4,
     "attacks": [
       "Claw 1d2 physical",
@@ -12936,9 +12359,10 @@
     ]
   },
   {
+    "id": "PM_STUDENT",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "student",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Weapon 1d6 physical"
@@ -12971,48 +12395,10 @@
     ]
   },
   {
-    "symbol": "&",
-    "color": "CLR_GRAY",
-    "name": "succubus",
-    "difficulty": 8,
-    "attacks": [
-      "Bite 0d0 seduction",
-      "Claw 1d3 physical",
-      "Claw 1d3 physical"
-    ],
-    "baseLevel": 6,
-    "experience": 122,
-    "speed": 12,
-    "baseAC": 0,
-    "baseMR": 70,
-    "alignment": -9,
-    "alignmentName": "chaotic",
-    "frequency": 1,
-    "genocidable": false,
-    "weight": 1450,
-    "nutrition": 400,
-    "size": "medium",
-    "resistances": [
-      "Fire",
-      "Poison"
-    ],
-    "resistancesConveyed": [],
-    "attributes": [
-      "humanoid",
-      "fly",
-      "pois",
-      "demon",
-      "stalk",
-      "hostile",
-      "nasty",
-      "infravisible",
-      "infravision"
-    ]
-  },
-  {
+    "id": "PM_TENGU",
     "symbol": "i",
-    "color": "CLR_CYAN",
-    "name": "tengu",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 7,
     "attacks": [
       "Bite 1d7 physical"
@@ -13044,9 +12430,10 @@
     ]
   },
   {
+    "id": "PM_THOTH_AMON",
     "symbol": "@",
-    "color": "CLR_MAGENTA",
-    "name": "Thoth Amon",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 22,
     "attacks": [
       "Weapon 1d6 physical",
@@ -13087,9 +12474,10 @@
     ]
   },
   {
+    "id": "PM_THUG",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "thug",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Weapon 1d6 physical",
@@ -13122,9 +12510,10 @@
     ]
   },
   {
+    "id": "PM_TIGER",
     "symbol": "f",
-    "color": "CLR_YELLOW",
-    "name": "tiger",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 8,
     "attacks": [
       "Claw 2d4 physical",
@@ -13155,9 +12544,10 @@
     ]
   },
   {
+    "id": "PM_TITAN",
     "symbol": "H",
-    "color": "CLR_MAGENTA",
-    "name": "titan",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 20,
     "attacks": [
       "Weapon 2d8 physical",
@@ -13191,9 +12581,10 @@
     ]
   },
   {
+    "id": "PM_TITANOTHERE",
     "symbol": "q",
-    "color": "CLR_GRAY",
-    "name": "titanothere",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 13,
     "attacks": [
       "Claw 2d8 physical"
@@ -13223,9 +12614,10 @@
     ]
   },
   {
+    "id": "PM_TOURIST",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "tourist",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d6 physical",
@@ -13256,9 +12648,10 @@
     ]
   },
   {
+    "id": "PM_TRAPPER",
     "symbol": "t",
-    "color": "CLR_GREEN",
-    "name": "trapper",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 14,
     "attacks": [
       "Engulf 1d8 wrap",
@@ -13291,9 +12684,10 @@
     ]
   },
   {
+    "id": "PM_TROLL",
     "symbol": "T",
-    "color": "CLR_BROWN",
-    "name": "troll",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 9,
     "attacks": [
       "Weapon 4d2 physical",
@@ -13326,9 +12720,10 @@
     ]
   },
   {
+    "id": "PM_TWOFLOWER",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "Twoflower",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 22,
     "attacks": [
       "Weapon 4d10 physical"
@@ -13361,9 +12756,10 @@
     ]
   },
   {
+    "id": "PM_UMBER_HULK",
     "symbol": "U",
-    "color": "CLR_BROWN",
-    "name": "umber hulk",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 12,
     "attacks": [
       "Claw 3d4 physical",
@@ -13393,9 +12789,10 @@
     ]
   },
   {
+    "id": "PM_URUK_HAI",
     "symbol": "o",
-    "color": "CLR_BLACK",
-    "name": "Uruk-hai",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 5,
     "attacks": [
       "Weapon 1d8 physical"
@@ -13429,9 +12826,10 @@
     ]
   },
   {
+    "id": "PM_VALKYRIE",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "valkyrie",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d8 physical",
@@ -13465,9 +12863,10 @@
     ]
   },
   {
+    "id": "PM_VAMPIRE",
     "symbol": "V",
-    "color": "CLR_RED",
-    "name": "vampire",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 12,
     "attacks": [
       "Claw 1d6 physical",
@@ -13505,9 +12904,10 @@
     ]
   },
   {
+    "id": "PM_VAMPIRE_BAT",
     "symbol": "B",
-    "color": "CLR_BLACK",
-    "name": "vampire bat",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 7,
     "attacks": [
       "Bite 1d6 physical",
@@ -13542,9 +12942,10 @@
     ]
   },
   {
+    "id": "PM_VAMPIRE_LEADER",
     "symbol": "V",
-    "color": "CLR_BLUE",
-    "name": "vampire lady",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 14,
     "attacks": [
       "Claw 1d8 physical",
@@ -13583,91 +12984,10 @@
     ]
   },
   {
-    "symbol": "V",
-    "color": "CLR_BLUE",
-    "name": "vampire leader",
-    "difficulty": 14,
-    "attacks": [
-      "Claw 1d8 physical",
-      "Bite 1d8 drain life"
-    ],
-    "baseLevel": 12,
-    "experience": 399,
-    "speed": 14,
-    "baseAC": 0,
-    "baseMR": 50,
-    "alignment": -9,
-    "alignmentName": "chaotic",
-    "frequency": 1,
-    "genocidable": true,
-    "weight": 1450,
-    "nutrition": 400,
-    "size": "medium",
-    "resistances": [
-      "Sleep",
-      "Poison"
-    ],
-    "resistancesConveyed": [],
-    "attributes": [
-      "fly",
-      "breathless",
-      "humanoid",
-      "pois",
-      "regen",
-      "undead",
-      "stalk",
-      "hostile",
-      "strong",
-      "nasty",
-      "lord",
-      "infravisible"
-    ]
-  },
-  {
-    "symbol": "V",
-    "color": "CLR_BLUE",
-    "name": "vampire lord",
-    "difficulty": 14,
-    "attacks": [
-      "Claw 1d8 physical",
-      "Bite 1d8 drain life"
-    ],
-    "baseLevel": 12,
-    "experience": 399,
-    "speed": 14,
-    "baseAC": 0,
-    "baseMR": 50,
-    "alignment": -9,
-    "alignmentName": "chaotic",
-    "frequency": 1,
-    "genocidable": true,
-    "weight": 1450,
-    "nutrition": 400,
-    "size": "medium",
-    "resistances": [
-      "Sleep",
-      "Poison"
-    ],
-    "resistancesConveyed": [],
-    "attributes": [
-      "fly",
-      "breathless",
-      "humanoid",
-      "pois",
-      "regen",
-      "undead",
-      "stalk",
-      "hostile",
-      "strong",
-      "nasty",
-      "lord",
-      "infravisible"
-    ]
-  },
-  {
+    "id": "PM_VIOLET_FUNGUS",
     "symbol": "F",
-    "color": "CLR_MAGENTA",
-    "name": "violet fungus",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 5,
     "attacks": [
       "Touch 1d4 physical",
@@ -13703,9 +13023,10 @@
     ]
   },
   {
+    "id": "PM_VLAD_THE_IMPALER",
     "symbol": "V",
-    "color": "CLR_MAGENTA",
-    "name": "Vlad the Impaler",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 32,
     "attacks": [
       "Weapon 2d10 physical",
@@ -13746,9 +13067,10 @@
     ]
   },
   {
+    "id": "PM_VROCK",
     "symbol": "&",
-    "color": "CLR_GREEN",
-    "name": "vrock",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 11,
     "attacks": [
       "Claw 1d4 physical",
@@ -13785,9 +13107,10 @@
     ]
   },
   {
+    "id": "PM_WARG",
     "symbol": "d",
-    "color": "CLR_BLACK",
-    "name": "warg",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 8,
     "attacks": [
       "Bite 2d6 physical"
@@ -13815,9 +13138,10 @@
     ]
   },
   {
+    "id": "PM_WARHORSE",
     "symbol": "u",
-    "color": "CLR_BROWN",
-    "name": "warhorse",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 9,
     "attacks": [
       "Kick 1d10 physical",
@@ -13848,9 +13172,10 @@
     ]
   },
   {
+    "id": "PM_WARRIOR",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "warrior",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Weapon 1d8 physical",
@@ -13883,9 +13208,10 @@
     ]
   },
   {
+    "id": "PM_WATCH_CAPTAIN",
     "symbol": "@",
-    "color": "CLR_GREEN",
-    "name": "watch captain",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 12,
     "attacks": [
       "Weapon 3d4 physical",
@@ -13919,9 +13245,10 @@
     ]
   },
   {
+    "id": "PM_WATCHMAN",
     "symbol": "@",
-    "color": "CLR_GRAY",
-    "name": "watchman",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 8,
     "attacks": [
       "Weapon 1d8 physical"
@@ -13954,9 +13281,10 @@
     ]
   },
   {
+    "id": "PM_WATER_DEMON",
     "symbol": "&",
-    "color": "CLR_BLUE",
-    "name": "water demon",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 11,
     "attacks": [
       "Weapon 1d3 physical",
@@ -13995,9 +13323,10 @@
     ]
   },
   {
+    "id": "PM_WATER_ELEMENTAL",
     "symbol": "E",
-    "color": "CLR_BLUE",
-    "name": "water elemental",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 10,
     "attacks": [
       "Claw 5d6 physical"
@@ -14033,9 +13362,10 @@
     ]
   },
   {
+    "id": "PM_WATER_MOCCASIN",
     "symbol": "S",
-    "color": "CLR_RED",
-    "name": "water moccasin",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 7,
     "attacks": [
       "Bite 1d6 poison"
@@ -14072,9 +13402,10 @@
     ]
   },
   {
+    "id": "PM_WATER_NYMPH",
     "symbol": "n",
-    "color": "CLR_BLUE",
-    "name": "water nymph",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 5,
     "attacks": [
       "Claw 0d0 item theft",
@@ -14105,9 +13436,10 @@
     ]
   },
   {
+    "id": "PM_WATER_TROLL",
     "symbol": "T",
-    "color": "CLR_BLUE",
-    "name": "water troll",
+    "color": "blue",
+    "colorCode": 4,
     "difficulty": 13,
     "attacks": [
       "Weapon 2d8 physical",
@@ -14141,9 +13473,10 @@
     ]
   },
   {
+    "id": "PM_WEREJACKAL",
     "symbol": "d",
-    "color": "CLR_BROWN",
-    "name": "werejackal",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 4,
     "attacks": [
       "Bite 1d4 lycanthropy"
@@ -14176,9 +13509,10 @@
     ]
   },
   {
+    "id": "PM_HUMAN_WEREJACKAL",
     "symbol": "@",
-    "color": "CLR_RED",
-    "name": "werejackal",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 3,
     "attacks": [
       "Weapon 2d4 physical"
@@ -14213,9 +13547,10 @@
     ]
   },
   {
+    "id": "PM_WERERAT",
     "symbol": "r",
-    "color": "CLR_BROWN",
-    "name": "wererat",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 4,
     "attacks": [
       "Bite 1d4 lycanthropy"
@@ -14248,9 +13583,10 @@
     ]
   },
   {
+    "id": "PM_HUMAN_WERERAT",
     "symbol": "@",
-    "color": "CLR_BROWN",
-    "name": "wererat",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 3,
     "attacks": [
       "Weapon 2d4 physical"
@@ -14285,9 +13621,10 @@
     ]
   },
   {
+    "id": "PM_WEREWOLF",
     "symbol": "d",
-    "color": "CLR_GRAY",
-    "name": "werewolf",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 7,
     "attacks": [
       "Bite 2d6 lycanthropy"
@@ -14320,9 +13657,10 @@
     ]
   },
   {
+    "id": "PM_HUMAN_WEREWOLF",
     "symbol": "@",
-    "color": "CLR_ORANGE",
-    "name": "werewolf",
+    "color": "orange",
+    "colorCode": 9,
     "difficulty": 6,
     "attacks": [
       "Weapon 2d4 physical"
@@ -14357,9 +13695,10 @@
     ]
   },
   {
+    "id": "PM_WHITE_DRAGON",
     "symbol": "D",
-    "color": "CLR_WHITE",
-    "name": "white dragon",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 20,
     "attacks": [
       "Breath 4d6 cold",
@@ -14401,9 +13740,10 @@
     ]
   },
   {
+    "id": "PM_WHITE_UNICORN",
     "symbol": "u",
-    "color": "CLR_WHITE",
-    "name": "white unicorn",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 6,
     "attacks": [
       "Butt 1d12 physical",
@@ -14437,9 +13777,10 @@
     ]
   },
   {
+    "id": "PM_WINGED_GARGOYLE",
     "symbol": "g",
-    "color": "CLR_MAGENTA",
-    "name": "winged gargoyle",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 11,
     "attacks": [
       "Claw 3d6 physical",
@@ -14477,9 +13818,10 @@
     ]
   },
   {
+    "id": "PM_WINTER_WOLF",
     "symbol": "d",
-    "color": "CLR_CYAN",
-    "name": "winter wolf",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 9,
     "attacks": [
       "Bite 2d6 physical",
@@ -14512,9 +13854,10 @@
     ]
   },
   {
+    "id": "PM_WINTER_WOLF_CUB",
     "symbol": "d",
-    "color": "CLR_CYAN",
-    "name": "winter wolf cub",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 7,
     "attacks": [
       "Bite 1d8 physical",
@@ -14546,9 +13889,10 @@
     ]
   },
   {
+    "id": "PM_WIZARD",
     "symbol": "@",
-    "color": "CLR_WHITE",
-    "name": "wizard",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 12,
     "attacks": [
       "Weapon 1d6 physical",
@@ -14580,9 +13924,10 @@
     ]
   },
   {
+    "id": "PM_WIZARD_OF_YENDOR",
     "symbol": "@",
-    "color": "CLR_BRIGHT_MAGENTA",
-    "name": "Wizard of Yendor",
+    "color": "bright magenta",
+    "colorCode": 13,
     "difficulty": 34,
     "attacks": [
       "Claw 2d12 amulet theft",
@@ -14629,9 +13974,10 @@
     ]
   },
   {
+    "id": "PM_WOLF",
     "symbol": "d",
-    "color": "CLR_GRAY",
-    "name": "wolf",
+    "color": "gray",
+    "colorCode": 7,
     "difficulty": 6,
     "attacks": [
       "Bite 2d4 physical"
@@ -14659,9 +14005,10 @@
     ]
   },
   {
+    "id": "PM_WOOD_GOLEM",
     "symbol": "'",
-    "color": "CLR_BROWN",
-    "name": "wood golem",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 8,
     "attacks": [
       "Claw 3d4 physical"
@@ -14694,9 +14041,10 @@
     ]
   },
   {
+    "id": "PM_WOOD_NYMPH",
     "symbol": "n",
-    "color": "CLR_GREEN",
-    "name": "wood nymph",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 5,
     "attacks": [
       "Claw 0d0 item theft",
@@ -14726,9 +14074,10 @@
     ]
   },
   {
+    "id": "PM_WOODCHUCK",
     "symbol": "r",
-    "color": "CLR_BROWN",
-    "name": "woodchuck",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 4,
     "attacks": [
       "Bite 1d6 physical"
@@ -14759,9 +14108,10 @@
     ]
   },
   {
+    "id": "PM_WOODLAND_ELF",
     "symbol": "@",
-    "color": "CLR_GREEN",
-    "name": "Woodland-elf",
+    "color": "green",
+    "colorCode": 2,
     "difficulty": 6,
     "attacks": [
       "Weapon 2d4 physical"
@@ -14795,9 +14145,10 @@
     ]
   },
   {
+    "id": "PM_WRAITH",
     "symbol": "W",
-    "color": "CLR_BLACK",
-    "name": "wraith",
+    "color": "black",
+    "colorCode": 0,
     "difficulty": 8,
     "attacks": [
       "Touch 1d6 drain life"
@@ -14832,9 +14183,10 @@
     ]
   },
   {
+    "id": "PM_WUMPUS",
     "symbol": "q",
-    "color": "CLR_CYAN",
-    "name": "wumpus",
+    "color": "cyan",
+    "colorCode": 6,
     "difficulty": 9,
     "attacks": [
       "Bite 3d6 physical"
@@ -14863,9 +14215,10 @@
     ]
   },
   {
+    "id": "PM_XAN",
     "symbol": "x",
-    "color": "CLR_RED",
-    "name": "xan",
+    "color": "red",
+    "colorCode": 1,
     "difficulty": 9,
     "attacks": [
       "Sting 1d4 legs"
@@ -14898,9 +14251,10 @@
     ]
   },
   {
+    "id": "PM_XORN",
     "symbol": "X",
-    "color": "CLR_BROWN",
-    "name": "xorn",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 11,
     "attacks": [
       "Claw 1d3 physical",
@@ -14938,9 +14292,10 @@
     ]
   },
   {
+    "id": "PM_YEENOGHU",
     "symbol": "&",
-    "color": "CLR_MAGENTA",
-    "name": "Yeenoghu",
+    "color": "magenta",
+    "colorCode": 5,
     "difficulty": 31,
     "attacks": [
       "Weapon 3d6 physical",
@@ -14982,9 +14337,10 @@
     ]
   },
   {
+    "id": "PM_YELLOW_DRAGON",
     "symbol": "D",
-    "color": "CLR_YELLOW",
-    "name": "yellow dragon",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 20,
     "attacks": [
       "Breath 4d6 acid",
@@ -15029,9 +14385,10 @@
     ]
   },
   {
+    "id": "PM_YELLOW_LIGHT",
     "symbol": "y",
-    "color": "CLR_YELLOW",
-    "name": "yellow light",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 5,
     "attacks": [
       "Explode 10d20 blindness"
@@ -15075,9 +14432,10 @@
     ]
   },
   {
+    "id": "PM_YELLOW_MOLD",
     "symbol": "F",
-    "color": "CLR_YELLOW",
-    "name": "yellow mold",
+    "color": "yellow",
+    "colorCode": 11,
     "difficulty": 2,
     "attacks": [
       "Passive 0d4 stun"
@@ -15113,9 +14471,10 @@
     ]
   },
   {
+    "id": "PM_YETI",
     "symbol": "Y",
-    "color": "CLR_WHITE",
-    "name": "yeti",
+    "color": "white",
+    "colorCode": 15,
     "difficulty": 7,
     "attacks": [
       "Claw 1d6 physical",
@@ -15150,9 +14509,10 @@
     ]
   },
   {
+    "id": "PM_ZRUTY",
     "symbol": "z",
-    "color": "CLR_BROWN",
-    "name": "zruty",
+    "color": "brown",
+    "colorCode": 3,
     "difficulty": 11,
     "attacks": [
       "Claw 3d4 physical",

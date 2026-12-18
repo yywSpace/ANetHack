@@ -1,182 +1,182 @@
 [
   {
-    "name": "amulet of ESP",
-    "appearance": null,
+    "id": "AMULET_OF_ESP",
     "class": "amulet",
     "symbol": "\"",
     "probability": 120,
     "weight": 20,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "amulet of life saving",
-    "appearance": null,
+    "id": "AMULET_OF_LIFE_SAVING",
     "class": "amulet",
     "symbol": "\"",
     "probability": 75,
     "weight": 20,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "amulet of strangulation",
-    "appearance": null,
+    "id": "AMULET_OF_STRANGULATION",
     "class": "amulet",
     "symbol": "\"",
     "probability": 115,
     "weight": 20,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "amulet of restful sleep",
-    "appearance": null,
+    "id": "AMULET_OF_RESTFUL_SLEEP",
     "class": "amulet",
     "symbol": "\"",
     "probability": 115,
     "weight": 20,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "amulet versus poison",
-    "appearance": null,
+    "id": "AMULET_VERSUS_POISON",
     "class": "amulet",
     "symbol": "\"",
     "probability": 115,
     "weight": 20,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "amulet of change",
-    "appearance": null,
+    "id": "AMULET_OF_CHANGE",
     "class": "amulet",
     "symbol": "\"",
     "probability": 115,
     "weight": 20,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "amulet of unchanging",
-    "appearance": null,
+    "id": "AMULET_OF_UNCHANGING",
     "class": "amulet",
     "symbol": "\"",
     "probability": 60,
     "weight": 20,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "amulet of reflection",
-    "appearance": null,
+    "id": "AMULET_OF_REFLECTION",
     "class": "amulet",
     "symbol": "\"",
     "probability": 75,
     "weight": 20,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "amulet of magical breathing",
-    "appearance": null,
+    "id": "AMULET_OF_MAGICAL_BREATHING",
     "class": "amulet",
     "symbol": "\"",
     "probability": 75,
     "weight": 20,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "amulet of guarding",
-    "appearance": null,
+    "id": "AMULET_OF_GUARDING",
     "class": "amulet",
     "symbol": "\"",
     "probability": 75,
     "weight": 20,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "amulet of flying",
-    "appearance": null,
+    "id": "AMULET_OF_FLYING",
     "class": "amulet",
     "symbol": "\"",
     "probability": 60,
     "weight": 20,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "cheap plastic imitation of the Amulet of Yendor",
-    "appearance": "Amulet of Yendor",
+    "id": "FAKE_AMULET_OF_YENDOR",
     "class": "amulet",
     "symbol": "\"",
     "probability": 0,
     "weight": 20,
     "price": 0,
     "material": "plastic",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown"
     ]
   },
   {
-    "name": "Amulet of Yendor",
-    "appearance": "Amulet of Yendor",
+    "id": "AMULET_OF_YENDOR",
     "class": "amulet",
     "symbol": "\"",
     "probability": 0,
     "weight": 20,
     "price": 30000,
     "material": "mithril",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",

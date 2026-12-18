@@ -117,11 +117,15 @@ class NHPriceIDialog(
     fun showFromQuote(menuItem: NHMenuRow, quote: String) {
         if (!nh.prefs.priceId)
             return
-        val parts = quote.split(" ").filter { it.isNotEmpty() }
+        val mode = when (CoreText.priceKind(quote)) {
+            CoreText.PriceKind.BUY -> PriceMode.BUY
+            CoreText.PriceKind.SELL -> PriceMode.SELL
+            null -> null
+        }
         pending = PricePrefill(
             type = priceID.parseObjType(menuItem.title.value),
-            mode = modeOf(parts.firstOrNull()),
-            price = parts.getOrNull(1)
+            mode = mode,
+            price = CoreText.priceAmount(quote).ifEmpty { null }
         )
         showPriceIDialog()
     }

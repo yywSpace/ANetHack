@@ -11,7 +11,7 @@ data class TradeInfo(
 )
 
 /**
- * 文本解析/识别规则，来自 assets/gamedata/parsing_rules.json。
+ * 文本解析/识别规则，来自 assets/gamedata-i18n/<locale>/parsing_rules.json。
  *
  * [tradeTypesRegex]：交易消息正则。
  * - key 是买卖方向（buy / sell）

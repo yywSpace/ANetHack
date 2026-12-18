@@ -1,14 +1,14 @@
 [
   {
-    "name": "dig",
-    "appearance": null,
+    "id": "SPE_DIG",
     "class": "spellbook",
     "symbol": "+",
     "probability": 20,
     "weight": 50,
     "price": 500,
     "material": "leather",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "magic"
     ],
@@ -25,15 +25,15 @@
     }
   },
   {
-    "name": "magic missile",
-    "appearance": null,
+    "id": "SPE_MAGIC_MISSILE",
     "class": "spellbook",
     "symbol": "+",
     "probability": 45,
     "weight": 50,
     "price": 200,
     "material": "leather",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "magic"
     ],
@@ -50,15 +50,15 @@
     }
   },
   {
-    "name": "fireball",
-    "appearance": null,
+    "id": "SPE_FIREBALL",
     "class": "spellbook",
     "symbol": "+",
     "probability": 20,
     "weight": 50,
     "price": 400,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -75,15 +75,15 @@
     }
   },
   {
-    "name": "cone of cold",
-    "appearance": null,
+    "id": "SPE_CONE_OF_COLD",
     "class": "spellbook",
     "symbol": "+",
     "probability": 10,
     "weight": 50,
     "price": 400,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -100,15 +100,15 @@
     }
   },
   {
-    "name": "sleep",
-    "appearance": null,
+    "id": "SPE_SLEEP",
     "class": "spellbook",
     "symbol": "+",
     "probability": 30,
     "weight": 50,
     "price": 300,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -125,15 +125,15 @@
     }
   },
   {
-    "name": "finger of death",
-    "appearance": null,
+    "id": "SPE_FINGER_OF_DEATH",
     "class": "spellbook",
     "symbol": "+",
     "probability": 5,
     "weight": 50,
     "price": 700,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -150,15 +150,15 @@
     }
   },
   {
-    "name": "light",
-    "appearance": null,
+    "id": "SPE_LIGHT",
     "class": "spellbook",
     "symbol": "+",
     "probability": 45,
     "weight": 50,
     "price": 100,
     "material": "paper",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "magic"
     ],
@@ -175,15 +175,15 @@
     }
   },
   {
-    "name": "detect monsters",
-    "appearance": null,
+    "id": "SPE_DETECT_MONSTERS",
     "class": "spellbook",
     "symbol": "+",
     "probability": 43,
     "weight": 50,
     "price": 100,
     "material": "paper",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "magic"
     ],
@@ -200,15 +200,15 @@
     }
   },
   {
-    "name": "healing",
-    "appearance": null,
+    "id": "SPE_HEALING",
     "class": "spellbook",
     "symbol": "+",
     "probability": 40,
     "weight": 50,
     "price": 100,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -225,15 +225,15 @@
     }
   },
   {
-    "name": "knock",
-    "appearance": null,
+    "id": "SPE_KNOCK",
     "class": "spellbook",
     "symbol": "+",
     "probability": 25,
     "weight": 50,
     "price": 100,
     "material": "paper",
-    "color": "CLR_BRIGHT_MAGENTA",
+    "color": "bright magenta",
+    "colorCode": 13,
     "flags": [
       "magic"
     ],
@@ -250,15 +250,15 @@
     }
   },
   {
-    "name": "force bolt",
-    "appearance": null,
+    "id": "SPE_FORCE_BOLT",
     "class": "spellbook",
     "symbol": "+",
     "probability": 30,
     "weight": 50,
     "price": 100,
     "material": "paper",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "magic"
     ],
@@ -275,15 +275,15 @@
     }
   },
   {
-    "name": "confuse monster",
-    "appearance": null,
+    "id": "SPE_CONFUSE_MONSTER",
     "class": "spellbook",
     "symbol": "+",
     "probability": 49,
     "weight": 50,
     "price": 100,
     "material": "paper",
-    "color": "CLR_ORANGE",
+    "color": "orange",
+    "colorCode": 9,
     "flags": [
       "magic"
     ],
@@ -300,15 +300,15 @@
     }
   },
   {
-    "name": "cure blindness",
-    "appearance": null,
+    "id": "SPE_CURE_BLINDNESS",
     "class": "spellbook",
     "symbol": "+",
     "probability": 25,
     "weight": 50,
     "price": 200,
     "material": "paper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "magic"
     ],
@@ -325,15 +325,15 @@
     }
   },
   {
-    "name": "drain life",
-    "appearance": null,
+    "id": "SPE_DRAIN_LIFE",
     "class": "spellbook",
     "symbol": "+",
     "probability": 10,
     "weight": 50,
     "price": 200,
     "material": "paper",
-    "color": "CLR_MAGENTA",
+    "color": "magenta",
+    "colorCode": 5,
     "flags": [
       "magic"
     ],
@@ -350,15 +350,15 @@
     }
   },
   {
-    "name": "slow monster",
-    "appearance": null,
+    "id": "SPE_SLOW_MONSTER",
     "class": "spellbook",
     "symbol": "+",
     "probability": 30,
     "weight": 50,
     "price": 200,
     "material": "paper",
-    "color": "CLR_BRIGHT_GREEN",
+    "color": "bright green",
+    "colorCode": 10,
     "flags": [
       "magic"
     ],
@@ -375,15 +375,15 @@
     }
   },
   {
-    "name": "wizard lock",
-    "appearance": null,
+    "id": "SPE_WIZARD_LOCK",
     "class": "spellbook",
     "symbol": "+",
     "probability": 25,
     "weight": 50,
     "price": 200,
     "material": "paper",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "magic"
     ],
@@ -400,15 +400,15 @@
     }
   },
   {
-    "name": "create monster",
-    "appearance": null,
+    "id": "SPE_CREATE_MONSTER",
     "class": "spellbook",
     "symbol": "+",
     "probability": 35,
     "weight": 50,
     "price": 200,
     "material": "paper",
-    "color": "CLR_BRIGHT_CYAN",
+    "color": "bright cyan",
+    "colorCode": 14,
     "flags": [
       "magic"
     ],
@@ -425,15 +425,15 @@
     }
   },
   {
-    "name": "detect food",
-    "appearance": null,
+    "id": "SPE_DETECT_FOOD",
     "class": "spellbook",
     "symbol": "+",
     "probability": 30,
     "weight": 50,
     "price": 200,
     "material": "paper",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ],
@@ -450,15 +450,15 @@
     }
   },
   {
-    "name": "cause fear",
-    "appearance": null,
+    "id": "SPE_CAUSE_FEAR",
     "class": "spellbook",
     "symbol": "+",
     "probability": 25,
     "weight": 50,
     "price": 300,
     "material": "paper",
-    "color": "CLR_BRIGHT_BLUE",
+    "color": "bright blue",
+    "colorCode": 12,
     "flags": [
       "magic"
     ],
@@ -475,15 +475,15 @@
     }
   },
   {
-    "name": "clairvoyance",
-    "appearance": null,
+    "id": "SPE_CLAIRVOYANCE",
     "class": "spellbook",
     "symbol": "+",
     "probability": 15,
     "weight": 50,
     "price": 300,
     "material": "paper",
-    "color": "CLR_BLUE",
+    "color": "blue",
+    "colorCode": 4,
     "flags": [
       "magic"
     ],
@@ -500,15 +500,15 @@
     }
   },
   {
-    "name": "cure sickness",
-    "appearance": null,
+    "id": "SPE_CURE_SICKNESS",
     "class": "spellbook",
     "symbol": "+",
     "probability": 32,
     "weight": 50,
     "price": 300,
     "material": "paper",
-    "color": "CLR_BLUE",
+    "color": "blue",
+    "colorCode": 4,
     "flags": [
       "magic"
     ],
@@ -525,15 +525,15 @@
     }
   },
   {
-    "name": "charm monster",
-    "appearance": null,
+    "id": "SPE_CHARM_MONSTER",
     "class": "spellbook",
     "symbol": "+",
     "probability": 20,
     "weight": 50,
     "price": 500,
     "material": "paper",
-    "color": "CLR_MAGENTA",
+    "color": "magenta",
+    "colorCode": 5,
     "flags": [
       "magic"
     ],
@@ -550,15 +550,15 @@
     }
   },
   {
-    "name": "haste self",
-    "appearance": null,
+    "id": "SPE_HASTE_SELF",
     "class": "spellbook",
     "symbol": "+",
     "probability": 33,
     "weight": 50,
     "price": 300,
     "material": "paper",
-    "color": "CLR_MAGENTA",
+    "color": "magenta",
+    "colorCode": 5,
     "flags": [
       "magic"
     ],
@@ -575,15 +575,15 @@
     }
   },
   {
-    "name": "detect unseen",
-    "appearance": null,
+    "id": "SPE_DETECT_UNSEEN",
     "class": "spellbook",
     "symbol": "+",
     "probability": 20,
     "weight": 50,
     "price": 300,
     "material": "paper",
-    "color": "CLR_MAGENTA",
+    "color": "magenta",
+    "colorCode": 5,
     "flags": [
       "magic"
     ],
@@ -600,15 +600,15 @@
     }
   },
   {
-    "name": "levitation",
-    "appearance": null,
+    "id": "SPE_LEVITATION",
     "class": "spellbook",
     "symbol": "+",
     "probability": 20,
     "weight": 50,
     "price": 400,
     "material": "paper",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "magic"
     ],
@@ -625,15 +625,15 @@
     }
   },
   {
-    "name": "extra healing",
-    "appearance": null,
+    "id": "SPE_EXTRA_HEALING",
     "class": "spellbook",
     "symbol": "+",
     "probability": 27,
     "weight": 50,
     "price": 300,
     "material": "paper",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "magic"
     ],
@@ -650,15 +650,15 @@
     }
   },
   {
-    "name": "restore ability",
-    "appearance": null,
+    "id": "SPE_RESTORE_ABILITY",
     "class": "spellbook",
     "symbol": "+",
     "probability": 25,
     "weight": 50,
     "price": 400,
     "material": "paper",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "magic"
     ],
@@ -675,15 +675,15 @@
     }
   },
   {
-    "name": "invisibility",
-    "appearance": null,
+    "id": "SPE_INVISIBILITY",
     "class": "spellbook",
     "symbol": "+",
     "probability": 20,
     "weight": 50,
     "price": 400,
     "material": "paper",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "magic"
     ],
@@ -700,15 +700,15 @@
     }
   },
   {
-    "name": "detect treasure",
-    "appearance": null,
+    "id": "SPE_DETECT_TREASURE",
     "class": "spellbook",
     "symbol": "+",
     "probability": 20,
     "weight": 50,
     "price": 400,
     "material": "paper",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "magic"
     ],
@@ -725,15 +725,15 @@
     }
   },
   {
-    "name": "remove curse",
-    "appearance": null,
+    "id": "SPE_REMOVE_CURSE",
     "class": "spellbook",
     "symbol": "+",
     "probability": 25,
     "weight": 50,
     "price": 300,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -750,15 +750,15 @@
     }
   },
   {
-    "name": "magic mapping",
-    "appearance": null,
+    "id": "SPE_MAGIC_MAPPING",
     "class": "spellbook",
     "symbol": "+",
     "probability": 18,
     "weight": 50,
     "price": 500,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -775,15 +775,15 @@
     }
   },
   {
-    "name": "identify",
-    "appearance": null,
+    "id": "SPE_IDENTIFY",
     "class": "spellbook",
     "symbol": "+",
     "probability": 20,
     "weight": 50,
     "price": 300,
     "material": "paper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "magic"
     ],
@@ -800,15 +800,15 @@
     }
   },
   {
-    "name": "turn undead",
-    "appearance": null,
+    "id": "SPE_TURN_UNDEAD",
     "class": "spellbook",
     "symbol": "+",
     "probability": 16,
     "weight": 50,
     "price": 600,
     "material": "paper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "magic"
     ],
@@ -825,15 +825,15 @@
     }
   },
   {
-    "name": "polymorph",
-    "appearance": null,
+    "id": "SPE_POLYMORPH",
     "class": "spellbook",
     "symbol": "+",
     "probability": 10,
     "weight": 50,
     "price": 600,
     "material": "paper",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "magic"
     ],
@@ -850,15 +850,15 @@
     }
   },
   {
-    "name": "teleport away",
-    "appearance": null,
+    "id": "SPE_TELEPORT_AWAY",
     "class": "spellbook",
     "symbol": "+",
     "probability": 15,
     "weight": 50,
     "price": 600,
     "material": "paper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "magic"
     ],
@@ -875,15 +875,15 @@
     }
   },
   {
-    "name": "create familiar",
-    "appearance": null,
+    "id": "SPE_CREATE_FAMILIAR",
     "class": "spellbook",
     "symbol": "+",
     "probability": 10,
     "weight": 50,
     "price": 600,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -900,15 +900,15 @@
     }
   },
   {
-    "name": "cancellation",
-    "appearance": null,
+    "id": "SPE_CANCELLATION",
     "class": "spellbook",
     "symbol": "+",
     "probability": 15,
     "weight": 50,
     "price": 700,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -925,15 +925,15 @@
     }
   },
   {
-    "name": "protection",
-    "appearance": null,
+    "id": "SPE_PROTECTION",
     "class": "spellbook",
     "symbol": "+",
     "probability": 18,
     "weight": 50,
     "price": 100,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -950,15 +950,15 @@
     }
   },
   {
-    "name": "jumping",
-    "appearance": null,
+    "id": "SPE_JUMPING",
     "class": "spellbook",
     "symbol": "+",
     "probability": 20,
     "weight": 50,
     "price": 100,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -975,15 +975,15 @@
     }
   },
   {
-    "name": "stone to flesh",
-    "appearance": null,
+    "id": "SPE_STONE_TO_FLESH",
     "class": "spellbook",
     "symbol": "+",
     "probability": 15,
     "weight": 50,
     "price": 300,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ],
@@ -1000,15 +1000,15 @@
     }
   },
   {
-    "name": "chain lightning",
-    "appearance": null,
+    "id": "SPE_CHAIN_LIGHTNING",
     "class": "spellbook",
     "symbol": "+",
     "probability": 25,
     "weight": 50,
     "price": 200,
     "material": "paper",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "magic"
     ],
@@ -1025,15 +1025,15 @@
     }
   },
   {
-    "name": "blank paper",
-    "appearance": "plain",
+    "id": "SPE_BLANK_PAPER",
     "class": "spellbook",
     "symbol": "+",
     "probability": 18,
     "weight": 50,
     "price": 0,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "spellbook": {
       "level": 0,
       "skill": "Restricted"
@@ -1041,15 +1041,15 @@
     "flags": []
   },
   {
-    "name": "novel",
-    "appearance": "paperback",
+    "id": "SPE_NOVEL",
     "class": "spellbook",
     "symbol": "+",
     "probability": 1,
     "weight": 10,
     "price": 20,
     "material": "paper",
-    "color": "CLR_BRIGHT_BLUE",
+    "color": "bright blue",
+    "colorCode": 12,
     "flags": [
       "usesKnown"
     ],
@@ -1059,15 +1059,15 @@
     }
   },
   {
-    "name": "Book of the Dead",
-    "appearance": "papyrus",
+    "id": "SPE_BOOK_OF_THE_DEAD",
     "class": "spellbook",
     "symbol": "+",
     "probability": 0,
     "weight": 50,
     "price": 10000,
     "material": "paper",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "usesKnown",
       "magic",

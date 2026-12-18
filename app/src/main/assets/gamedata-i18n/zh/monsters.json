@@ -1,0 +1,1575 @@
+{
+  "PM_ABBOT": {
+    "aliases": [],
+    "name": "修道院院长"
+  },
+  "PM_ACID_BLOB": {
+    "aliases": [],
+    "name": "酸性团怪"
+  },
+  "PM_ACOLYTE": {
+    "aliases": [],
+    "name": "侍祭"
+  },
+  "PM_AIR_ELEMENTAL": {
+    "aliases": [],
+    "name": "空气元素"
+  },
+  "PM_ALEAX": {
+    "aliases": [],
+    "name": "神罚化身"
+  },
+  "PM_ALIGNED_CLERIC": {
+    "aliases": [],
+    "name": "祭司"
+  },
+  "PM_AMOROUS_DEMON": {
+    "aliases": [
+      "梦魇",
+      "魅魔"
+    ],
+    "name": "多情的恶魔"
+  },
+  "PM_ANGEL": {
+    "aliases": [],
+    "name": "天使"
+  },
+  "PM_APE": {
+    "aliases": [],
+    "name": "猿"
+  },
+  "PM_APPRENTICE": {
+    "aliases": [],
+    "name": "魔法学徒"
+  },
+  "PM_ARCHEOLOGIST": {
+    "aliases": [],
+    "name": "考古学家"
+  },
+  "PM_ARCHON": {
+    "aliases": [],
+    "name": "亚空天族"
+  },
+  "PM_ARCH_LICH": {
+    "aliases": [],
+    "name": "大巫妖"
+  },
+  "PM_ARCH_PRIEST": {
+    "aliases": [],
+    "name": "大祭司"
+  },
+  "PM_ASHIKAGA_TAKAUJI": {
+    "aliases": [],
+    "name": "足利尊氏"
+  },
+  "PM_ASMODEUS": {
+    "aliases": [],
+    "name": "阿斯莫德"
+  },
+  "PM_ATTENDANT": {
+    "aliases": [],
+    "name": "护理者"
+  },
+  "PM_BAALZEBUB": {
+    "aliases": [],
+    "name": "别西卜"
+  },
+  "PM_BABY_BLACK_DRAGON": {
+    "aliases": [],
+    "name": "幼黑龙"
+  },
+  "PM_BABY_BLUE_DRAGON": {
+    "aliases": [],
+    "name": "幼蓝龙"
+  },
+  "PM_BABY_CROCODILE": {
+    "aliases": [],
+    "name": "幼鳄鱼"
+  },
+  "PM_BABY_GOLD_DRAGON": {
+    "aliases": [],
+    "name": "幼金龙"
+  },
+  "PM_BABY_GRAY_DRAGON": {
+    "aliases": [],
+    "name": "幼灰龙"
+  },
+  "PM_BABY_GREEN_DRAGON": {
+    "aliases": [],
+    "name": "幼绿龙"
+  },
+  "PM_BABY_LONG_WORM": {
+    "aliases": [],
+    "name": "幼长蠕虫"
+  },
+  "PM_BABY_ORANGE_DRAGON": {
+    "aliases": [],
+    "name": "幼橙龙"
+  },
+  "PM_BABY_PURPLE_WORM": {
+    "aliases": [],
+    "name": "幼紫蠕虫"
+  },
+  "PM_BABY_RED_DRAGON": {
+    "aliases": [],
+    "name": "幼红龙"
+  },
+  "PM_BABY_SILVER_DRAGON": {
+    "aliases": [],
+    "name": "幼银龙"
+  },
+  "PM_BABY_WHITE_DRAGON": {
+    "aliases": [],
+    "name": "幼白龙"
+  },
+  "PM_BABY_YELLOW_DRAGON": {
+    "aliases": [],
+    "name": "幼黄龙"
+  },
+  "PM_BALROG": {
+    "aliases": [],
+    "name": "炎魔"
+  },
+  "PM_BALUCHITHERIUM": {
+    "aliases": [],
+    "name": "巨犀"
+  },
+  "PM_BARBARIAN": {
+    "aliases": [],
+    "name": "野蛮人"
+  },
+  "PM_BARBED_DEVIL": {
+    "aliases": [],
+    "name": "猬魔"
+  },
+  "PM_BARROW_WIGHT": {
+    "aliases": [],
+    "name": "古墓尸妖"
+  },
+  "PM_BAT": {
+    "aliases": [],
+    "name": "蝙蝠"
+  },
+  "PM_BLACK_DRAGON": {
+    "aliases": [],
+    "name": "黑龙"
+  },
+  "PM_BLACK_LIGHT": {
+    "aliases": [],
+    "name": "黑光"
+  },
+  "PM_BLACK_NAGA": {
+    "aliases": [],
+    "name": "黑纳迦"
+  },
+  "PM_BLACK_NAGA_HATCHLING": {
+    "aliases": [],
+    "name": "幼黑纳迦"
+  },
+  "PM_BLACK_PUDDING": {
+    "aliases": [],
+    "name": "黑布丁"
+  },
+  "PM_BLACK_UNICORN": {
+    "aliases": [],
+    "name": "黑色独角兽"
+  },
+  "PM_BLUE_DRAGON": {
+    "aliases": [],
+    "name": "蓝龙"
+  },
+  "PM_BLUE_JELLY": {
+    "aliases": [],
+    "name": "蓝色凝胶怪"
+  },
+  "PM_BONE_DEVIL": {
+    "aliases": [],
+    "name": "骨魔"
+  },
+  "PM_BROWN_MOLD": {
+    "aliases": [],
+    "name": "棕霉菌"
+  },
+  "PM_BROWN_PUDDING": {
+    "aliases": [],
+    "name": "棕布丁"
+  },
+  "PM_BUGBEAR": {
+    "aliases": [],
+    "name": "熊地精"
+  },
+  "PM_CAPTAIN": {
+    "aliases": [],
+    "name": "上尉"
+  },
+  "PM_CARNIVOROUS_APE": {
+    "aliases": [],
+    "name": "食肉猿"
+  },
+  "PM_CAVE_DWELLER": {
+    "aliases": [],
+    "name": "穴居人"
+  },
+  "PM_CAVE_SPIDER": {
+    "aliases": [],
+    "name": "洞穴蜘蛛"
+  },
+  "PM_CENTIPEDE": {
+    "aliases": [],
+    "name": "蜈蚣"
+  },
+  "PM_CERBERUS": {
+    "aliases": [],
+    "name": "刻耳柏洛斯"
+  },
+  "PM_CHAMELEON": {
+    "aliases": [],
+    "name": "变色龙"
+  },
+  "PM_CHARON": {
+    "aliases": [],
+    "name": "卡戎"
+  },
+  "PM_CHICKATRICE": {
+    "aliases": [],
+    "name": "小鸡蛇"
+  },
+  "PM_CHIEFTAIN": {
+    "aliases": [],
+    "name": "酋长"
+  },
+  "PM_CHROMATIC_DRAGON": {
+    "aliases": [],
+    "name": "彩色龙"
+  },
+  "PM_CLAY_GOLEM": {
+    "aliases": [],
+    "name": "土魔像"
+  },
+  "PM_CLERIC": {
+    "aliases": [],
+    "name": "牧师"
+  },
+  "PM_COBRA": {
+    "aliases": [],
+    "name": "眼镜蛇"
+  },
+  "PM_COCKATRICE": {
+    "aliases": [],
+    "name": "鸡蛇"
+  },
+  "PM_COUATL": {
+    "aliases": [],
+    "name": "羽蛇"
+  },
+  "PM_COYOTE": {
+    "aliases": [],
+    "name": "郊狼"
+  },
+  "PM_CROCODILE": {
+    "aliases": [],
+    "name": "鳄鱼"
+  },
+  "PM_CROESUS": {
+    "aliases": [],
+    "name": "克罗伊斯"
+  },
+  "PM_CYCLOPS": {
+    "aliases": [],
+    "name": "独眼巨人"
+  },
+  "PM_DARK_ONE": {
+    "aliases": [],
+    "name": "黑暗魔君"
+  },
+  "PM_DEATH": {
+    "aliases": [],
+    "name": "死亡"
+  },
+  "PM_DEMILICH": {
+    "aliases": [],
+    "name": "半巫妖"
+  },
+  "PM_DEMOGORGON": {
+    "aliases": [],
+    "name": "狄摩高根"
+  },
+  "PM_DINGO": {
+    "aliases": [],
+    "name": "澳洲野狗"
+  },
+  "PM_DISENCHANTER": {
+    "aliases": [],
+    "name": "祛魔怪"
+  },
+  "PM_DISPATER": {
+    "aliases": [],
+    "name": "迪斯帕特"
+  },
+  "PM_DISPLACER_BEAST": {
+    "aliases": [],
+    "name": "移位兽"
+  },
+  "PM_DJINNI": {
+    "aliases": [],
+    "name": "灯神"
+  },
+  "PM_DOG": {
+    "aliases": [],
+    "name": "狗"
+  },
+  "PM_DOPPELGANGER": {
+    "aliases": [],
+    "name": "变形人"
+  },
+  "PM_DUST_VORTEX": {
+    "aliases": [],
+    "name": "尘埃漩涡"
+  },
+  "PM_DWARF": {
+    "aliases": [],
+    "name": "矮人"
+  },
+  "PM_DWARF_LEADER": {
+    "aliases": [
+      "矮人领主",
+      "矮人女领主"
+    ],
+    "name": "矮人领袖"
+  },
+  "PM_DWARF_MUMMY": {
+    "aliases": [],
+    "name": "矮人木乃伊"
+  },
+  "PM_DWARF_RULER": {
+    "aliases": [
+      "矮人王",
+      "矮人女王"
+    ],
+    "name": "矮人统治者"
+  },
+  "PM_DWARF_ZOMBIE": {
+    "aliases": [],
+    "name": "矮人僵尸"
+  },
+  "PM_EARTH_ELEMENTAL": {
+    "aliases": [],
+    "name": "土元素"
+  },
+  "PM_ELECTRIC_EEL": {
+    "aliases": [],
+    "name": "电鳗"
+  },
+  "PM_ELF": {
+    "aliases": [],
+    "name": "精灵"
+  },
+  "PM_ELF_MUMMY": {
+    "aliases": [],
+    "name": "精灵木乃伊"
+  },
+  "PM_ELF_NOBLE": {
+    "aliases": [
+      "精灵领主",
+      "精灵女领主"
+    ],
+    "name": "精灵贵族"
+  },
+  "PM_ELF_ZOMBIE": {
+    "aliases": [],
+    "name": "精灵僵尸"
+  },
+  "PM_ELVEN_MONARCH": {
+    "aliases": [
+      "精灵王",
+      "精灵女王"
+    ],
+    "name": "精灵统治者"
+  },
+  "PM_ENERGY_VORTEX": {
+    "aliases": [],
+    "name": "能量漩涡"
+  },
+  "PM_ERINYS": {
+    "aliases": [],
+    "name": "厄里倪厄斯"
+  },
+  "PM_ETTIN": {
+    "aliases": [],
+    "name": "双头巨人"
+  },
+  "PM_ETTIN_MUMMY": {
+    "aliases": [],
+    "name": "双头木乃伊"
+  },
+  "PM_ETTIN_ZOMBIE": {
+    "aliases": [],
+    "name": "双头僵尸"
+  },
+  "PM_FAMINE": {
+    "aliases": [],
+    "name": "饥荒"
+  },
+  "PM_FIRE_ANT": {
+    "aliases": [],
+    "name": "火蚁"
+  },
+  "PM_FIRE_ELEMENTAL": {
+    "aliases": [],
+    "name": "火元素"
+  },
+  "PM_FIRE_GIANT": {
+    "aliases": [],
+    "name": "火巨人"
+  },
+  "PM_FIRE_VORTEX": {
+    "aliases": [],
+    "name": "火漩涡"
+  },
+  "PM_FLAMING_SPHERE": {
+    "aliases": [],
+    "name": "火焰球"
+  },
+  "PM_FLESH_GOLEM": {
+    "aliases": [],
+    "name": "肉魔像"
+  },
+  "PM_FLOATING_EYE": {
+    "aliases": [],
+    "name": "浮眼"
+  },
+  "PM_FOG_CLOUD": {
+    "aliases": [],
+    "name": "雾云"
+  },
+  "PM_FOREST_CENTAUR": {
+    "aliases": [],
+    "name": "森林半人马"
+  },
+  "PM_FOX": {
+    "aliases": [],
+    "name": "狐狸"
+  },
+  "PM_FREEZING_SPHERE": {
+    "aliases": [],
+    "name": "冻结球"
+  },
+  "PM_FROST_GIANT": {
+    "aliases": [],
+    "name": "霜巨人"
+  },
+  "PM_GARGOYLE": {
+    "aliases": [],
+    "name": "石像鬼"
+  },
+  "PM_GARTER_SNAKE": {
+    "aliases": [],
+    "name": "束带蛇"
+  },
+  "PM_GAS_SPORE": {
+    "aliases": [],
+    "name": "气体孢子"
+  },
+  "PM_GECKO": {
+    "aliases": [],
+    "name": "壁虎"
+  },
+  "PM_GELATINOUS_CUBE": {
+    "aliases": [],
+    "name": "黏胶立方怪"
+  },
+  "PM_GENETIC_ENGINEER": {
+    "aliases": [],
+    "name": "基因工程师"
+  },
+  "PM_GERYON": {
+    "aliases": [],
+    "name": "格殷永"
+  },
+  "PM_GHOST": {
+    "aliases": [],
+    "name": "鬼魂"
+  },
+  "PM_GHOUL": {
+    "aliases": [],
+    "name": "食尸鬼"
+  },
+  "PM_GIANT": {
+    "aliases": [],
+    "name": "巨人"
+  },
+  "PM_GIANT_ANT": {
+    "aliases": [],
+    "name": "巨型蚂蚁"
+  },
+  "PM_GIANT_BAT": {
+    "aliases": [],
+    "name": "巨蝙蝠"
+  },
+  "PM_GIANT_BEETLE": {
+    "aliases": [],
+    "name": "巨型甲虫"
+  },
+  "PM_GIANT_EEL": {
+    "aliases": [],
+    "name": "巨型鳗鱼"
+  },
+  "PM_GIANT_MIMIC": {
+    "aliases": [],
+    "name": "巨型拟形怪"
+  },
+  "PM_GIANT_MUMMY": {
+    "aliases": [],
+    "name": "巨人木乃伊"
+  },
+  "PM_GIANT_RAT": {
+    "aliases": [],
+    "name": "巨鼠"
+  },
+  "PM_GIANT_SPIDER": {
+    "aliases": [],
+    "name": "巨型蜘蛛"
+  },
+  "PM_GIANT_ZOMBIE": {
+    "aliases": [],
+    "name": "巨人僵尸"
+  },
+  "PM_GLASS_GOLEM": {
+    "aliases": [],
+    "name": "玻璃魔像"
+  },
+  "PM_GLASS_PIERCER": {
+    "aliases": [],
+    "name": "玻璃锥怪"
+  },
+  "PM_GNOME": {
+    "aliases": [],
+    "name": "侏儒"
+  },
+  "PM_GNOME_LEADER": {
+    "aliases": [
+      "侏儒领主",
+      "侏儒女领主"
+    ],
+    "name": "侏儒领袖"
+  },
+  "PM_GNOME_MUMMY": {
+    "aliases": [],
+    "name": "侏儒木乃伊"
+  },
+  "PM_GNOME_RULER": {
+    "aliases": [
+      "侏儒王",
+      "侏儒女王"
+    ],
+    "name": "侏儒统治者"
+  },
+  "PM_GNOME_ZOMBIE": {
+    "aliases": [],
+    "name": "侏儒僵尸"
+  },
+  "PM_GNOMISH_WIZARD": {
+    "aliases": [],
+    "name": "侏儒巫师"
+  },
+  "PM_GOBLIN": {
+    "aliases": [],
+    "name": "地精"
+  },
+  "PM_GOLDEN_NAGA": {
+    "aliases": [],
+    "name": "金纳迦"
+  },
+  "PM_GOLDEN_NAGA_HATCHLING": {
+    "aliases": [],
+    "name": "幼金纳迦"
+  },
+  "PM_GOLD_DRAGON": {
+    "aliases": [],
+    "name": "金龙"
+  },
+  "PM_GOLD_GOLEM": {
+    "aliases": [],
+    "name": "金魔像"
+  },
+  "PM_GRAND_MASTER": {
+    "aliases": [],
+    "name": "宗师"
+  },
+  "PM_GRAY_DRAGON": {
+    "aliases": [],
+    "name": "灰龙"
+  },
+  "PM_GRAY_OOZE": {
+    "aliases": [],
+    "name": "灰泥怪"
+  },
+  "PM_GRAY_UNICORN": {
+    "aliases": [],
+    "name": "灰色独角兽"
+  },
+  "PM_GREEN_DRAGON": {
+    "aliases": [],
+    "name": "绿龙"
+  },
+  "PM_GREEN_ELF": {
+    "aliases": [],
+    "name": "绿精灵"
+  },
+  "PM_GREEN_MOLD": {
+    "aliases": [],
+    "name": "绿霉菌"
+  },
+  "PM_GREEN_SLIME": {
+    "aliases": [],
+    "name": "绿色黏液"
+  },
+  "PM_GREMLIN": {
+    "aliases": [],
+    "name": "小鬼"
+  },
+  "PM_GREY_ELF": {
+    "aliases": [],
+    "name": "灰精灵"
+  },
+  "PM_GRID_BUG": {
+    "aliases": [],
+    "name": "电子虫"
+  },
+  "PM_GUARD": {
+    "aliases": [],
+    "name": "警卫"
+  },
+  "PM_GUARDIAN_NAGA": {
+    "aliases": [],
+    "name": "纳迦守卫"
+  },
+  "PM_GUARDIAN_NAGA_HATCHLING": {
+    "aliases": [],
+    "name": "幼纳迦守卫"
+  },
+  "PM_GUIDE": {
+    "aliases": [],
+    "name": "导游"
+  },
+  "PM_HEALER": {
+    "aliases": [],
+    "name": "医生"
+  },
+  "PM_HELL_HOUND": {
+    "aliases": [],
+    "name": "地狱猎犬"
+  },
+  "PM_HELL_HOUND_PUP": {
+    "aliases": [],
+    "name": "地狱小猎犬"
+  },
+  "PM_HEZROU": {
+    "aliases": [],
+    "name": "狂战魔"
+  },
+  "PM_HIGH_CLERIC": {
+    "aliases": [],
+    "name": "高阶祭司"
+  },
+  "PM_HILL_GIANT": {
+    "aliases": [],
+    "name": "丘陵巨人"
+  },
+  "PM_HILL_ORC": {
+    "aliases": [],
+    "name": "丘陵兽人"
+  },
+  "PM_HIPPOCRATES": {
+    "aliases": [],
+    "name": "希波克拉底"
+  },
+  "PM_HOBBIT": {
+    "aliases": [],
+    "name": "霍比特人"
+  },
+  "PM_HOBGOBLIN": {
+    "aliases": [],
+    "name": "大地精"
+  },
+  "PM_HOMUNCULUS": {
+    "aliases": [],
+    "name": "雏形人"
+  },
+  "PM_HORNED_DEVIL": {
+    "aliases": [],
+    "name": "角魔"
+  },
+  "PM_HORSE": {
+    "aliases": [],
+    "name": "马"
+  },
+  "PM_HOUSECAT": {
+    "aliases": [],
+    "name": "家猫"
+  },
+  "PM_HUMAN": {
+    "aliases": [],
+    "name": "人类"
+  },
+  "PM_HUMAN_MUMMY": {
+    "aliases": [],
+    "name": "人类木乃伊"
+  },
+  "PM_HUMAN_WEREJACKAL": {
+    "aliases": [],
+    "name": "豺狼人"
+  },
+  "PM_HUMAN_WERERAT": {
+    "aliases": [],
+    "name": "鼠人"
+  },
+  "PM_HUMAN_WEREWOLF": {
+    "aliases": [],
+    "name": "狼人"
+  },
+  "PM_HUMAN_ZOMBIE": {
+    "aliases": [],
+    "name": "人类僵尸"
+  },
+  "PM_HUNTER": {
+    "aliases": [],
+    "name": "猎人"
+  },
+  "PM_ICE_DEVIL": {
+    "aliases": [],
+    "name": "冰魔"
+  },
+  "PM_ICE_TROLL": {
+    "aliases": [],
+    "name": "冰巨魔"
+  },
+  "PM_ICE_VORTEX": {
+    "aliases": [],
+    "name": "冰漩涡"
+  },
+  "PM_IGUANA": {
+    "aliases": [],
+    "name": "鬣蜥"
+  },
+  "PM_IMP": {
+    "aliases": [],
+    "name": "小恶魔"
+  },
+  "PM_IRON_GOLEM": {
+    "aliases": [],
+    "name": "铁魔像"
+  },
+  "PM_IRON_PIERCER": {
+    "aliases": [],
+    "name": "铁锥怪"
+  },
+  "PM_IXOTH": {
+    "aliases": [],
+    "name": "恶龙埃索斯"
+  },
+  "PM_JABBERWOCK": {
+    "aliases": [],
+    "name": "炸脖龙"
+  },
+  "PM_JACKAL": {
+    "aliases": [],
+    "name": "豺狼"
+  },
+  "PM_JAGUAR": {
+    "aliases": [],
+    "name": "美洲豹"
+  },
+  "PM_JELLYFISH": {
+    "aliases": [],
+    "name": "水母"
+  },
+  "PM_JUIBLEX": {
+    "aliases": [],
+    "name": "朱庇莱克斯"
+  },
+  "PM_KEYSTONE_KOP": {
+    "aliases": [],
+    "name": "吉斯通警察"
+  },
+  "PM_KILLER_BEE": {
+    "aliases": [],
+    "name": "杀人蜂"
+  },
+  "PM_KING_ARTHUR": {
+    "aliases": [],
+    "name": "亚瑟王"
+  },
+  "PM_KITTEN": {
+    "aliases": [],
+    "name": "小猫"
+  },
+  "PM_KI_RIN": {
+    "aliases": [],
+    "name": "麒麟"
+  },
+  "PM_KNIGHT": {
+    "aliases": [],
+    "name": "骑士"
+  },
+  "PM_KOBOLD": {
+    "aliases": [],
+    "name": "狗头人"
+  },
+  "PM_KOBOLD_LEADER": {
+    "aliases": [
+      "狗头人领主",
+      "狗头人女领主"
+    ],
+    "name": "狗头人领袖"
+  },
+  "PM_KOBOLD_MUMMY": {
+    "aliases": [],
+    "name": "狗头人木乃伊"
+  },
+  "PM_KOBOLD_SHAMAN": {
+    "aliases": [],
+    "name": "狗头人萨满"
+  },
+  "PM_KOBOLD_ZOMBIE": {
+    "aliases": [],
+    "name": "狗头人僵尸"
+  },
+  "PM_KOP_KAPTAIN": {
+    "aliases": [],
+    "name": "吉斯通警监"
+  },
+  "PM_KOP_LIEUTENANT": {
+    "aliases": [],
+    "name": "吉斯通警督"
+  },
+  "PM_KOP_SERGEANT": {
+    "aliases": [],
+    "name": "吉斯通警司"
+  },
+  "PM_KRAKEN": {
+    "aliases": [],
+    "name": "海妖"
+  },
+  "PM_LARGE_CAT": {
+    "aliases": [],
+    "name": "大猫"
+  },
+  "PM_LARGE_DOG": {
+    "aliases": [],
+    "name": "大狗"
+  },
+  "PM_LARGE_KOBOLD": {
+    "aliases": [],
+    "name": "大狗头人"
+  },
+  "PM_LARGE_MIMIC": {
+    "aliases": [],
+    "name": "大拟形怪"
+  },
+  "PM_LEATHER_GOLEM": {
+    "aliases": [],
+    "name": "皮革魔像"
+  },
+  "PM_LEMURE": {
+    "aliases": [],
+    "name": "劣魔"
+  },
+  "PM_LEOCROTTA": {
+    "aliases": [],
+    "name": "狼狗"
+  },
+  "PM_LEPRECHAUN": {
+    "aliases": [],
+    "name": "小矮妖"
+  },
+  "PM_LICH": {
+    "aliases": [],
+    "name": "巫妖"
+  },
+  "PM_LICHEN": {
+    "aliases": [],
+    "name": "地衣"
+  },
+  "PM_LIEUTENANT": {
+    "aliases": [],
+    "name": "中尉"
+  },
+  "PM_LITTLE_DOG": {
+    "aliases": [],
+    "name": "小狗"
+  },
+  "PM_LIZARD": {
+    "aliases": [],
+    "name": "蜥蜴"
+  },
+  "PM_LONG_WORM": {
+    "aliases": [],
+    "name": "长蠕虫"
+  },
+  "PM_LONG_WORM_TAIL": {
+    "aliases": [],
+    "name": "长蠕虫尾"
+  },
+  "PM_LORD_CARNARVON": {
+    "aliases": [],
+    "name": "卡那封勋爵"
+  },
+  "PM_LORD_SATO": {
+    "aliases": [],
+    "name": "佐藤领主"
+  },
+  "PM_LORD_SURTUR": {
+    "aliases": [],
+    "name": "苏尔特领主"
+  },
+  "PM_LURKER_ABOVE": {
+    "aliases": [],
+    "name": "蛰伏怪"
+  },
+  "PM_LYNX": {
+    "aliases": [],
+    "name": "猞猁"
+  },
+  "PM_MAIL_DAEMON": {
+    "aliases": [],
+    "name": "传信小鬼"
+  },
+  "PM_MANES": {
+    "aliases": [],
+    "name": "灵魂"
+  },
+  "PM_MARILITH": {
+    "aliases": [],
+    "name": "六臂蛇魔"
+  },
+  "PM_MASTER_ASSASSIN": {
+    "aliases": [],
+    "name": "刺客大师"
+  },
+  "PM_MASTER_KAEN": {
+    "aliases": [],
+    "name": "凯恩大师"
+  },
+  "PM_MASTER_LICH": {
+    "aliases": [],
+    "name": "高阶巫妖"
+  },
+  "PM_MASTER_MIND_FLAYER": {
+    "aliases": [],
+    "name": "高阶夺心魔"
+  },
+  "PM_MASTER_OF_THIEVES": {
+    "aliases": [],
+    "name": "盗贼大师"
+  },
+  "PM_MASTODON": {
+    "aliases": [],
+    "name": "乳齿象"
+  },
+  "PM_MEDUSA": {
+    "aliases": [],
+    "name": "美杜莎"
+  },
+  "PM_MIND_FLAYER": {
+    "aliases": [],
+    "name": "夺心魔"
+  },
+  "PM_MINION_OF_HUHETOTL": {
+    "aliases": [],
+    "name": "休特奥特尔的爪牙"
+  },
+  "PM_MINOTAUR": {
+    "aliases": [],
+    "name": "牛头人"
+  },
+  "PM_MONK": {
+    "aliases": [],
+    "name": "武僧"
+  },
+  "PM_MONKEY": {
+    "aliases": [],
+    "name": "猴子"
+  },
+  "PM_MORDOR_ORC": {
+    "aliases": [],
+    "name": "魔多兽人"
+  },
+  "PM_MOUNTAIN_CENTAUR": {
+    "aliases": [],
+    "name": "山半人马"
+  },
+  "PM_MOUNTAIN_NYMPH": {
+    "aliases": [],
+    "name": "山仙女"
+  },
+  "PM_MUMAK": {
+    "aliases": [],
+    "name": "猛犸"
+  },
+  "PM_NALFESHNEE": {
+    "aliases": [],
+    "name": "判魂魔"
+  },
+  "PM_NALZOK": {
+    "aliases": [],
+    "name": "纳宗魔"
+  },
+  "PM_NAZGUL": {
+    "aliases": [],
+    "name": "戒灵"
+  },
+  "PM_NEANDERTHAL": {
+    "aliases": [],
+    "name": "尼安德特人"
+  },
+  "PM_NEFERET_THE_GREEN": {
+    "aliases": [],
+    "name": "绿肤娜菲利特"
+  },
+  "PM_NEWT": {
+    "aliases": [],
+    "name": "蝾螈"
+  },
+  "PM_NINJA": {
+    "aliases": [],
+    "name": "忍者"
+  },
+  "PM_NORN": {
+    "aliases": [],
+    "name": "诺伦"
+  },
+  "PM_NURSE": {
+    "aliases": [],
+    "name": "护士"
+  },
+  "PM_OCHRE_JELLY": {
+    "aliases": [],
+    "name": "赭色凝胶怪"
+  },
+  "PM_OGRE": {
+    "aliases": [],
+    "name": "食人魔"
+  },
+  "PM_OGRE_LEADER": {
+    "aliases": [
+      "食人魔领主",
+      "食人魔女领主"
+    ],
+    "name": "食人魔领袖"
+  },
+  "PM_OGRE_TYRANT": {
+    "aliases": [
+      "食人魔王",
+      "食人魔女王"
+    ],
+    "name": "食人魔暴君"
+  },
+  "PM_OLOG_HAI": {
+    "aliases": [],
+    "name": "奥洛格"
+  },
+  "PM_ORACLE": {
+    "aliases": [],
+    "name": "神谕"
+  },
+  "PM_ORANGE_DRAGON": {
+    "aliases": [],
+    "name": "橙龙"
+  },
+  "PM_ORC": {
+    "aliases": [],
+    "name": "兽人"
+  },
+  "PM_ORCUS": {
+    "aliases": [],
+    "name": "奥迦斯"
+  },
+  "PM_ORC_CAPTAIN": {
+    "aliases": [],
+    "name": "兽人队长"
+  },
+  "PM_ORC_MUMMY": {
+    "aliases": [],
+    "name": "兽人木乃伊"
+  },
+  "PM_ORC_SHAMAN": {
+    "aliases": [],
+    "name": "兽人萨满"
+  },
+  "PM_ORC_ZOMBIE": {
+    "aliases": [],
+    "name": "兽人僵尸"
+  },
+  "PM_ORION": {
+    "aliases": [],
+    "name": "俄里翁"
+  },
+  "PM_OWLBEAR": {
+    "aliases": [],
+    "name": "枭熊"
+  },
+  "PM_PAGE": {
+    "aliases": [],
+    "name": "实习骑士"
+  },
+  "PM_PANTHER": {
+    "aliases": [],
+    "name": "黑豹"
+  },
+  "PM_PAPER_GOLEM": {
+    "aliases": [],
+    "name": "纸魔像"
+  },
+  "PM_PELIAS": {
+    "aliases": [],
+    "name": "珀利阿斯"
+  },
+  "PM_PESTILENCE": {
+    "aliases": [],
+    "name": "瘟疫"
+  },
+  "PM_PIRANHA": {
+    "aliases": [],
+    "name": "水虎鱼"
+  },
+  "PM_PIT_FIEND": {
+    "aliases": [],
+    "name": "深渊恶魔"
+  },
+  "PM_PIT_VIPER": {
+    "aliases": [],
+    "name": "响尾蛇"
+  },
+  "PM_PLAINS_CENTAUR": {
+    "aliases": [],
+    "name": "平原半人马"
+  },
+  "PM_PONY": {
+    "aliases": [],
+    "name": "小马"
+  },
+  "PM_PRISONER": {
+    "aliases": [],
+    "name": "囚犯"
+  },
+  "PM_PURPLE_WORM": {
+    "aliases": [],
+    "name": "紫蠕虫"
+  },
+  "PM_PYROLISK": {
+    "aliases": [],
+    "name": "火鸡蛇"
+  },
+  "PM_PYTHON": {
+    "aliases": [],
+    "name": "巨蟒"
+  },
+  "PM_QUANTUM_MECHANIC": {
+    "aliases": [],
+    "name": "量子工程师"
+  },
+  "PM_QUASIT": {
+    "aliases": [],
+    "name": "夸塞魔"
+  },
+  "PM_QUEEN_BEE": {
+    "aliases": [],
+    "name": "蜂后"
+  },
+  "PM_QUIVERING_BLOB": {
+    "aliases": [],
+    "name": "颤动团怪"
+  },
+  "PM_RABID_RAT": {
+    "aliases": [],
+    "name": "狂鼠"
+  },
+  "PM_RANGER": {
+    "aliases": [],
+    "name": "游侠"
+  },
+  "PM_RAVEN": {
+    "aliases": [],
+    "name": "乌鸦"
+  },
+  "PM_RED_DRAGON": {
+    "aliases": [],
+    "name": "红龙"
+  },
+  "PM_RED_MOLD": {
+    "aliases": [],
+    "name": "红霉菌"
+  },
+  "PM_RED_NAGA": {
+    "aliases": [],
+    "name": "红纳迦"
+  },
+  "PM_RED_NAGA_HATCHLING": {
+    "aliases": [],
+    "name": "幼红纳迦"
+  },
+  "PM_ROCK_MOLE": {
+    "aliases": [],
+    "name": "岩石鼹鼠"
+  },
+  "PM_ROCK_PIERCER": {
+    "aliases": [],
+    "name": "岩石锥怪"
+  },
+  "PM_ROCK_TROLL": {
+    "aliases": [],
+    "name": "岩石巨魔"
+  },
+  "PM_ROGUE": {
+    "aliases": [],
+    "name": "盗贼"
+  },
+  "PM_ROPE_GOLEM": {
+    "aliases": [],
+    "name": "绳子魔像"
+  },
+  "PM_ROSHI": {
+    "aliases": [],
+    "name": "禅师"
+  },
+  "PM_ROTHE": {
+    "aliases": [],
+    "name": "洛斯兽"
+  },
+  "PM_RUST_MONSTER": {
+    "aliases": [],
+    "name": "锈蚀怪"
+  },
+  "PM_SALAMANDER": {
+    "aliases": [],
+    "name": "火蜥蜴"
+  },
+  "PM_SAMURAI": {
+    "aliases": [],
+    "name": "武士"
+  },
+  "PM_SANDESTIN": {
+    "aliases": [],
+    "name": "沙魔"
+  },
+  "PM_SASQUATCH": {
+    "aliases": [],
+    "name": "北美野人"
+  },
+  "PM_SCORPION": {
+    "aliases": [],
+    "name": "蝎子"
+  },
+  "PM_SCORPIUS": {
+    "aliases": [],
+    "name": "天蝎"
+  },
+  "PM_SERGEANT": {
+    "aliases": [],
+    "name": "中士"
+  },
+  "PM_SEWER_RAT": {
+    "aliases": [],
+    "name": "褐鼠"
+  },
+  "PM_SHADE": {
+    "aliases": [],
+    "name": "魂灵"
+  },
+  "PM_SHAMAN_KARNOV": {
+    "aliases": [],
+    "name": "萨满卡诺夫"
+  },
+  "PM_SHARK": {
+    "aliases": [],
+    "name": "鲨鱼"
+  },
+  "PM_SHOCKING_SPHERE": {
+    "aliases": [],
+    "name": "电球"
+  },
+  "PM_SHOPKEEPER": {
+    "aliases": [],
+    "name": "店主"
+  },
+  "PM_SHRIEKER": {
+    "aliases": [],
+    "name": "尖叫蕈"
+  },
+  "PM_SILVER_DRAGON": {
+    "aliases": [],
+    "name": "银龙"
+  },
+  "PM_SKELETON": {
+    "aliases": [],
+    "name": "骷髅"
+  },
+  "PM_SMALL_MIMIC": {
+    "aliases": [],
+    "name": "小拟形怪"
+  },
+  "PM_SNAKE": {
+    "aliases": [],
+    "name": "蛇"
+  },
+  "PM_SOLDIER": {
+    "aliases": [],
+    "name": "士兵"
+  },
+  "PM_SOLDIER_ANT": {
+    "aliases": [],
+    "name": "兵蚁"
+  },
+  "PM_SPOTTED_JELLY": {
+    "aliases": [],
+    "name": "斑点凝胶怪"
+  },
+  "PM_STALKER": {
+    "aliases": [],
+    "name": "潜行者"
+  },
+  "PM_STEAM_VORTEX": {
+    "aliases": [],
+    "name": "蒸汽漩涡"
+  },
+  "PM_STONE_GIANT": {
+    "aliases": [],
+    "name": "石头巨人"
+  },
+  "PM_STONE_GOLEM": {
+    "aliases": [],
+    "name": "石魔像"
+  },
+  "PM_STORM_GIANT": {
+    "aliases": [],
+    "name": "风暴巨人"
+  },
+  "PM_STRAW_GOLEM": {
+    "aliases": [],
+    "name": "稻草魔像"
+  },
+  "PM_STUDENT": {
+    "aliases": [],
+    "name": "学者"
+  },
+  "PM_TENGU": {
+    "aliases": [],
+    "name": "天狗"
+  },
+  "PM_THOTH_AMON": {
+    "aliases": [],
+    "name": "图特阿蒙"
+  },
+  "PM_THUG": {
+    "aliases": [],
+    "name": "刺客"
+  },
+  "PM_TIGER": {
+    "aliases": [],
+    "name": "老虎"
+  },
+  "PM_TITAN": {
+    "aliases": [],
+    "name": "泰坦"
+  },
+  "PM_TITANOTHERE": {
+    "aliases": [],
+    "name": "雷兽"
+  },
+  "PM_TOURIST": {
+    "aliases": [],
+    "name": "游客"
+  },
+  "PM_TRAPPER": {
+    "aliases": [],
+    "name": "诱陷者"
+  },
+  "PM_TROLL": {
+    "aliases": [],
+    "name": "巨魔"
+  },
+  "PM_TWOFLOWER": {
+    "aliases": [],
+    "name": "双花"
+  },
+  "PM_UMBER_HULK": {
+    "aliases": [],
+    "name": "土巨怪"
+  },
+  "PM_URUK_HAI": {
+    "aliases": [],
+    "name": "强兽人"
+  },
+  "PM_VALKYRIE": {
+    "aliases": [],
+    "name": "女武神"
+  },
+  "PM_VAMPIRE": {
+    "aliases": [],
+    "name": "吸血鬼"
+  },
+  "PM_VAMPIRE_BAT": {
+    "aliases": [],
+    "name": "吸血蝙蝠"
+  },
+  "PM_VAMPIRE_LEADER": {
+    "aliases": [
+      "吸血鬼领主",
+      "吸血鬼女领主"
+    ],
+    "name": "吸血鬼领袖"
+  },
+  "PM_VIOLET_FUNGUS": {
+    "aliases": [],
+    "name": "紫真菌"
+  },
+  "PM_VLAD_THE_IMPALER": {
+    "aliases": [],
+    "name": "穿刺者弗拉德"
+  },
+  "PM_VROCK": {
+    "aliases": [],
+    "name": "弗洛魔"
+  },
+  "PM_WARG": {
+    "aliases": [],
+    "name": "座狼"
+  },
+  "PM_WARHORSE": {
+    "aliases": [],
+    "name": "战马"
+  },
+  "PM_WARRIOR": {
+    "aliases": [],
+    "name": "战士"
+  },
+  "PM_WATCHMAN": {
+    "aliases": [],
+    "name": "警卫员"
+  },
+  "PM_WATCH_CAPTAIN": {
+    "aliases": [],
+    "name": "警卫员队长"
+  },
+  "PM_WATER_DEMON": {
+    "aliases": [],
+    "name": "水妖"
+  },
+  "PM_WATER_ELEMENTAL": {
+    "aliases": [],
+    "name": "水元素"
+  },
+  "PM_WATER_MOCCASIN": {
+    "aliases": [],
+    "name": "水蝮蛇"
+  },
+  "PM_WATER_NYMPH": {
+    "aliases": [],
+    "name": "水仙女"
+  },
+  "PM_WATER_TROLL": {
+    "aliases": [],
+    "name": "水巨魔"
+  },
+  "PM_WEREJACKAL": {
+    "aliases": [],
+    "name": "豺狼人"
+  },
+  "PM_WERERAT": {
+    "aliases": [],
+    "name": "鼠人"
+  },
+  "PM_WEREWOLF": {
+    "aliases": [],
+    "name": "狼人"
+  },
+  "PM_WHITE_DRAGON": {
+    "aliases": [],
+    "name": "白龙"
+  },
+  "PM_WHITE_UNICORN": {
+    "aliases": [],
+    "name": "白色独角兽"
+  },
+  "PM_WINGED_GARGOYLE": {
+    "aliases": [],
+    "name": "飞翼石像鬼"
+  },
+  "PM_WINTER_WOLF": {
+    "aliases": [],
+    "name": "冬狼"
+  },
+  "PM_WINTER_WOLF_CUB": {
+    "aliases": [],
+    "name": "冬狼崽"
+  },
+  "PM_WIZARD": {
+    "aliases": [],
+    "name": "巫师"
+  },
+  "PM_WIZARD_OF_YENDOR": {
+    "aliases": [],
+    "name": "岩德巫师"
+  },
+  "PM_WOLF": {
+    "aliases": [],
+    "name": "狼"
+  },
+  "PM_WOODCHUCK": {
+    "aliases": [],
+    "name": "土拨鼠"
+  },
+  "PM_WOODLAND_ELF": {
+    "aliases": [],
+    "name": "林地精灵"
+  },
+  "PM_WOOD_GOLEM": {
+    "aliases": [],
+    "name": "木魔像"
+  },
+  "PM_WOOD_NYMPH": {
+    "aliases": [],
+    "name": "木仙女"
+  },
+  "PM_WRAITH": {
+    "aliases": [],
+    "name": "幽灵"
+  },
+  "PM_WUMPUS": {
+    "aliases": [],
+    "name": "狮头象"
+  },
+  "PM_XAN": {
+    "aliases": [],
+    "name": "玄蚊"
+  },
+  "PM_XORN": {
+    "aliases": [],
+    "name": "索尔石怪"
+  },
+  "PM_YEENOGHU": {
+    "aliases": [],
+    "name": "耶诺古"
+  },
+  "PM_YELLOW_DRAGON": {
+    "aliases": [],
+    "name": "黄龙"
+  },
+  "PM_YELLOW_LIGHT": {
+    "aliases": [],
+    "name": "黄光"
+  },
+  "PM_YELLOW_MOLD": {
+    "aliases": [],
+    "name": "黄霉菌"
+  },
+  "PM_YETI": {
+    "aliases": [],
+    "name": "雪人"
+  },
+  "PM_ZRUTY": {
+    "aliases": [],
+    "name": "山区巨人"
+  }
+}

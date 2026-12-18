@@ -1,14 +1,14 @@
 [
   {
-    "name": "tripe ration",
-    "appearance": null,
+    "id": "TRIPE_RATION",
     "class": "food",
     "symbol": "%",
     "probability": 140,
     "weight": 10,
     "price": 15,
     "material": "flesh",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "merge"
@@ -17,15 +17,15 @@
     "nutrition": 200
   },
   {
-    "name": "egg",
-    "appearance": null,
+    "id": "EGG",
     "class": "food",
     "symbol": "%",
     "probability": 85,
     "weight": 1,
     "price": 9,
     "material": "flesh",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "nameKnown",
       "merge",
@@ -35,15 +35,15 @@
     "nutrition": 80
   },
   {
-    "name": "meatball",
-    "appearance": null,
+    "id": "MEATBALL",
     "class": "food",
     "symbol": "%",
     "probability": 0,
     "weight": 1,
     "price": 5,
     "material": "flesh",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "merge"
@@ -52,15 +52,15 @@
     "nutrition": 5
   },
   {
-    "name": "meat stick",
-    "appearance": null,
+    "id": "MEAT_STICK",
     "class": "food",
     "symbol": "%",
     "probability": 0,
     "weight": 1,
     "price": 5,
     "material": "flesh",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "merge"
@@ -69,15 +69,15 @@
     "nutrition": 5
   },
   {
-    "name": "enormous meatball",
-    "appearance": null,
+    "id": "ENORMOUS_MEATBALL",
     "class": "food",
     "symbol": "%",
     "probability": 0,
     "weight": 400,
     "price": 105,
     "material": "flesh",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "merge"
@@ -86,15 +86,15 @@
     "nutrition": 2000
   },
   {
-    "name": "meat ring",
-    "appearance": null,
+    "id": "MEAT_RING",
     "class": "food",
     "symbol": "%",
     "probability": 0,
     "weight": 5,
     "price": 1,
     "material": "flesh",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown"
     ],
@@ -102,15 +102,15 @@
     "nutrition": 5
   },
   {
-    "name": "kelp frond",
-    "appearance": null,
+    "id": "KELP_FROND",
     "class": "food",
     "symbol": "%",
     "probability": 0,
     "weight": 1,
     "price": 6,
     "material": "vegetable",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "nameKnown",
       "merge"
@@ -119,15 +119,15 @@
     "nutrition": 30
   },
   {
-    "name": "eucalyptus leaf",
-    "appearance": null,
+    "id": "EUCALYPTUS_LEAF",
     "class": "food",
     "symbol": "%",
     "probability": 3,
     "weight": 1,
     "price": 5,
     "material": "vegetable",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "nameKnown",
       "merge"
@@ -136,15 +136,15 @@
     "nutrition": 1
   },
   {
-    "name": "apple",
-    "appearance": null,
+    "id": "APPLE",
     "class": "food",
     "symbol": "%",
     "probability": 15,
     "weight": 2,
     "price": 7,
     "material": "vegetable",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "nameKnown",
       "merge"
@@ -153,15 +153,15 @@
     "nutrition": 50
   },
   {
-    "name": "orange",
-    "appearance": null,
+    "id": "ORANGE",
     "class": "food",
     "symbol": "%",
     "probability": 10,
     "weight": 2,
     "price": 9,
     "material": "vegetable",
-    "color": "CLR_ORANGE",
+    "color": "orange",
+    "colorCode": 9,
     "flags": [
       "nameKnown",
       "merge"
@@ -170,15 +170,15 @@
     "nutrition": 80
   },
   {
-    "name": "pear",
-    "appearance": null,
+    "id": "PEAR",
     "class": "food",
     "symbol": "%",
     "probability": 10,
     "weight": 2,
     "price": 7,
     "material": "vegetable",
-    "color": "CLR_BRIGHT_GREEN",
+    "color": "bright green",
+    "colorCode": 10,
     "flags": [
       "nameKnown",
       "merge"
@@ -187,15 +187,15 @@
     "nutrition": 50
   },
   {
-    "name": "melon",
-    "appearance": null,
+    "id": "MELON",
     "class": "food",
     "symbol": "%",
     "probability": 10,
     "weight": 5,
     "price": 10,
     "material": "vegetable",
-    "color": "CLR_BRIGHT_GREEN",
+    "color": "bright green",
+    "colorCode": 10,
     "flags": [
       "nameKnown",
       "merge"
@@ -204,15 +204,15 @@
     "nutrition": 100
   },
   {
-    "name": "banana",
-    "appearance": null,
+    "id": "BANANA",
     "class": "food",
     "symbol": "%",
     "probability": 10,
     "weight": 2,
     "price": 9,
     "material": "vegetable",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "nameKnown",
       "merge"
@@ -221,15 +221,15 @@
     "nutrition": 80
   },
   {
-    "name": "carrot",
-    "appearance": null,
+    "id": "CARROT",
     "class": "food",
     "symbol": "%",
     "probability": 15,
     "weight": 2,
     "price": 7,
     "material": "vegetable",
-    "color": "CLR_ORANGE",
+    "color": "orange",
+    "colorCode": 9,
     "flags": [
       "nameKnown",
       "merge"
@@ -238,15 +238,15 @@
     "nutrition": 50
   },
   {
-    "name": "sprig of wolfsbane",
-    "appearance": null,
+    "id": "SPRIG_OF_WOLFSBANE",
     "class": "food",
     "symbol": "%",
     "probability": 7,
     "weight": 1,
     "price": 7,
     "material": "vegetable",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "nameKnown",
       "merge"
@@ -255,15 +255,15 @@
     "nutrition": 40
   },
   {
-    "name": "clove of garlic",
-    "appearance": null,
+    "id": "CLOVE_OF_GARLIC",
     "class": "food",
     "symbol": "%",
     "probability": 7,
     "weight": 1,
     "price": 7,
     "material": "vegetable",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "nameKnown",
       "merge"
@@ -272,15 +272,15 @@
     "nutrition": 40
   },
   {
-    "name": "slime mold",
-    "appearance": null,
+    "id": "SLIME_MOLD",
     "class": "food",
     "symbol": "%",
     "probability": 75,
     "weight": 5,
     "price": 17,
     "material": "vegetable",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "merge"
@@ -289,15 +289,15 @@
     "nutrition": 250
   },
   {
-    "name": "lump of royal jelly",
-    "appearance": null,
+    "id": "LUMP_OF_ROYAL_JELLY",
     "class": "food",
     "symbol": "%",
     "probability": 0,
     "weight": 2,
     "price": 15,
     "material": "vegetable",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "nameKnown",
       "merge"
@@ -306,15 +306,15 @@
     "nutrition": 200
   },
   {
-    "name": "cream pie",
-    "appearance": null,
+    "id": "CREAM_PIE",
     "class": "food",
     "symbol": "%",
     "probability": 25,
     "weight": 10,
     "price": 10,
     "material": "vegetable",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "nameKnown",
       "merge"
@@ -323,15 +323,15 @@
     "nutrition": 100
   },
   {
-    "name": "candy bar",
-    "appearance": null,
+    "id": "CANDY_BAR",
     "class": "food",
     "symbol": "%",
     "probability": 13,
     "weight": 2,
     "price": 10,
     "material": "vegetable",
-    "color": "CLR_BRIGHT_BLUE",
+    "color": "bright blue",
+    "colorCode": 12,
     "flags": [
       "nameKnown",
       "merge"
@@ -340,15 +340,15 @@
     "nutrition": 100
   },
   {
-    "name": "fortune cookie",
-    "appearance": null,
+    "id": "FORTUNE_COOKIE",
     "class": "food",
     "symbol": "%",
     "probability": 55,
     "weight": 1,
     "price": 7,
     "material": "vegetable",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "nameKnown",
       "merge"
@@ -357,15 +357,15 @@
     "nutrition": 40
   },
   {
-    "name": "pancake",
-    "appearance": null,
+    "id": "PANCAKE",
     "class": "food",
     "symbol": "%",
     "probability": 25,
     "weight": 2,
     "price": 15,
     "material": "vegetable",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "nameKnown",
       "merge"
@@ -374,15 +374,15 @@
     "nutrition": 200
   },
   {
-    "name": "lembas wafer",
-    "appearance": null,
+    "id": "LEMBAS_WAFER",
     "class": "food",
     "symbol": "%",
     "probability": 20,
     "weight": 5,
     "price": 45,
     "material": "vegetable",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "nameKnown",
       "merge"
@@ -391,15 +391,15 @@
     "nutrition": 800
   },
   {
-    "name": "cram ration",
-    "appearance": null,
+    "id": "CRAM_RATION",
     "class": "food",
     "symbol": "%",
     "probability": 20,
     "weight": 15,
     "price": 35,
     "material": "vegetable",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "merge"
@@ -408,15 +408,15 @@
     "nutrition": 600
   },
   {
-    "name": "food ration",
-    "appearance": null,
+    "id": "FOOD_RATION",
     "class": "food",
     "symbol": "%",
     "probability": 380,
     "weight": 20,
     "price": 45,
     "material": "vegetable",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "merge"
@@ -425,15 +425,15 @@
     "nutrition": 800
   },
   {
-    "name": "K-ration",
-    "appearance": null,
+    "id": "K_RATION",
     "class": "food",
     "symbol": "%",
     "probability": 0,
     "weight": 10,
     "price": 25,
     "material": "vegetable",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "merge"
@@ -442,15 +442,15 @@
     "nutrition": 400
   },
   {
-    "name": "C-ration",
-    "appearance": null,
+    "id": "C_RATION",
     "class": "food",
     "symbol": "%",
     "probability": 0,
     "weight": 10,
     "price": 20,
     "material": "vegetable",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "nameKnown",
       "merge"
@@ -459,15 +459,15 @@
     "nutrition": 300
   },
   {
-    "name": "tin",
-    "appearance": null,
+    "id": "TIN",
     "class": "food",
     "symbol": "%",
     "probability": 75,
     "weight": 10,
     "price": 5,
     "material": "metal",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "nameKnown",
       "merge",

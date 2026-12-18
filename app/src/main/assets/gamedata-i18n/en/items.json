@@ -1,0 +1,1714 @@
+{
+  "AGATE": {
+    "appearance": "orange gem",
+    "name": "agate"
+  },
+  "AKLYS": {
+    "appearance": "thonged club",
+    "name": "aklys"
+  },
+  "ALCHEMY_SMOCK": {
+    "appearance": "apron",
+    "name": "alchemy smock"
+  },
+  "AMBER": {
+    "appearance": "yellowish brown gem",
+    "name": "amber"
+  },
+  "AMETHYST": {
+    "appearance": "violet gem",
+    "name": "amethyst"
+  },
+  "AMULET_OF_CHANGE": {
+    "appearance": null,
+    "name": "amulet of change"
+  },
+  "AMULET_OF_ESP": {
+    "appearance": null,
+    "name": "amulet of ESP"
+  },
+  "AMULET_OF_FLYING": {
+    "appearance": null,
+    "name": "amulet of flying"
+  },
+  "AMULET_OF_GUARDING": {
+    "appearance": null,
+    "name": "amulet of guarding"
+  },
+  "AMULET_OF_LIFE_SAVING": {
+    "appearance": null,
+    "name": "amulet of life saving"
+  },
+  "AMULET_OF_MAGICAL_BREATHING": {
+    "appearance": null,
+    "name": "amulet of magical breathing"
+  },
+  "AMULET_OF_REFLECTION": {
+    "appearance": null,
+    "name": "amulet of reflection"
+  },
+  "AMULET_OF_RESTFUL_SLEEP": {
+    "appearance": null,
+    "name": "amulet of restful sleep"
+  },
+  "AMULET_OF_STRANGULATION": {
+    "appearance": null,
+    "name": "amulet of strangulation"
+  },
+  "AMULET_OF_UNCHANGING": {
+    "appearance": null,
+    "name": "amulet of unchanging"
+  },
+  "AMULET_OF_YENDOR": {
+    "appearance": "Amulet of Yendor",
+    "name": "Amulet of Yendor"
+  },
+  "AMULET_VERSUS_POISON": {
+    "appearance": null,
+    "name": "amulet versus poison"
+  },
+  "APPLE": {
+    "appearance": null,
+    "name": "apple"
+  },
+  "AQUAMARINE": {
+    "appearance": "green gem",
+    "name": "aquamarine"
+  },
+  "ARROW": {
+    "appearance": null,
+    "name": "arrow"
+  },
+  "ATHAME": {
+    "appearance": null,
+    "name": "athame"
+  },
+  "AXE": {
+    "appearance": null,
+    "name": "axe"
+  },
+  "BAG_OF_HOLDING": {
+    "appearance": "bag",
+    "name": "bag of holding"
+  },
+  "BAG_OF_TRICKS": {
+    "appearance": "bag",
+    "name": "bag of tricks"
+  },
+  "BANANA": {
+    "appearance": null,
+    "name": "banana"
+  },
+  "BANDED_MAIL": {
+    "appearance": null,
+    "name": "banded mail"
+  },
+  "BARDICHE": {
+    "appearance": "long poleaxe",
+    "name": "bardiche"
+  },
+  "BATTLE_AXE": {
+    "appearance": "double-headed axe",
+    "name": "battle-axe"
+  },
+  "BEARTRAP": {
+    "appearance": null,
+    "name": "beartrap"
+  },
+  "BEC_DE_CORBIN": {
+    "appearance": "beaked polearm",
+    "name": "bec de corbin"
+  },
+  "BELL": {
+    "appearance": null,
+    "name": "bell"
+  },
+  "BELL_OF_OPENING": {
+    "appearance": "silver bell",
+    "name": "Bell of Opening"
+  },
+  "BILL_GUISARME": {
+    "appearance": "hooked polearm",
+    "name": "bill-guisarme"
+  },
+  "BLACK_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "black dragon scales"
+  },
+  "BLACK_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "black dragon scale mail"
+  },
+  "BLACK_OPAL": {
+    "appearance": "black gem",
+    "name": "black opal"
+  },
+  "BLINDFOLD": {
+    "appearance": null,
+    "name": "blindfold"
+  },
+  "BLUE_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "blue dragon scales"
+  },
+  "BLUE_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "blue dragon scale mail"
+  },
+  "BOOMERANG": {
+    "appearance": null,
+    "name": "boomerang"
+  },
+  "BOW": {
+    "appearance": null,
+    "name": "bow"
+  },
+  "BRASS_LANTERN": {
+    "appearance": null,
+    "name": "brass lantern"
+  },
+  "BROADSWORD": {
+    "appearance": null,
+    "name": "broadsword"
+  },
+  "BRONZE_PLATE_MAIL": {
+    "appearance": null,
+    "name": "bronze plate mail"
+  },
+  "BUGLE": {
+    "appearance": null,
+    "name": "bugle"
+  },
+  "BULLWHIP": {
+    "appearance": null,
+    "name": "bullwhip"
+  },
+  "CANDELABRUM_OF_INVOCATION": {
+    "appearance": "candelabrum",
+    "name": "Candelabrum of Invocation"
+  },
+  "CANDY_BAR": {
+    "appearance": null,
+    "name": "candy bar"
+  },
+  "CAN_OF_GREASE": {
+    "appearance": null,
+    "name": "can of grease"
+  },
+  "CARROT": {
+    "appearance": null,
+    "name": "carrot"
+  },
+  "CHAIN_MAIL": {
+    "appearance": null,
+    "name": "chain mail"
+  },
+  "CHEST": {
+    "appearance": null,
+    "name": "chest"
+  },
+  "CHRYSOBERYL": {
+    "appearance": "yellow gem",
+    "name": "chrysoberyl"
+  },
+  "CITRINE": {
+    "appearance": "yellow gem",
+    "name": "citrine"
+  },
+  "CLOAK_OF_DISPLACEMENT": {
+    "appearance": null,
+    "name": "cloak of displacement"
+  },
+  "CLOAK_OF_INVISIBILITY": {
+    "appearance": null,
+    "name": "cloak of invisibility"
+  },
+  "CLOAK_OF_MAGIC_RESISTANCE": {
+    "appearance": null,
+    "name": "cloak of magic resistance"
+  },
+  "CLOAK_OF_PROTECTION": {
+    "appearance": null,
+    "name": "cloak of protection"
+  },
+  "CLOVE_OF_GARLIC": {
+    "appearance": null,
+    "name": "clove of garlic"
+  },
+  "CLUB": {
+    "appearance": null,
+    "name": "club"
+  },
+  "CORNUTHAUM": {
+    "appearance": "conical hat",
+    "name": "cornuthaum"
+  },
+  "CRAM_RATION": {
+    "appearance": null,
+    "name": "cram ration"
+  },
+  "CREAM_PIE": {
+    "appearance": null,
+    "name": "cream pie"
+  },
+  "CREDIT_CARD": {
+    "appearance": null,
+    "name": "credit card"
+  },
+  "CROSSBOW": {
+    "appearance": null,
+    "name": "crossbow"
+  },
+  "CROSSBOW_BOLT": {
+    "appearance": null,
+    "name": "crossbow bolt"
+  },
+  "CRYSKNIFE": {
+    "appearance": null,
+    "name": "crysknife"
+  },
+  "CRYSTAL_BALL": {
+    "appearance": "glass orb",
+    "name": "crystal ball"
+  },
+  "CRYSTAL_PLATE_MAIL": {
+    "appearance": null,
+    "name": "crystal plate mail"
+  },
+  "C_RATION": {
+    "appearance": null,
+    "name": "C-ration"
+  },
+  "DAGGER": {
+    "appearance": null,
+    "name": "dagger"
+  },
+  "DART": {
+    "appearance": null,
+    "name": "dart"
+  },
+  "DENTED_POT": {
+    "appearance": null,
+    "name": "dented pot"
+  },
+  "DIAMOND": {
+    "appearance": "white gem",
+    "name": "diamond"
+  },
+  "DILITHIUM_CRYSTAL": {
+    "appearance": "white gem",
+    "name": "dilithium crystal"
+  },
+  "DRUM_OF_EARTHQUAKE": {
+    "appearance": "drum",
+    "name": "drum of earthquake"
+  },
+  "DUNCE_CAP": {
+    "appearance": "conical hat",
+    "name": "dunce cap"
+  },
+  "DWARVISH_CLOAK": {
+    "appearance": "hooded cloak",
+    "name": "dwarvish cloak"
+  },
+  "DWARVISH_IRON_HELM": {
+    "appearance": "hard hat",
+    "name": "dwarvish iron helm"
+  },
+  "DWARVISH_MATTOCK": {
+    "appearance": "broad pick",
+    "name": "dwarvish mattock"
+  },
+  "DWARVISH_MITHRIL_COAT": {
+    "appearance": null,
+    "name": "dwarvish mithril-coat"
+  },
+  "DWARVISH_ROUNDSHIELD": {
+    "appearance": "large round shield",
+    "name": "dwarvish roundshield"
+  },
+  "DWARVISH_SHORT_SWORD": {
+    "appearance": "broad short sword",
+    "name": "dwarvish short sword"
+  },
+  "DWARVISH_SPEAR": {
+    "appearance": "stout spear",
+    "name": "dwarvish spear"
+  },
+  "EGG": {
+    "appearance": null,
+    "name": "egg"
+  },
+  "ELVEN_ARROW": {
+    "appearance": "runed arrow",
+    "name": "elven arrow"
+  },
+  "ELVEN_BOOTS": {
+    "appearance": null,
+    "name": "elven boots"
+  },
+  "ELVEN_BOW": {
+    "appearance": "runed bow",
+    "name": "elven bow"
+  },
+  "ELVEN_BROADSWORD": {
+    "appearance": "runed broadsword",
+    "name": "elven broadsword"
+  },
+  "ELVEN_CLOAK": {
+    "appearance": "faded pall",
+    "name": "elven cloak"
+  },
+  "ELVEN_DAGGER": {
+    "appearance": "runed dagger",
+    "name": "elven dagger"
+  },
+  "ELVEN_LEATHER_HELM": {
+    "appearance": "leather hat",
+    "name": "elven leather helm"
+  },
+  "ELVEN_MITHRIL_COAT": {
+    "appearance": null,
+    "name": "elven mithril-coat"
+  },
+  "ELVEN_SHIELD": {
+    "appearance": "blue and green shield",
+    "name": "elven shield"
+  },
+  "ELVEN_SHORT_SWORD": {
+    "appearance": "runed short sword",
+    "name": "elven short sword"
+  },
+  "ELVEN_SPEAR": {
+    "appearance": "runed spear",
+    "name": "elven spear"
+  },
+  "EMERALD": {
+    "appearance": "green gem",
+    "name": "emerald"
+  },
+  "ENORMOUS_MEATBALL": {
+    "appearance": null,
+    "name": "enormous meatball"
+  },
+  "EUCALYPTUS_LEAF": {
+    "appearance": null,
+    "name": "eucalyptus leaf"
+  },
+  "EXPENSIVE_CAMERA": {
+    "appearance": null,
+    "name": "expensive camera"
+  },
+  "FAKE_AMULET_OF_YENDOR": {
+    "appearance": "Amulet of Yendor",
+    "name": "cheap plastic imitation of the Amulet of Yendor"
+  },
+  "FAUCHARD": {
+    "appearance": "pole sickle",
+    "name": "fauchard"
+  },
+  "FEDORA": {
+    "appearance": null,
+    "name": "fedora"
+  },
+  "FIGURINE": {
+    "appearance": null,
+    "name": "figurine"
+  },
+  "FIRE_HORN": {
+    "appearance": "horn",
+    "name": "fire horn"
+  },
+  "FLAIL": {
+    "appearance": null,
+    "name": "flail"
+  },
+  "FLINT": {
+    "appearance": "gray stone",
+    "name": "flint"
+  },
+  "FLUORITE": {
+    "appearance": "violet gem",
+    "name": "fluorite"
+  },
+  "FOOD_RATION": {
+    "appearance": null,
+    "name": "food ration"
+  },
+  "FORTUNE_COOKIE": {
+    "appearance": null,
+    "name": "fortune cookie"
+  },
+  "FROST_HORN": {
+    "appearance": "horn",
+    "name": "frost horn"
+  },
+  "FUMBLE_BOOTS": {
+    "appearance": null,
+    "name": "fumble boots"
+  },
+  "GARNET": {
+    "appearance": "red gem",
+    "name": "garnet"
+  },
+  "GAUNTLETS_OF_DEXTERITY": {
+    "appearance": null,
+    "name": "gauntlets of dexterity"
+  },
+  "GAUNTLETS_OF_FUMBLING": {
+    "appearance": null,
+    "name": "gauntlets of fumbling"
+  },
+  "GAUNTLETS_OF_POWER": {
+    "appearance": null,
+    "name": "gauntlets of power"
+  },
+  "GLAIVE": {
+    "appearance": "single-edged polearm",
+    "name": "glaive"
+  },
+  "GOLD_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "gold dragon scales"
+  },
+  "GOLD_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "gold dragon scale mail"
+  },
+  "GRAPPLING_HOOK": {
+    "appearance": null,
+    "name": "grappling hook"
+  },
+  "GRAY_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "gray dragon scales"
+  },
+  "GRAY_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "gray dragon scale mail"
+  },
+  "GREEN_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "green dragon scales"
+  },
+  "GREEN_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "green dragon scale mail"
+  },
+  "GUISARME": {
+    "appearance": "pruning hook",
+    "name": "guisarme"
+  },
+  "HALBERD": {
+    "appearance": "angled poleaxe",
+    "name": "halberd"
+  },
+  "HAWAIIAN_SHIRT": {
+    "appearance": null,
+    "name": "Hawaiian shirt"
+  },
+  "HELMET": {
+    "appearance": null,
+    "name": "helmet"
+  },
+  "HELM_OF_BRILLIANCE": {
+    "appearance": "crystal helmet",
+    "name": "helm of brilliance"
+  },
+  "HELM_OF_CAUTION": {
+    "appearance": null,
+    "name": "helm of caution"
+  },
+  "HELM_OF_OPPOSITE_ALIGNMENT": {
+    "appearance": null,
+    "name": "helm of opposite alignment"
+  },
+  "HELM_OF_TELEPATHY": {
+    "appearance": null,
+    "name": "helm of telepathy"
+  },
+  "HIGH_BOOTS": {
+    "appearance": "jackboots",
+    "name": "high boots"
+  },
+  "HORN_OF_PLENTY": {
+    "appearance": "horn",
+    "name": "horn of plenty"
+  },
+  "ICE_BOX": {
+    "appearance": null,
+    "name": "ice box"
+  },
+  "IRON_SHOES": {
+    "appearance": "hard shoes",
+    "name": "iron shoes"
+  },
+  "JACINTH": {
+    "appearance": "orange gem",
+    "name": "jacinth"
+  },
+  "JADE": {
+    "appearance": "green gem",
+    "name": "jade"
+  },
+  "JASPER": {
+    "appearance": "red gem",
+    "name": "jasper"
+  },
+  "JAVELIN": {
+    "appearance": "throwing spear",
+    "name": "javelin"
+  },
+  "JET": {
+    "appearance": "black gem",
+    "name": "jet"
+  },
+  "JUMPING_BOOTS": {
+    "appearance": null,
+    "name": "jumping boots"
+  },
+  "KATANA": {
+    "appearance": "samurai sword",
+    "name": "katana"
+  },
+  "KELP_FROND": {
+    "appearance": null,
+    "name": "kelp frond"
+  },
+  "KICKING_BOOTS": {
+    "appearance": null,
+    "name": "kicking boots"
+  },
+  "KNIFE": {
+    "appearance": null,
+    "name": "knife"
+  },
+  "K_RATION": {
+    "appearance": null,
+    "name": "K-ration"
+  },
+  "LANCE": {
+    "appearance": null,
+    "name": "lance"
+  },
+  "LAND_MINE": {
+    "appearance": null,
+    "name": "land mine"
+  },
+  "LARGE_BOX": {
+    "appearance": null,
+    "name": "large box"
+  },
+  "LARGE_SHIELD": {
+    "appearance": null,
+    "name": "large shield"
+  },
+  "LEASH": {
+    "appearance": null,
+    "name": "leash"
+  },
+  "LEATHER_ARMOR": {
+    "appearance": null,
+    "name": "leather armor"
+  },
+  "LEATHER_CLOAK": {
+    "appearance": null,
+    "name": "leather cloak"
+  },
+  "LEATHER_DRUM": {
+    "appearance": "drum",
+    "name": "leather drum"
+  },
+  "LEATHER_GLOVES": {
+    "appearance": null,
+    "name": "leather gloves"
+  },
+  "LEATHER_JACKET": {
+    "appearance": null,
+    "name": "leather jacket"
+  },
+  "LEMBAS_WAFER": {
+    "appearance": null,
+    "name": "lembas wafer"
+  },
+  "LENSES": {
+    "appearance": null,
+    "name": "lenses"
+  },
+  "LEVITATION_BOOTS": {
+    "appearance": null,
+    "name": "levitation boots"
+  },
+  "LOADSTONE": {
+    "appearance": "gray stone",
+    "name": "loadstone"
+  },
+  "LOCK_PICK": {
+    "appearance": null,
+    "name": "lock pick"
+  },
+  "LONG_SWORD": {
+    "appearance": null,
+    "name": "long sword"
+  },
+  "LOW_BOOTS": {
+    "appearance": "walking shoes",
+    "name": "low boots"
+  },
+  "LUCERN_HAMMER": {
+    "appearance": "pronged polearm",
+    "name": "lucern hammer"
+  },
+  "LUCKSTONE": {
+    "appearance": "gray stone",
+    "name": "luckstone"
+  },
+  "LUMP_OF_ROYAL_JELLY": {
+    "appearance": null,
+    "name": "lump of royal jelly"
+  },
+  "MACE": {
+    "appearance": null,
+    "name": "mace"
+  },
+  "MAGIC_FLUTE": {
+    "appearance": "flute",
+    "name": "magic flute"
+  },
+  "MAGIC_HARP": {
+    "appearance": "harp",
+    "name": "magic harp"
+  },
+  "MAGIC_LAMP": {
+    "appearance": "lamp",
+    "name": "magic lamp"
+  },
+  "MAGIC_MARKER": {
+    "appearance": null,
+    "name": "magic marker"
+  },
+  "MAGIC_WHISTLE": {
+    "appearance": "whistle",
+    "name": "magic whistle"
+  },
+  "MEATBALL": {
+    "appearance": null,
+    "name": "meatball"
+  },
+  "MEAT_RING": {
+    "appearance": null,
+    "name": "meat ring"
+  },
+  "MEAT_STICK": {
+    "appearance": null,
+    "name": "meat stick"
+  },
+  "MELON": {
+    "appearance": null,
+    "name": "melon"
+  },
+  "MIRROR": {
+    "appearance": "looking glass",
+    "name": "mirror"
+  },
+  "MORNING_STAR": {
+    "appearance": null,
+    "name": "morning star"
+  },
+  "MUMMY_WRAPPING": {
+    "appearance": null,
+    "name": "mummy wrapping"
+  },
+  "OBSIDIAN": {
+    "appearance": "black gem",
+    "name": "obsidian"
+  },
+  "OILSKIN_CLOAK": {
+    "appearance": "slippery cloak",
+    "name": "oilskin cloak"
+  },
+  "OILSKIN_SACK": {
+    "appearance": "bag",
+    "name": "oilskin sack"
+  },
+  "OIL_LAMP": {
+    "appearance": "lamp",
+    "name": "oil lamp"
+  },
+  "OPAL": {
+    "appearance": "white gem",
+    "name": "opal"
+  },
+  "ORANGE": {
+    "appearance": null,
+    "name": "orange"
+  },
+  "ORANGE_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "orange dragon scales"
+  },
+  "ORANGE_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "orange dragon scale mail"
+  },
+  "ORCISH_ARROW": {
+    "appearance": "crude arrow",
+    "name": "orcish arrow"
+  },
+  "ORCISH_BOW": {
+    "appearance": "crude bow",
+    "name": "orcish bow"
+  },
+  "ORCISH_CHAIN_MAIL": {
+    "appearance": "crude chain mail",
+    "name": "orcish chain mail"
+  },
+  "ORCISH_CLOAK": {
+    "appearance": "coarse mantelet",
+    "name": "orcish cloak"
+  },
+  "ORCISH_DAGGER": {
+    "appearance": "crude dagger",
+    "name": "orcish dagger"
+  },
+  "ORCISH_HELM": {
+    "appearance": "iron skull cap",
+    "name": "orcish helm"
+  },
+  "ORCISH_RING_MAIL": {
+    "appearance": "crude ring mail",
+    "name": "orcish ring mail"
+  },
+  "ORCISH_SHIELD": {
+    "appearance": "red-eyed shield",
+    "name": "orcish shield"
+  },
+  "ORCISH_SHORT_SWORD": {
+    "appearance": "crude short sword",
+    "name": "orcish short sword"
+  },
+  "ORCISH_SPEAR": {
+    "appearance": "crude spear",
+    "name": "orcish spear"
+  },
+  "PANCAKE": {
+    "appearance": null,
+    "name": "pancake"
+  },
+  "PARTISAN": {
+    "appearance": "vulgar polearm",
+    "name": "partisan"
+  },
+  "PEAR": {
+    "appearance": null,
+    "name": "pear"
+  },
+  "PICK_AXE": {
+    "appearance": null,
+    "name": "pick-axe"
+  },
+  "PLATE_MAIL": {
+    "appearance": null,
+    "name": "plate mail"
+  },
+  "POT_ACID": {
+    "appearance": null,
+    "name": "acid"
+  },
+  "POT_BLINDNESS": {
+    "appearance": null,
+    "name": "blindness"
+  },
+  "POT_BOOZE": {
+    "appearance": null,
+    "name": "booze"
+  },
+  "POT_CONFUSION": {
+    "appearance": null,
+    "name": "confusion"
+  },
+  "POT_ENLIGHTENMENT": {
+    "appearance": null,
+    "name": "enlightenment"
+  },
+  "POT_EXTRA_HEALING": {
+    "appearance": null,
+    "name": "extra healing"
+  },
+  "POT_FRUIT_JUICE": {
+    "appearance": null,
+    "name": "fruit juice"
+  },
+  "POT_FULL_HEALING": {
+    "appearance": null,
+    "name": "full healing"
+  },
+  "POT_GAIN_ABILITY": {
+    "appearance": null,
+    "name": "gain ability"
+  },
+  "POT_GAIN_ENERGY": {
+    "appearance": null,
+    "name": "gain energy"
+  },
+  "POT_GAIN_LEVEL": {
+    "appearance": null,
+    "name": "gain level"
+  },
+  "POT_HALLUCINATION": {
+    "appearance": null,
+    "name": "hallucination"
+  },
+  "POT_HEALING": {
+    "appearance": null,
+    "name": "healing"
+  },
+  "POT_INVISIBILITY": {
+    "appearance": null,
+    "name": "invisibility"
+  },
+  "POT_LEVITATION": {
+    "appearance": null,
+    "name": "levitation"
+  },
+  "POT_MONSTER_DETECTION": {
+    "appearance": null,
+    "name": "monster detection"
+  },
+  "POT_OBJECT_DETECTION": {
+    "appearance": null,
+    "name": "object detection"
+  },
+  "POT_OIL": {
+    "appearance": null,
+    "name": "oil"
+  },
+  "POT_PARALYSIS": {
+    "appearance": null,
+    "name": "paralysis"
+  },
+  "POT_POLYMORPH": {
+    "appearance": null,
+    "name": "polymorph"
+  },
+  "POT_RESTORE_ABILITY": {
+    "appearance": null,
+    "name": "restore ability"
+  },
+  "POT_SEE_INVISIBLE": {
+    "appearance": null,
+    "name": "see invisible"
+  },
+  "POT_SICKNESS": {
+    "appearance": null,
+    "name": "sickness"
+  },
+  "POT_SLEEPING": {
+    "appearance": null,
+    "name": "sleeping"
+  },
+  "POT_SPEED": {
+    "appearance": null,
+    "name": "speed"
+  },
+  "POT_WATER": {
+    "appearance": "clear",
+    "name": "water"
+  },
+  "QUARTERSTAFF": {
+    "appearance": "staff",
+    "name": "quarterstaff"
+  },
+  "RANSEUR": {
+    "appearance": "hilted polearm",
+    "name": "ranseur"
+  },
+  "RED_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "red dragon scales"
+  },
+  "RED_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "red dragon scale mail"
+  },
+  "RING_MAIL": {
+    "appearance": null,
+    "name": "ring mail"
+  },
+  "RIN_ADORNMENT": {
+    "appearance": null,
+    "name": "adornment"
+  },
+  "RIN_AGGRAVATE_MONSTER": {
+    "appearance": null,
+    "name": "aggravate monster"
+  },
+  "RIN_COLD_RESISTANCE": {
+    "appearance": null,
+    "name": "cold resistance"
+  },
+  "RIN_CONFLICT": {
+    "appearance": null,
+    "name": "conflict"
+  },
+  "RIN_FIRE_RESISTANCE": {
+    "appearance": null,
+    "name": "fire resistance"
+  },
+  "RIN_FREE_ACTION": {
+    "appearance": null,
+    "name": "free action"
+  },
+  "RIN_GAIN_CONSTITUTION": {
+    "appearance": null,
+    "name": "gain constitution"
+  },
+  "RIN_GAIN_STRENGTH": {
+    "appearance": null,
+    "name": "gain strength"
+  },
+  "RIN_HUNGER": {
+    "appearance": null,
+    "name": "hunger"
+  },
+  "RIN_INCREASE_ACCURACY": {
+    "appearance": null,
+    "name": "increase accuracy"
+  },
+  "RIN_INCREASE_DAMAGE": {
+    "appearance": null,
+    "name": "increase damage"
+  },
+  "RIN_INVISIBILITY": {
+    "appearance": null,
+    "name": "invisibility"
+  },
+  "RIN_LEVITATION": {
+    "appearance": null,
+    "name": "levitation"
+  },
+  "RIN_POISON_RESISTANCE": {
+    "appearance": null,
+    "name": "poison resistance"
+  },
+  "RIN_POLYMORPH": {
+    "appearance": null,
+    "name": "polymorph"
+  },
+  "RIN_POLYMORPH_CONTROL": {
+    "appearance": null,
+    "name": "polymorph control"
+  },
+  "RIN_PROTECTION": {
+    "appearance": null,
+    "name": "protection"
+  },
+  "RIN_PROTECTION_FROM_SHAPE_CHAN": {
+    "appearance": null,
+    "name": "protection from shape changers"
+  },
+  "RIN_REGENERATION": {
+    "appearance": null,
+    "name": "regeneration"
+  },
+  "RIN_SEARCHING": {
+    "appearance": null,
+    "name": "searching"
+  },
+  "RIN_SEE_INVISIBLE": {
+    "appearance": null,
+    "name": "see invisible"
+  },
+  "RIN_SHOCK_RESISTANCE": {
+    "appearance": null,
+    "name": "shock resistance"
+  },
+  "RIN_SLOW_DIGESTION": {
+    "appearance": null,
+    "name": "slow digestion"
+  },
+  "RIN_STEALTH": {
+    "appearance": null,
+    "name": "stealth"
+  },
+  "RIN_SUSTAIN_ABILITY": {
+    "appearance": null,
+    "name": "sustain ability"
+  },
+  "RIN_TELEPORTATION": {
+    "appearance": null,
+    "name": "teleportation"
+  },
+  "RIN_TELEPORT_CONTROL": {
+    "appearance": null,
+    "name": "teleport control"
+  },
+  "RIN_WARNING": {
+    "appearance": null,
+    "name": "warning"
+  },
+  "ROBE": {
+    "appearance": null,
+    "name": "robe"
+  },
+  "ROCK": {
+    "appearance": null,
+    "name": "rock"
+  },
+  "RUBBER_HOSE": {
+    "appearance": null,
+    "name": "rubber hose"
+  },
+  "RUBY": {
+    "appearance": "red gem",
+    "name": "ruby"
+  },
+  "RUNESWORD": {
+    "appearance": "runed broadsword",
+    "name": "runesword"
+  },
+  "SACK": {
+    "appearance": "bag",
+    "name": "sack"
+  },
+  "SADDLE": {
+    "appearance": null,
+    "name": "saddle"
+  },
+  "SAPPHIRE": {
+    "appearance": "blue gem",
+    "name": "sapphire"
+  },
+  "SCALE_MAIL": {
+    "appearance": null,
+    "name": "scale mail"
+  },
+  "SCALPEL": {
+    "appearance": null,
+    "name": "scalpel"
+  },
+  "SCIMITAR": {
+    "appearance": "curved sword",
+    "name": "scimitar"
+  },
+  "SCR_AMNESIA": {
+    "appearance": null,
+    "name": "amnesia"
+  },
+  "SCR_BLANK_PAPER": {
+    "appearance": "unlabeled",
+    "name": "blank paper"
+  },
+  "SCR_CHARGING": {
+    "appearance": null,
+    "name": "charging"
+  },
+  "SCR_CONFUSE_MONSTER": {
+    "appearance": null,
+    "name": "confuse monster"
+  },
+  "SCR_CREATE_MONSTER": {
+    "appearance": null,
+    "name": "create monster"
+  },
+  "SCR_DESTROY_ARMOR": {
+    "appearance": null,
+    "name": "destroy armor"
+  },
+  "SCR_EARTH": {
+    "appearance": null,
+    "name": "earth"
+  },
+  "SCR_ENCHANT_ARMOR": {
+    "appearance": null,
+    "name": "enchant armor"
+  },
+  "SCR_ENCHANT_WEAPON": {
+    "appearance": null,
+    "name": "enchant weapon"
+  },
+  "SCR_FIRE": {
+    "appearance": null,
+    "name": "fire"
+  },
+  "SCR_FOOD_DETECTION": {
+    "appearance": null,
+    "name": "food detection"
+  },
+  "SCR_GENOCIDE": {
+    "appearance": null,
+    "name": "genocide"
+  },
+  "SCR_GOLD_DETECTION": {
+    "appearance": null,
+    "name": "gold detection"
+  },
+  "SCR_IDENTIFY": {
+    "appearance": null,
+    "name": "identify"
+  },
+  "SCR_LIGHT": {
+    "appearance": null,
+    "name": "light"
+  },
+  "SCR_MAGIC_MAPPING": {
+    "appearance": null,
+    "name": "magic mapping"
+  },
+  "SCR_MAIL": {
+    "appearance": "stamped",
+    "name": "mail"
+  },
+  "SCR_PUNISHMENT": {
+    "appearance": null,
+    "name": "punishment"
+  },
+  "SCR_REMOVE_CURSE": {
+    "appearance": null,
+    "name": "remove curse"
+  },
+  "SCR_SCARE_MONSTER": {
+    "appearance": null,
+    "name": "scare monster"
+  },
+  "SCR_STINKING_CLOUD": {
+    "appearance": null,
+    "name": "stinking cloud"
+  },
+  "SCR_TAMING": {
+    "appearance": null,
+    "name": "taming"
+  },
+  "SCR_TELEPORTATION": {
+    "appearance": null,
+    "name": "teleportation"
+  },
+  "SHIELD_OF_DRAIN_RESISTANCE": {
+    "appearance": "wooden shield",
+    "name": "shield of drain resistance"
+  },
+  "SHIELD_OF_REFLECTION": {
+    "appearance": "polished silver shield",
+    "name": "shield of reflection"
+  },
+  "SHIELD_OF_SHOCK_RESISTANCE": {
+    "appearance": "wooden shield",
+    "name": "shield of shock resistance"
+  },
+  "SHORT_SWORD": {
+    "appearance": null,
+    "name": "short sword"
+  },
+  "SHURIKEN": {
+    "appearance": "throwing star",
+    "name": "shuriken"
+  },
+  "SILVER_ARROW": {
+    "appearance": null,
+    "name": "silver arrow"
+  },
+  "SILVER_DAGGER": {
+    "appearance": null,
+    "name": "silver dagger"
+  },
+  "SILVER_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "silver dragon scales"
+  },
+  "SILVER_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "silver dragon scale mail"
+  },
+  "SILVER_MACE": {
+    "appearance": null,
+    "name": "silver mace"
+  },
+  "SILVER_SABER": {
+    "appearance": null,
+    "name": "silver saber"
+  },
+  "SILVER_SPEAR": {
+    "appearance": null,
+    "name": "silver spear"
+  },
+  "SKELETON_KEY": {
+    "appearance": "key",
+    "name": "skeleton key"
+  },
+  "SLIME_MOLD": {
+    "appearance": null,
+    "name": "slime mold"
+  },
+  "SLING": {
+    "appearance": null,
+    "name": "sling"
+  },
+  "SMALL_SHIELD": {
+    "appearance": "wooden shield",
+    "name": "small shield"
+  },
+  "SPEAR": {
+    "appearance": null,
+    "name": "spear"
+  },
+  "SPEED_BOOTS": {
+    "appearance": null,
+    "name": "speed boots"
+  },
+  "SPETUM": {
+    "appearance": "forked polearm",
+    "name": "spetum"
+  },
+  "SPE_BLANK_PAPER": {
+    "appearance": "plain",
+    "name": "blank paper"
+  },
+  "SPE_BOOK_OF_THE_DEAD": {
+    "appearance": "papyrus",
+    "name": "Book of the Dead"
+  },
+  "SPE_CANCELLATION": {
+    "appearance": null,
+    "name": "cancellation"
+  },
+  "SPE_CAUSE_FEAR": {
+    "appearance": null,
+    "name": "cause fear"
+  },
+  "SPE_CHAIN_LIGHTNING": {
+    "appearance": null,
+    "name": "chain lightning"
+  },
+  "SPE_CHARM_MONSTER": {
+    "appearance": null,
+    "name": "charm monster"
+  },
+  "SPE_CLAIRVOYANCE": {
+    "appearance": null,
+    "name": "clairvoyance"
+  },
+  "SPE_CONE_OF_COLD": {
+    "appearance": null,
+    "name": "cone of cold"
+  },
+  "SPE_CONFUSE_MONSTER": {
+    "appearance": null,
+    "name": "confuse monster"
+  },
+  "SPE_CREATE_FAMILIAR": {
+    "appearance": null,
+    "name": "create familiar"
+  },
+  "SPE_CREATE_MONSTER": {
+    "appearance": null,
+    "name": "create monster"
+  },
+  "SPE_CURE_BLINDNESS": {
+    "appearance": null,
+    "name": "cure blindness"
+  },
+  "SPE_CURE_SICKNESS": {
+    "appearance": null,
+    "name": "cure sickness"
+  },
+  "SPE_DETECT_FOOD": {
+    "appearance": null,
+    "name": "detect food"
+  },
+  "SPE_DETECT_MONSTERS": {
+    "appearance": null,
+    "name": "detect monsters"
+  },
+  "SPE_DETECT_TREASURE": {
+    "appearance": null,
+    "name": "detect treasure"
+  },
+  "SPE_DETECT_UNSEEN": {
+    "appearance": null,
+    "name": "detect unseen"
+  },
+  "SPE_DIG": {
+    "appearance": null,
+    "name": "dig"
+  },
+  "SPE_DRAIN_LIFE": {
+    "appearance": null,
+    "name": "drain life"
+  },
+  "SPE_EXTRA_HEALING": {
+    "appearance": null,
+    "name": "extra healing"
+  },
+  "SPE_FINGER_OF_DEATH": {
+    "appearance": null,
+    "name": "finger of death"
+  },
+  "SPE_FIREBALL": {
+    "appearance": null,
+    "name": "fireball"
+  },
+  "SPE_FORCE_BOLT": {
+    "appearance": null,
+    "name": "force bolt"
+  },
+  "SPE_HASTE_SELF": {
+    "appearance": null,
+    "name": "haste self"
+  },
+  "SPE_HEALING": {
+    "appearance": null,
+    "name": "healing"
+  },
+  "SPE_IDENTIFY": {
+    "appearance": null,
+    "name": "identify"
+  },
+  "SPE_INVISIBILITY": {
+    "appearance": null,
+    "name": "invisibility"
+  },
+  "SPE_JUMPING": {
+    "appearance": null,
+    "name": "jumping"
+  },
+  "SPE_KNOCK": {
+    "appearance": null,
+    "name": "knock"
+  },
+  "SPE_LEVITATION": {
+    "appearance": null,
+    "name": "levitation"
+  },
+  "SPE_LIGHT": {
+    "appearance": null,
+    "name": "light"
+  },
+  "SPE_MAGIC_MAPPING": {
+    "appearance": null,
+    "name": "magic mapping"
+  },
+  "SPE_MAGIC_MISSILE": {
+    "appearance": null,
+    "name": "magic missile"
+  },
+  "SPE_NOVEL": {
+    "appearance": "paperback",
+    "name": "novel"
+  },
+  "SPE_POLYMORPH": {
+    "appearance": null,
+    "name": "polymorph"
+  },
+  "SPE_PROTECTION": {
+    "appearance": null,
+    "name": "protection"
+  },
+  "SPE_REMOVE_CURSE": {
+    "appearance": null,
+    "name": "remove curse"
+  },
+  "SPE_RESTORE_ABILITY": {
+    "appearance": null,
+    "name": "restore ability"
+  },
+  "SPE_SLEEP": {
+    "appearance": null,
+    "name": "sleep"
+  },
+  "SPE_SLOW_MONSTER": {
+    "appearance": null,
+    "name": "slow monster"
+  },
+  "SPE_STONE_TO_FLESH": {
+    "appearance": null,
+    "name": "stone to flesh"
+  },
+  "SPE_TELEPORT_AWAY": {
+    "appearance": null,
+    "name": "teleport away"
+  },
+  "SPE_TURN_UNDEAD": {
+    "appearance": null,
+    "name": "turn undead"
+  },
+  "SPE_WIZARD_LOCK": {
+    "appearance": null,
+    "name": "wizard lock"
+  },
+  "SPLINT_MAIL": {
+    "appearance": null,
+    "name": "splint mail"
+  },
+  "SPRIG_OF_WOLFSBANE": {
+    "appearance": null,
+    "name": "sprig of wolfsbane"
+  },
+  "STETHOSCOPE": {
+    "appearance": null,
+    "name": "stethoscope"
+  },
+  "STILETTO": {
+    "appearance": null,
+    "name": "stiletto"
+  },
+  "STUDDED_LEATHER_ARMOR": {
+    "appearance": null,
+    "name": "studded leather armor"
+  },
+  "TALLOW_CANDLE": {
+    "appearance": "candle",
+    "name": "tallow candle"
+  },
+  "TIN": {
+    "appearance": null,
+    "name": "tin"
+  },
+  "TINNING_KIT": {
+    "appearance": null,
+    "name": "tinning kit"
+  },
+  "TIN_OPENER": {
+    "appearance": null,
+    "name": "tin opener"
+  },
+  "TIN_WHISTLE": {
+    "appearance": "whistle",
+    "name": "tin whistle"
+  },
+  "TOOLED_HORN": {
+    "appearance": "horn",
+    "name": "tooled horn"
+  },
+  "TOPAZ": {
+    "appearance": "yellowish brown gem",
+    "name": "topaz"
+  },
+  "TOUCHSTONE": {
+    "appearance": "gray stone",
+    "name": "touchstone"
+  },
+  "TOWEL": {
+    "appearance": null,
+    "name": "towel"
+  },
+  "TRIDENT": {
+    "appearance": null,
+    "name": "trident"
+  },
+  "TRIPE_RATION": {
+    "appearance": null,
+    "name": "tripe ration"
+  },
+  "TSURUGI": {
+    "appearance": "long samurai sword",
+    "name": "tsurugi"
+  },
+  "TURQUOISE": {
+    "appearance": "green gem",
+    "name": "turquoise"
+  },
+  "TWO_HANDED_SWORD": {
+    "appearance": null,
+    "name": "two-handed sword"
+  },
+  "T_SHIRT": {
+    "appearance": null,
+    "name": "T-shirt"
+  },
+  "UNICORN_HORN": {
+    "appearance": null,
+    "name": "unicorn horn"
+  },
+  "URUK_HAI_SHIELD": {
+    "appearance": "white-handed shield",
+    "name": "Uruk-hai shield"
+  },
+  "VOULGE": {
+    "appearance": "pole cleaver",
+    "name": "voulge"
+  },
+  "WAN_CANCELLATION": {
+    "appearance": null,
+    "name": "cancellation"
+  },
+  "WAN_COLD": {
+    "appearance": null,
+    "name": "cold"
+  },
+  "WAN_CREATE_MONSTER": {
+    "appearance": null,
+    "name": "create monster"
+  },
+  "WAN_DEATH": {
+    "appearance": null,
+    "name": "death"
+  },
+  "WAN_DIGGING": {
+    "appearance": null,
+    "name": "digging"
+  },
+  "WAN_ENLIGHTENMENT": {
+    "appearance": null,
+    "name": "enlightenment"
+  },
+  "WAN_FIRE": {
+    "appearance": null,
+    "name": "fire"
+  },
+  "WAN_LIGHT": {
+    "appearance": null,
+    "name": "light"
+  },
+  "WAN_LIGHTNING": {
+    "appearance": null,
+    "name": "lightning"
+  },
+  "WAN_LOCKING": {
+    "appearance": null,
+    "name": "locking"
+  },
+  "WAN_MAGIC_MISSILE": {
+    "appearance": null,
+    "name": "magic missile"
+  },
+  "WAN_MAKE_INVISIBLE": {
+    "appearance": null,
+    "name": "make invisible"
+  },
+  "WAN_NOTHING": {
+    "appearance": null,
+    "name": "nothing"
+  },
+  "WAN_OPENING": {
+    "appearance": null,
+    "name": "opening"
+  },
+  "WAN_POLYMORPH": {
+    "appearance": null,
+    "name": "polymorph"
+  },
+  "WAN_PROBING": {
+    "appearance": null,
+    "name": "probing"
+  },
+  "WAN_SECRET_DOOR_DETECTION": {
+    "appearance": null,
+    "name": "secret door detection"
+  },
+  "WAN_SLEEP": {
+    "appearance": null,
+    "name": "sleep"
+  },
+  "WAN_SLOW_MONSTER": {
+    "appearance": null,
+    "name": "slow monster"
+  },
+  "WAN_SPEED_MONSTER": {
+    "appearance": null,
+    "name": "speed monster"
+  },
+  "WAN_STASIS": {
+    "appearance": null,
+    "name": "stasis"
+  },
+  "WAN_STRIKING": {
+    "appearance": null,
+    "name": "striking"
+  },
+  "WAN_TELEPORTATION": {
+    "appearance": null,
+    "name": "teleportation"
+  },
+  "WAN_UNDEAD_TURNING": {
+    "appearance": null,
+    "name": "undead turning"
+  },
+  "WAN_WISHING": {
+    "appearance": null,
+    "name": "wishing"
+  },
+  "WAR_HAMMER": {
+    "appearance": null,
+    "name": "war hammer"
+  },
+  "WATER_WALKING_BOOTS": {
+    "appearance": null,
+    "name": "water walking boots"
+  },
+  "WAX_CANDLE": {
+    "appearance": "candle",
+    "name": "wax candle"
+  },
+  "WHITE_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "white dragon scales"
+  },
+  "WHITE_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "white dragon scale mail"
+  },
+  "WOODEN_FLUTE": {
+    "appearance": "flute",
+    "name": "wooden flute"
+  },
+  "WOODEN_HARP": {
+    "appearance": "harp",
+    "name": "wooden harp"
+  },
+  "WORM_TOOTH": {
+    "appearance": null,
+    "name": "worm tooth"
+  },
+  "WORTHLESS_BLACK_GLASS": {
+    "appearance": "black gem",
+    "name": "worthless piece of black glass"
+  },
+  "WORTHLESS_BLUE_GLASS": {
+    "appearance": "blue gem",
+    "name": "worthless piece of blue glass"
+  },
+  "WORTHLESS_GREEN_GLASS": {
+    "appearance": "green gem",
+    "name": "worthless piece of green glass"
+  },
+  "WORTHLESS_ORANGE_GLASS": {
+    "appearance": "orange gem",
+    "name": "worthless piece of orange glass"
+  },
+  "WORTHLESS_RED_GLASS": {
+    "appearance": "red gem",
+    "name": "worthless piece of red glass"
+  },
+  "WORTHLESS_VIOLET_GLASS": {
+    "appearance": "violet gem",
+    "name": "worthless piece of violet glass"
+  },
+  "WORTHLESS_WHITE_GLASS": {
+    "appearance": "white gem",
+    "name": "worthless piece of white glass"
+  },
+  "WORTHLESS_YELLOWBROWN_GLASS": {
+    "appearance": "yellowish brown gem",
+    "name": "worthless piece of yellowish brown glass"
+  },
+  "WORTHLESS_YELLOW_GLASS": {
+    "appearance": "yellow gem",
+    "name": "worthless piece of yellow glass"
+  },
+  "YA": {
+    "appearance": "bamboo arrow",
+    "name": "ya"
+  },
+  "YELLOW_DRAGON_SCALES": {
+    "appearance": null,
+    "name": "yellow dragon scales"
+  },
+  "YELLOW_DRAGON_SCALE_MAIL": {
+    "appearance": null,
+    "name": "yellow dragon scale mail"
+  },
+  "YUMI": {
+    "appearance": "long bow",
+    "name": "yumi"
+  }
+}

@@ -14,7 +14,7 @@ import com.yywspace.anethack.NetHack
 import com.yywspace.anethack.R
 
 /**
- * 怪物信息弹窗：默认展示全部怪物；输入名字后按名字过滤。
+ * 怪物信息弹窗：默认展示全部怪物；输入名称或别名后过滤。
  * 结果按 "基本信息网格 + 攻击 / 抗性 / 特性卡片" 分块展示。
  */
 class NHMonsterDialog(
@@ -51,7 +51,7 @@ class NHMonsterDialog(
         showDialog(view)
     }
 
-    /** 同名多形态怪物：展示一组结果。 */
+    /** 同名或别名匹配到多个怪物：展示一组结果。 */
     fun showMonsters(monsters: List<Monster>) {
         if (dialog?.isShowing == true || monsters.isEmpty())
             return
@@ -121,9 +121,13 @@ class NHMonsterDialog(
     }
 
     private fun findMatches(source: List<Monster>, key: String): List<Monster> {
-        var matched = source.filter { it.name.equals(key, ignoreCase = true) }
+        var matched = source.filter { monster ->
+            monster.allNames.any { it.equals(key, ignoreCase = true) }
+        }
         if (matched.isEmpty())
-            matched = source.filter { it.name.contains(key, ignoreCase = true) }
+            matched = source.filter { monster ->
+                monster.allNames.any { it.contains(key, ignoreCase = true) }
+            }
         return matched.sortedBy { it.name }
     }
 

@@ -1,384 +1,384 @@
 [
   {
-    "name": "gain ability",
-    "appearance": null,
+    "id": "POT_GAIN_ABILITY",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 300,
     "material": "glass",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "restore ability",
-    "appearance": null,
+    "id": "POT_RESTORE_ABILITY",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 100,
     "material": "glass",
-    "color": "CLR_BRIGHT_MAGENTA",
+    "color": "bright magenta",
+    "colorCode": 13,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "confusion",
-    "appearance": null,
+    "id": "POT_CONFUSION",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 100,
     "material": "glass",
-    "color": "CLR_ORANGE",
+    "color": "orange",
+    "colorCode": 9,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "blindness",
-    "appearance": null,
+    "id": "POT_BLINDNESS",
     "class": "potion",
     "symbol": "!",
     "probability": 30,
     "weight": 20,
     "price": 150,
     "material": "glass",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "paralysis",
-    "appearance": null,
+    "id": "POT_PARALYSIS",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 300,
     "material": "glass",
-    "color": "CLR_BRIGHT_GREEN",
+    "color": "bright green",
+    "colorCode": 10,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "speed",
-    "appearance": null,
+    "id": "POT_SPEED",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 200,
     "material": "glass",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "levitation",
-    "appearance": null,
+    "id": "POT_LEVITATION",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 200,
     "material": "glass",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "hallucination",
-    "appearance": null,
+    "id": "POT_HALLUCINATION",
     "class": "potion",
     "symbol": "!",
     "probability": 30,
     "weight": 20,
     "price": 100,
     "material": "glass",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "invisibility",
-    "appearance": null,
+    "id": "POT_INVISIBILITY",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 150,
     "material": "glass",
-    "color": "CLR_BRIGHT_BLUE",
+    "color": "bright blue",
+    "colorCode": 12,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "see invisible",
-    "appearance": null,
+    "id": "POT_SEE_INVISIBLE",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 50,
     "material": "glass",
-    "color": "CLR_MAGENTA",
+    "color": "magenta",
+    "colorCode": 5,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "healing",
-    "appearance": null,
+    "id": "POT_HEALING",
     "class": "potion",
     "symbol": "!",
     "probability": 115,
     "weight": 20,
     "price": 20,
     "material": "glass",
-    "color": "CLR_MAGENTA",
+    "color": "magenta",
+    "colorCode": 5,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "extra healing",
-    "appearance": null,
+    "id": "POT_EXTRA_HEALING",
     "class": "potion",
     "symbol": "!",
     "probability": 45,
     "weight": 20,
     "price": 100,
     "material": "glass",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "gain level",
-    "appearance": null,
+    "id": "POT_GAIN_LEVEL",
     "class": "potion",
     "symbol": "!",
     "probability": 20,
     "weight": 20,
     "price": 300,
     "material": "glass",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "enlightenment",
-    "appearance": null,
+    "id": "POT_ENLIGHTENMENT",
     "class": "potion",
     "symbol": "!",
     "probability": 20,
     "weight": 20,
     "price": 200,
     "material": "glass",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "monster detection",
-    "appearance": null,
+    "id": "POT_MONSTER_DETECTION",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 150,
     "material": "glass",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "object detection",
-    "appearance": null,
+    "id": "POT_OBJECT_DETECTION",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 150,
     "material": "glass",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "gain energy",
-    "appearance": null,
+    "id": "POT_GAIN_ENERGY",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 150,
     "material": "glass",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "sleeping",
-    "appearance": null,
+    "id": "POT_SLEEPING",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 100,
     "material": "glass",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "full healing",
-    "appearance": null,
+    "id": "POT_FULL_HEALING",
     "class": "potion",
     "symbol": "!",
     "probability": 10,
     "weight": 20,
     "price": 200,
     "material": "glass",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "polymorph",
-    "appearance": null,
+    "id": "POT_POLYMORPH",
     "class": "potion",
     "symbol": "!",
     "probability": 10,
     "weight": 20,
     "price": 200,
     "material": "glass",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "merge",
       "magic"
     ]
   },
   {
-    "name": "booze",
-    "appearance": null,
+    "id": "POT_BOOZE",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 50,
     "material": "glass",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "merge"
     ]
   },
   {
-    "name": "sickness",
-    "appearance": null,
+    "id": "POT_SICKNESS",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 50,
     "material": "glass",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "merge"
     ]
   },
   {
-    "name": "fruit juice",
-    "appearance": null,
+    "id": "POT_FRUIT_JUICE",
     "class": "potion",
     "symbol": "!",
     "probability": 40,
     "weight": 20,
     "price": 50,
     "material": "glass",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "merge"
     ]
   },
   {
-    "name": "acid",
-    "appearance": null,
+    "id": "POT_ACID",
     "class": "potion",
     "symbol": "!",
     "probability": 10,
     "weight": 20,
     "price": 250,
     "material": "glass",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "merge"
     ]
   },
   {
-    "name": "oil",
-    "appearance": null,
+    "id": "POT_OIL",
     "class": "potion",
     "symbol": "!",
     "probability": 30,
     "weight": 20,
     "price": 250,
     "material": "glass",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "merge"
     ]
   },
   {
-    "name": "water",
-    "appearance": "clear",
+    "id": "POT_WATER",
     "class": "potion",
     "symbol": "!",
     "probability": 80,
     "weight": 20,
     "price": 100,
     "material": "glass",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "merge"
     ]

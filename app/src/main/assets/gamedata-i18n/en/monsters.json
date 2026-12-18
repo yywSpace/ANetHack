@@ -1,0 +1,1587 @@
+{
+  "PM_ABBOT": {
+    "aliases": [],
+    "name": "abbot"
+  },
+  "PM_ACID_BLOB": {
+    "aliases": [],
+    "name": "acid blob"
+  },
+  "PM_ACOLYTE": {
+    "aliases": [],
+    "name": "acolyte"
+  },
+  "PM_AIR_ELEMENTAL": {
+    "aliases": [],
+    "name": "air elemental"
+  },
+  "PM_ALEAX": {
+    "aliases": [],
+    "name": "Aleax"
+  },
+  "PM_ALIGNED_CLERIC": {
+    "aliases": [
+      "priest",
+      "priestess"
+    ],
+    "name": "aligned cleric"
+  },
+  "PM_AMOROUS_DEMON": {
+    "aliases": [
+      "incubus",
+      "succubus"
+    ],
+    "name": "amorous demon"
+  },
+  "PM_ANGEL": {
+    "aliases": [],
+    "name": "Angel"
+  },
+  "PM_APE": {
+    "aliases": [],
+    "name": "ape"
+  },
+  "PM_APPRENTICE": {
+    "aliases": [],
+    "name": "apprentice"
+  },
+  "PM_ARCHEOLOGIST": {
+    "aliases": [],
+    "name": "archeologist"
+  },
+  "PM_ARCHON": {
+    "aliases": [],
+    "name": "Archon"
+  },
+  "PM_ARCH_LICH": {
+    "aliases": [],
+    "name": "arch-lich"
+  },
+  "PM_ARCH_PRIEST": {
+    "aliases": [],
+    "name": "Arch Priest"
+  },
+  "PM_ASHIKAGA_TAKAUJI": {
+    "aliases": [],
+    "name": "Ashikaga Takauji"
+  },
+  "PM_ASMODEUS": {
+    "aliases": [],
+    "name": "Asmodeus"
+  },
+  "PM_ATTENDANT": {
+    "aliases": [],
+    "name": "attendant"
+  },
+  "PM_BAALZEBUB": {
+    "aliases": [],
+    "name": "Baalzebub"
+  },
+  "PM_BABY_BLACK_DRAGON": {
+    "aliases": [],
+    "name": "baby black dragon"
+  },
+  "PM_BABY_BLUE_DRAGON": {
+    "aliases": [],
+    "name": "baby blue dragon"
+  },
+  "PM_BABY_CROCODILE": {
+    "aliases": [],
+    "name": "baby crocodile"
+  },
+  "PM_BABY_GOLD_DRAGON": {
+    "aliases": [],
+    "name": "baby gold dragon"
+  },
+  "PM_BABY_GRAY_DRAGON": {
+    "aliases": [],
+    "name": "baby gray dragon"
+  },
+  "PM_BABY_GREEN_DRAGON": {
+    "aliases": [],
+    "name": "baby green dragon"
+  },
+  "PM_BABY_LONG_WORM": {
+    "aliases": [],
+    "name": "baby long worm"
+  },
+  "PM_BABY_ORANGE_DRAGON": {
+    "aliases": [],
+    "name": "baby orange dragon"
+  },
+  "PM_BABY_PURPLE_WORM": {
+    "aliases": [],
+    "name": "baby purple worm"
+  },
+  "PM_BABY_RED_DRAGON": {
+    "aliases": [],
+    "name": "baby red dragon"
+  },
+  "PM_BABY_SILVER_DRAGON": {
+    "aliases": [],
+    "name": "baby silver dragon"
+  },
+  "PM_BABY_WHITE_DRAGON": {
+    "aliases": [],
+    "name": "baby white dragon"
+  },
+  "PM_BABY_YELLOW_DRAGON": {
+    "aliases": [],
+    "name": "baby yellow dragon"
+  },
+  "PM_BALROG": {
+    "aliases": [],
+    "name": "balrog"
+  },
+  "PM_BALUCHITHERIUM": {
+    "aliases": [],
+    "name": "baluchitherium"
+  },
+  "PM_BARBARIAN": {
+    "aliases": [],
+    "name": "barbarian"
+  },
+  "PM_BARBED_DEVIL": {
+    "aliases": [],
+    "name": "barbed devil"
+  },
+  "PM_BARROW_WIGHT": {
+    "aliases": [],
+    "name": "barrow wight"
+  },
+  "PM_BAT": {
+    "aliases": [],
+    "name": "bat"
+  },
+  "PM_BLACK_DRAGON": {
+    "aliases": [],
+    "name": "black dragon"
+  },
+  "PM_BLACK_LIGHT": {
+    "aliases": [],
+    "name": "black light"
+  },
+  "PM_BLACK_NAGA": {
+    "aliases": [],
+    "name": "black naga"
+  },
+  "PM_BLACK_NAGA_HATCHLING": {
+    "aliases": [],
+    "name": "black naga hatchling"
+  },
+  "PM_BLACK_PUDDING": {
+    "aliases": [],
+    "name": "black pudding"
+  },
+  "PM_BLACK_UNICORN": {
+    "aliases": [],
+    "name": "black unicorn"
+  },
+  "PM_BLUE_DRAGON": {
+    "aliases": [],
+    "name": "blue dragon"
+  },
+  "PM_BLUE_JELLY": {
+    "aliases": [],
+    "name": "blue jelly"
+  },
+  "PM_BONE_DEVIL": {
+    "aliases": [],
+    "name": "bone devil"
+  },
+  "PM_BROWN_MOLD": {
+    "aliases": [],
+    "name": "brown mold"
+  },
+  "PM_BROWN_PUDDING": {
+    "aliases": [],
+    "name": "brown pudding"
+  },
+  "PM_BUGBEAR": {
+    "aliases": [],
+    "name": "bugbear"
+  },
+  "PM_CAPTAIN": {
+    "aliases": [],
+    "name": "captain"
+  },
+  "PM_CARNIVOROUS_APE": {
+    "aliases": [],
+    "name": "carnivorous ape"
+  },
+  "PM_CAVE_DWELLER": {
+    "aliases": [
+      "caveman",
+      "cavewoman"
+    ],
+    "name": "cave dweller"
+  },
+  "PM_CAVE_SPIDER": {
+    "aliases": [],
+    "name": "cave spider"
+  },
+  "PM_CENTIPEDE": {
+    "aliases": [],
+    "name": "centipede"
+  },
+  "PM_CERBERUS": {
+    "aliases": [],
+    "name": "Cerberus"
+  },
+  "PM_CHAMELEON": {
+    "aliases": [],
+    "name": "chameleon"
+  },
+  "PM_CHARON": {
+    "aliases": [],
+    "name": "Charon"
+  },
+  "PM_CHICKATRICE": {
+    "aliases": [],
+    "name": "chickatrice"
+  },
+  "PM_CHIEFTAIN": {
+    "aliases": [],
+    "name": "chieftain"
+  },
+  "PM_CHROMATIC_DRAGON": {
+    "aliases": [],
+    "name": "Chromatic Dragon"
+  },
+  "PM_CLAY_GOLEM": {
+    "aliases": [],
+    "name": "clay golem"
+  },
+  "PM_CLERIC": {
+    "aliases": [
+      "priest",
+      "priestess"
+    ],
+    "name": "cleric"
+  },
+  "PM_COBRA": {
+    "aliases": [],
+    "name": "cobra"
+  },
+  "PM_COCKATRICE": {
+    "aliases": [],
+    "name": "cockatrice"
+  },
+  "PM_COUATL": {
+    "aliases": [],
+    "name": "couatl"
+  },
+  "PM_COYOTE": {
+    "aliases": [],
+    "name": "coyote"
+  },
+  "PM_CROCODILE": {
+    "aliases": [],
+    "name": "crocodile"
+  },
+  "PM_CROESUS": {
+    "aliases": [],
+    "name": "Croesus"
+  },
+  "PM_CYCLOPS": {
+    "aliases": [],
+    "name": "Cyclops"
+  },
+  "PM_DARK_ONE": {
+    "aliases": [],
+    "name": "Dark One"
+  },
+  "PM_DEATH": {
+    "aliases": [],
+    "name": "Death"
+  },
+  "PM_DEMILICH": {
+    "aliases": [],
+    "name": "demilich"
+  },
+  "PM_DEMOGORGON": {
+    "aliases": [],
+    "name": "Demogorgon"
+  },
+  "PM_DINGO": {
+    "aliases": [],
+    "name": "dingo"
+  },
+  "PM_DISENCHANTER": {
+    "aliases": [],
+    "name": "disenchanter"
+  },
+  "PM_DISPATER": {
+    "aliases": [],
+    "name": "Dispater"
+  },
+  "PM_DISPLACER_BEAST": {
+    "aliases": [],
+    "name": "displacer beast"
+  },
+  "PM_DJINNI": {
+    "aliases": [],
+    "name": "djinni"
+  },
+  "PM_DOG": {
+    "aliases": [],
+    "name": "dog"
+  },
+  "PM_DOPPELGANGER": {
+    "aliases": [],
+    "name": "doppelganger"
+  },
+  "PM_DUST_VORTEX": {
+    "aliases": [],
+    "name": "dust vortex"
+  },
+  "PM_DWARF": {
+    "aliases": [],
+    "name": "dwarf"
+  },
+  "PM_DWARF_LEADER": {
+    "aliases": [
+      "dwarf lord",
+      "dwarf lady"
+    ],
+    "name": "dwarf leader"
+  },
+  "PM_DWARF_MUMMY": {
+    "aliases": [],
+    "name": "dwarf mummy"
+  },
+  "PM_DWARF_RULER": {
+    "aliases": [
+      "dwarf king",
+      "dwarf queen"
+    ],
+    "name": "dwarf ruler"
+  },
+  "PM_DWARF_ZOMBIE": {
+    "aliases": [],
+    "name": "dwarf zombie"
+  },
+  "PM_EARTH_ELEMENTAL": {
+    "aliases": [],
+    "name": "earth elemental"
+  },
+  "PM_ELECTRIC_EEL": {
+    "aliases": [],
+    "name": "electric eel"
+  },
+  "PM_ELF": {
+    "aliases": [],
+    "name": "elf"
+  },
+  "PM_ELF_MUMMY": {
+    "aliases": [],
+    "name": "elf mummy"
+  },
+  "PM_ELF_NOBLE": {
+    "aliases": [
+      "elf-lord",
+      "elf-lady"
+    ],
+    "name": "elf-noble"
+  },
+  "PM_ELF_ZOMBIE": {
+    "aliases": [],
+    "name": "elf zombie"
+  },
+  "PM_ELVEN_MONARCH": {
+    "aliases": [
+      "Elvenking",
+      "Elvenqueen"
+    ],
+    "name": "elven monarch"
+  },
+  "PM_ENERGY_VORTEX": {
+    "aliases": [],
+    "name": "energy vortex"
+  },
+  "PM_ERINYS": {
+    "aliases": [],
+    "name": "erinys"
+  },
+  "PM_ETTIN": {
+    "aliases": [],
+    "name": "ettin"
+  },
+  "PM_ETTIN_MUMMY": {
+    "aliases": [],
+    "name": "ettin mummy"
+  },
+  "PM_ETTIN_ZOMBIE": {
+    "aliases": [],
+    "name": "ettin zombie"
+  },
+  "PM_FAMINE": {
+    "aliases": [],
+    "name": "Famine"
+  },
+  "PM_FIRE_ANT": {
+    "aliases": [],
+    "name": "fire ant"
+  },
+  "PM_FIRE_ELEMENTAL": {
+    "aliases": [],
+    "name": "fire elemental"
+  },
+  "PM_FIRE_GIANT": {
+    "aliases": [],
+    "name": "fire giant"
+  },
+  "PM_FIRE_VORTEX": {
+    "aliases": [],
+    "name": "fire vortex"
+  },
+  "PM_FLAMING_SPHERE": {
+    "aliases": [],
+    "name": "flaming sphere"
+  },
+  "PM_FLESH_GOLEM": {
+    "aliases": [],
+    "name": "flesh golem"
+  },
+  "PM_FLOATING_EYE": {
+    "aliases": [],
+    "name": "floating eye"
+  },
+  "PM_FOG_CLOUD": {
+    "aliases": [],
+    "name": "fog cloud"
+  },
+  "PM_FOREST_CENTAUR": {
+    "aliases": [],
+    "name": "forest centaur"
+  },
+  "PM_FOX": {
+    "aliases": [],
+    "name": "fox"
+  },
+  "PM_FREEZING_SPHERE": {
+    "aliases": [],
+    "name": "freezing sphere"
+  },
+  "PM_FROST_GIANT": {
+    "aliases": [],
+    "name": "frost giant"
+  },
+  "PM_GARGOYLE": {
+    "aliases": [],
+    "name": "gargoyle"
+  },
+  "PM_GARTER_SNAKE": {
+    "aliases": [],
+    "name": "garter snake"
+  },
+  "PM_GAS_SPORE": {
+    "aliases": [],
+    "name": "gas spore"
+  },
+  "PM_GECKO": {
+    "aliases": [],
+    "name": "gecko"
+  },
+  "PM_GELATINOUS_CUBE": {
+    "aliases": [],
+    "name": "gelatinous cube"
+  },
+  "PM_GENETIC_ENGINEER": {
+    "aliases": [],
+    "name": "genetic engineer"
+  },
+  "PM_GERYON": {
+    "aliases": [],
+    "name": "Geryon"
+  },
+  "PM_GHOST": {
+    "aliases": [],
+    "name": "ghost"
+  },
+  "PM_GHOUL": {
+    "aliases": [],
+    "name": "ghoul"
+  },
+  "PM_GIANT": {
+    "aliases": [],
+    "name": "giant"
+  },
+  "PM_GIANT_ANT": {
+    "aliases": [],
+    "name": "giant ant"
+  },
+  "PM_GIANT_BAT": {
+    "aliases": [],
+    "name": "giant bat"
+  },
+  "PM_GIANT_BEETLE": {
+    "aliases": [],
+    "name": "giant beetle"
+  },
+  "PM_GIANT_EEL": {
+    "aliases": [],
+    "name": "giant eel"
+  },
+  "PM_GIANT_MIMIC": {
+    "aliases": [],
+    "name": "giant mimic"
+  },
+  "PM_GIANT_MUMMY": {
+    "aliases": [],
+    "name": "giant mummy"
+  },
+  "PM_GIANT_RAT": {
+    "aliases": [],
+    "name": "giant rat"
+  },
+  "PM_GIANT_SPIDER": {
+    "aliases": [],
+    "name": "giant spider"
+  },
+  "PM_GIANT_ZOMBIE": {
+    "aliases": [],
+    "name": "giant zombie"
+  },
+  "PM_GLASS_GOLEM": {
+    "aliases": [],
+    "name": "glass golem"
+  },
+  "PM_GLASS_PIERCER": {
+    "aliases": [],
+    "name": "glass piercer"
+  },
+  "PM_GNOME": {
+    "aliases": [],
+    "name": "gnome"
+  },
+  "PM_GNOME_LEADER": {
+    "aliases": [
+      "gnome lord",
+      "gnome lady"
+    ],
+    "name": "gnome leader"
+  },
+  "PM_GNOME_MUMMY": {
+    "aliases": [],
+    "name": "gnome mummy"
+  },
+  "PM_GNOME_RULER": {
+    "aliases": [
+      "gnome king",
+      "gnome queen"
+    ],
+    "name": "gnome ruler"
+  },
+  "PM_GNOME_ZOMBIE": {
+    "aliases": [],
+    "name": "gnome zombie"
+  },
+  "PM_GNOMISH_WIZARD": {
+    "aliases": [],
+    "name": "gnomish wizard"
+  },
+  "PM_GOBLIN": {
+    "aliases": [],
+    "name": "goblin"
+  },
+  "PM_GOLDEN_NAGA": {
+    "aliases": [],
+    "name": "golden naga"
+  },
+  "PM_GOLDEN_NAGA_HATCHLING": {
+    "aliases": [],
+    "name": "golden naga hatchling"
+  },
+  "PM_GOLD_DRAGON": {
+    "aliases": [],
+    "name": "gold dragon"
+  },
+  "PM_GOLD_GOLEM": {
+    "aliases": [],
+    "name": "gold golem"
+  },
+  "PM_GRAND_MASTER": {
+    "aliases": [],
+    "name": "Grand Master"
+  },
+  "PM_GRAY_DRAGON": {
+    "aliases": [],
+    "name": "gray dragon"
+  },
+  "PM_GRAY_OOZE": {
+    "aliases": [],
+    "name": "gray ooze"
+  },
+  "PM_GRAY_UNICORN": {
+    "aliases": [],
+    "name": "gray unicorn"
+  },
+  "PM_GREEN_DRAGON": {
+    "aliases": [],
+    "name": "green dragon"
+  },
+  "PM_GREEN_ELF": {
+    "aliases": [],
+    "name": "Green-elf"
+  },
+  "PM_GREEN_MOLD": {
+    "aliases": [],
+    "name": "green mold"
+  },
+  "PM_GREEN_SLIME": {
+    "aliases": [],
+    "name": "green slime"
+  },
+  "PM_GREMLIN": {
+    "aliases": [],
+    "name": "gremlin"
+  },
+  "PM_GREY_ELF": {
+    "aliases": [],
+    "name": "Grey-elf"
+  },
+  "PM_GRID_BUG": {
+    "aliases": [],
+    "name": "grid bug"
+  },
+  "PM_GUARD": {
+    "aliases": [],
+    "name": "guard"
+  },
+  "PM_GUARDIAN_NAGA": {
+    "aliases": [],
+    "name": "guardian naga"
+  },
+  "PM_GUARDIAN_NAGA_HATCHLING": {
+    "aliases": [],
+    "name": "guardian naga hatchling"
+  },
+  "PM_GUIDE": {
+    "aliases": [],
+    "name": "guide"
+  },
+  "PM_HEALER": {
+    "aliases": [],
+    "name": "healer"
+  },
+  "PM_HELL_HOUND": {
+    "aliases": [],
+    "name": "hell hound"
+  },
+  "PM_HELL_HOUND_PUP": {
+    "aliases": [],
+    "name": "hell hound pup"
+  },
+  "PM_HEZROU": {
+    "aliases": [],
+    "name": "hezrou"
+  },
+  "PM_HIGH_CLERIC": {
+    "aliases": [
+      "high priest",
+      "high priestess"
+    ],
+    "name": "high cleric"
+  },
+  "PM_HILL_GIANT": {
+    "aliases": [],
+    "name": "hill giant"
+  },
+  "PM_HILL_ORC": {
+    "aliases": [],
+    "name": "hill orc"
+  },
+  "PM_HIPPOCRATES": {
+    "aliases": [],
+    "name": "Hippocrates"
+  },
+  "PM_HOBBIT": {
+    "aliases": [],
+    "name": "hobbit"
+  },
+  "PM_HOBGOBLIN": {
+    "aliases": [],
+    "name": "hobgoblin"
+  },
+  "PM_HOMUNCULUS": {
+    "aliases": [],
+    "name": "homunculus"
+  },
+  "PM_HORNED_DEVIL": {
+    "aliases": [],
+    "name": "horned devil"
+  },
+  "PM_HORSE": {
+    "aliases": [],
+    "name": "horse"
+  },
+  "PM_HOUSECAT": {
+    "aliases": [],
+    "name": "housecat"
+  },
+  "PM_HUMAN": {
+    "aliases": [],
+    "name": "human"
+  },
+  "PM_HUMAN_MUMMY": {
+    "aliases": [],
+    "name": "human mummy"
+  },
+  "PM_HUMAN_WEREJACKAL": {
+    "aliases": [],
+    "name": "werejackal"
+  },
+  "PM_HUMAN_WERERAT": {
+    "aliases": [],
+    "name": "wererat"
+  },
+  "PM_HUMAN_WEREWOLF": {
+    "aliases": [],
+    "name": "werewolf"
+  },
+  "PM_HUMAN_ZOMBIE": {
+    "aliases": [],
+    "name": "human zombie"
+  },
+  "PM_HUNTER": {
+    "aliases": [],
+    "name": "hunter"
+  },
+  "PM_ICE_DEVIL": {
+    "aliases": [],
+    "name": "ice devil"
+  },
+  "PM_ICE_TROLL": {
+    "aliases": [],
+    "name": "ice troll"
+  },
+  "PM_ICE_VORTEX": {
+    "aliases": [],
+    "name": "ice vortex"
+  },
+  "PM_IGUANA": {
+    "aliases": [],
+    "name": "iguana"
+  },
+  "PM_IMP": {
+    "aliases": [],
+    "name": "imp"
+  },
+  "PM_IRON_GOLEM": {
+    "aliases": [],
+    "name": "iron golem"
+  },
+  "PM_IRON_PIERCER": {
+    "aliases": [],
+    "name": "iron piercer"
+  },
+  "PM_IXOTH": {
+    "aliases": [],
+    "name": "Ixoth"
+  },
+  "PM_JABBERWOCK": {
+    "aliases": [],
+    "name": "jabberwock"
+  },
+  "PM_JACKAL": {
+    "aliases": [],
+    "name": "jackal"
+  },
+  "PM_JAGUAR": {
+    "aliases": [],
+    "name": "jaguar"
+  },
+  "PM_JELLYFISH": {
+    "aliases": [],
+    "name": "jellyfish"
+  },
+  "PM_JUIBLEX": {
+    "aliases": [],
+    "name": "Juiblex"
+  },
+  "PM_KEYSTONE_KOP": {
+    "aliases": [],
+    "name": "Keystone Kop"
+  },
+  "PM_KILLER_BEE": {
+    "aliases": [],
+    "name": "killer bee"
+  },
+  "PM_KING_ARTHUR": {
+    "aliases": [],
+    "name": "King Arthur"
+  },
+  "PM_KITTEN": {
+    "aliases": [],
+    "name": "kitten"
+  },
+  "PM_KI_RIN": {
+    "aliases": [],
+    "name": "ki-rin"
+  },
+  "PM_KNIGHT": {
+    "aliases": [],
+    "name": "knight"
+  },
+  "PM_KOBOLD": {
+    "aliases": [],
+    "name": "kobold"
+  },
+  "PM_KOBOLD_LEADER": {
+    "aliases": [
+      "kobold lord",
+      "kobold lady"
+    ],
+    "name": "kobold leader"
+  },
+  "PM_KOBOLD_MUMMY": {
+    "aliases": [],
+    "name": "kobold mummy"
+  },
+  "PM_KOBOLD_SHAMAN": {
+    "aliases": [],
+    "name": "kobold shaman"
+  },
+  "PM_KOBOLD_ZOMBIE": {
+    "aliases": [],
+    "name": "kobold zombie"
+  },
+  "PM_KOP_KAPTAIN": {
+    "aliases": [],
+    "name": "Kop Kaptain"
+  },
+  "PM_KOP_LIEUTENANT": {
+    "aliases": [],
+    "name": "Kop Lieutenant"
+  },
+  "PM_KOP_SERGEANT": {
+    "aliases": [],
+    "name": "Kop Sergeant"
+  },
+  "PM_KRAKEN": {
+    "aliases": [],
+    "name": "kraken"
+  },
+  "PM_LARGE_CAT": {
+    "aliases": [],
+    "name": "large cat"
+  },
+  "PM_LARGE_DOG": {
+    "aliases": [],
+    "name": "large dog"
+  },
+  "PM_LARGE_KOBOLD": {
+    "aliases": [],
+    "name": "large kobold"
+  },
+  "PM_LARGE_MIMIC": {
+    "aliases": [],
+    "name": "large mimic"
+  },
+  "PM_LEATHER_GOLEM": {
+    "aliases": [],
+    "name": "leather golem"
+  },
+  "PM_LEMURE": {
+    "aliases": [],
+    "name": "lemure"
+  },
+  "PM_LEOCROTTA": {
+    "aliases": [],
+    "name": "leocrotta"
+  },
+  "PM_LEPRECHAUN": {
+    "aliases": [],
+    "name": "leprechaun"
+  },
+  "PM_LICH": {
+    "aliases": [],
+    "name": "lich"
+  },
+  "PM_LICHEN": {
+    "aliases": [],
+    "name": "lichen"
+  },
+  "PM_LIEUTENANT": {
+    "aliases": [],
+    "name": "lieutenant"
+  },
+  "PM_LITTLE_DOG": {
+    "aliases": [],
+    "name": "little dog"
+  },
+  "PM_LIZARD": {
+    "aliases": [],
+    "name": "lizard"
+  },
+  "PM_LONG_WORM": {
+    "aliases": [],
+    "name": "long worm"
+  },
+  "PM_LONG_WORM_TAIL": {
+    "aliases": [],
+    "name": "long worm tail"
+  },
+  "PM_LORD_CARNARVON": {
+    "aliases": [],
+    "name": "Lord Carnarvon"
+  },
+  "PM_LORD_SATO": {
+    "aliases": [],
+    "name": "Lord Sato"
+  },
+  "PM_LORD_SURTUR": {
+    "aliases": [],
+    "name": "Lord Surtur"
+  },
+  "PM_LURKER_ABOVE": {
+    "aliases": [],
+    "name": "lurker above"
+  },
+  "PM_LYNX": {
+    "aliases": [],
+    "name": "lynx"
+  },
+  "PM_MAIL_DAEMON": {
+    "aliases": [],
+    "name": "mail daemon"
+  },
+  "PM_MANES": {
+    "aliases": [],
+    "name": "manes"
+  },
+  "PM_MARILITH": {
+    "aliases": [],
+    "name": "marilith"
+  },
+  "PM_MASTER_ASSASSIN": {
+    "aliases": [],
+    "name": "Master Assassin"
+  },
+  "PM_MASTER_KAEN": {
+    "aliases": [],
+    "name": "Master Kaen"
+  },
+  "PM_MASTER_LICH": {
+    "aliases": [],
+    "name": "master lich"
+  },
+  "PM_MASTER_MIND_FLAYER": {
+    "aliases": [],
+    "name": "master mind flayer"
+  },
+  "PM_MASTER_OF_THIEVES": {
+    "aliases": [],
+    "name": "Master of Thieves"
+  },
+  "PM_MASTODON": {
+    "aliases": [],
+    "name": "mastodon"
+  },
+  "PM_MEDUSA": {
+    "aliases": [],
+    "name": "Medusa"
+  },
+  "PM_MIND_FLAYER": {
+    "aliases": [],
+    "name": "mind flayer"
+  },
+  "PM_MINION_OF_HUHETOTL": {
+    "aliases": [],
+    "name": "Minion of Huhetotl"
+  },
+  "PM_MINOTAUR": {
+    "aliases": [],
+    "name": "minotaur"
+  },
+  "PM_MONK": {
+    "aliases": [],
+    "name": "monk"
+  },
+  "PM_MONKEY": {
+    "aliases": [],
+    "name": "monkey"
+  },
+  "PM_MORDOR_ORC": {
+    "aliases": [],
+    "name": "Mordor orc"
+  },
+  "PM_MOUNTAIN_CENTAUR": {
+    "aliases": [],
+    "name": "mountain centaur"
+  },
+  "PM_MOUNTAIN_NYMPH": {
+    "aliases": [],
+    "name": "mountain nymph"
+  },
+  "PM_MUMAK": {
+    "aliases": [],
+    "name": "mumak"
+  },
+  "PM_NALFESHNEE": {
+    "aliases": [],
+    "name": "nalfeshnee"
+  },
+  "PM_NALZOK": {
+    "aliases": [],
+    "name": "Nalzok"
+  },
+  "PM_NAZGUL": {
+    "aliases": [],
+    "name": "Nazgul"
+  },
+  "PM_NEANDERTHAL": {
+    "aliases": [],
+    "name": "neanderthal"
+  },
+  "PM_NEFERET_THE_GREEN": {
+    "aliases": [],
+    "name": "Neferet the Green"
+  },
+  "PM_NEWT": {
+    "aliases": [],
+    "name": "newt"
+  },
+  "PM_NINJA": {
+    "aliases": [],
+    "name": "ninja"
+  },
+  "PM_NORN": {
+    "aliases": [],
+    "name": "Norn"
+  },
+  "PM_NURSE": {
+    "aliases": [],
+    "name": "nurse"
+  },
+  "PM_OCHRE_JELLY": {
+    "aliases": [],
+    "name": "ochre jelly"
+  },
+  "PM_OGRE": {
+    "aliases": [],
+    "name": "ogre"
+  },
+  "PM_OGRE_LEADER": {
+    "aliases": [
+      "ogre lord",
+      "ogre lady"
+    ],
+    "name": "ogre leader"
+  },
+  "PM_OGRE_TYRANT": {
+    "aliases": [
+      "ogre king",
+      "ogre queen"
+    ],
+    "name": "ogre tyrant"
+  },
+  "PM_OLOG_HAI": {
+    "aliases": [],
+    "name": "Olog-hai"
+  },
+  "PM_ORACLE": {
+    "aliases": [],
+    "name": "Oracle"
+  },
+  "PM_ORANGE_DRAGON": {
+    "aliases": [],
+    "name": "orange dragon"
+  },
+  "PM_ORC": {
+    "aliases": [],
+    "name": "orc"
+  },
+  "PM_ORCUS": {
+    "aliases": [],
+    "name": "Orcus"
+  },
+  "PM_ORC_CAPTAIN": {
+    "aliases": [],
+    "name": "orc-captain"
+  },
+  "PM_ORC_MUMMY": {
+    "aliases": [],
+    "name": "orc mummy"
+  },
+  "PM_ORC_SHAMAN": {
+    "aliases": [],
+    "name": "orc shaman"
+  },
+  "PM_ORC_ZOMBIE": {
+    "aliases": [],
+    "name": "orc zombie"
+  },
+  "PM_ORION": {
+    "aliases": [],
+    "name": "Orion"
+  },
+  "PM_OWLBEAR": {
+    "aliases": [],
+    "name": "owlbear"
+  },
+  "PM_PAGE": {
+    "aliases": [],
+    "name": "page"
+  },
+  "PM_PANTHER": {
+    "aliases": [],
+    "name": "panther"
+  },
+  "PM_PAPER_GOLEM": {
+    "aliases": [],
+    "name": "paper golem"
+  },
+  "PM_PELIAS": {
+    "aliases": [],
+    "name": "Pelias"
+  },
+  "PM_PESTILENCE": {
+    "aliases": [],
+    "name": "Pestilence"
+  },
+  "PM_PIRANHA": {
+    "aliases": [],
+    "name": "piranha"
+  },
+  "PM_PIT_FIEND": {
+    "aliases": [],
+    "name": "pit fiend"
+  },
+  "PM_PIT_VIPER": {
+    "aliases": [],
+    "name": "pit viper"
+  },
+  "PM_PLAINS_CENTAUR": {
+    "aliases": [],
+    "name": "plains centaur"
+  },
+  "PM_PONY": {
+    "aliases": [],
+    "name": "pony"
+  },
+  "PM_PRISONER": {
+    "aliases": [],
+    "name": "prisoner"
+  },
+  "PM_PURPLE_WORM": {
+    "aliases": [],
+    "name": "purple worm"
+  },
+  "PM_PYROLISK": {
+    "aliases": [],
+    "name": "pyrolisk"
+  },
+  "PM_PYTHON": {
+    "aliases": [],
+    "name": "python"
+  },
+  "PM_QUANTUM_MECHANIC": {
+    "aliases": [],
+    "name": "quantum mechanic"
+  },
+  "PM_QUASIT": {
+    "aliases": [],
+    "name": "quasit"
+  },
+  "PM_QUEEN_BEE": {
+    "aliases": [],
+    "name": "queen bee"
+  },
+  "PM_QUIVERING_BLOB": {
+    "aliases": [],
+    "name": "quivering blob"
+  },
+  "PM_RABID_RAT": {
+    "aliases": [],
+    "name": "rabid rat"
+  },
+  "PM_RANGER": {
+    "aliases": [],
+    "name": "ranger"
+  },
+  "PM_RAVEN": {
+    "aliases": [],
+    "name": "raven"
+  },
+  "PM_RED_DRAGON": {
+    "aliases": [],
+    "name": "red dragon"
+  },
+  "PM_RED_MOLD": {
+    "aliases": [],
+    "name": "red mold"
+  },
+  "PM_RED_NAGA": {
+    "aliases": [],
+    "name": "red naga"
+  },
+  "PM_RED_NAGA_HATCHLING": {
+    "aliases": [],
+    "name": "red naga hatchling"
+  },
+  "PM_ROCK_MOLE": {
+    "aliases": [],
+    "name": "rock mole"
+  },
+  "PM_ROCK_PIERCER": {
+    "aliases": [],
+    "name": "rock piercer"
+  },
+  "PM_ROCK_TROLL": {
+    "aliases": [],
+    "name": "rock troll"
+  },
+  "PM_ROGUE": {
+    "aliases": [],
+    "name": "rogue"
+  },
+  "PM_ROPE_GOLEM": {
+    "aliases": [],
+    "name": "rope golem"
+  },
+  "PM_ROSHI": {
+    "aliases": [],
+    "name": "roshi"
+  },
+  "PM_ROTHE": {
+    "aliases": [],
+    "name": "rothe"
+  },
+  "PM_RUST_MONSTER": {
+    "aliases": [],
+    "name": "rust monster"
+  },
+  "PM_SALAMANDER": {
+    "aliases": [],
+    "name": "salamander"
+  },
+  "PM_SAMURAI": {
+    "aliases": [],
+    "name": "samurai"
+  },
+  "PM_SANDESTIN": {
+    "aliases": [],
+    "name": "sandestin"
+  },
+  "PM_SASQUATCH": {
+    "aliases": [],
+    "name": "sasquatch"
+  },
+  "PM_SCORPION": {
+    "aliases": [],
+    "name": "scorpion"
+  },
+  "PM_SCORPIUS": {
+    "aliases": [],
+    "name": "Scorpius"
+  },
+  "PM_SERGEANT": {
+    "aliases": [],
+    "name": "sergeant"
+  },
+  "PM_SEWER_RAT": {
+    "aliases": [],
+    "name": "sewer rat"
+  },
+  "PM_SHADE": {
+    "aliases": [],
+    "name": "shade"
+  },
+  "PM_SHAMAN_KARNOV": {
+    "aliases": [],
+    "name": "Shaman Karnov"
+  },
+  "PM_SHARK": {
+    "aliases": [],
+    "name": "shark"
+  },
+  "PM_SHOCKING_SPHERE": {
+    "aliases": [],
+    "name": "shocking sphere"
+  },
+  "PM_SHOPKEEPER": {
+    "aliases": [],
+    "name": "shopkeeper"
+  },
+  "PM_SHRIEKER": {
+    "aliases": [],
+    "name": "shrieker"
+  },
+  "PM_SILVER_DRAGON": {
+    "aliases": [],
+    "name": "silver dragon"
+  },
+  "PM_SKELETON": {
+    "aliases": [],
+    "name": "skeleton"
+  },
+  "PM_SMALL_MIMIC": {
+    "aliases": [],
+    "name": "small mimic"
+  },
+  "PM_SNAKE": {
+    "aliases": [],
+    "name": "snake"
+  },
+  "PM_SOLDIER": {
+    "aliases": [],
+    "name": "soldier"
+  },
+  "PM_SOLDIER_ANT": {
+    "aliases": [],
+    "name": "soldier ant"
+  },
+  "PM_SPOTTED_JELLY": {
+    "aliases": [],
+    "name": "spotted jelly"
+  },
+  "PM_STALKER": {
+    "aliases": [],
+    "name": "stalker"
+  },
+  "PM_STEAM_VORTEX": {
+    "aliases": [],
+    "name": "steam vortex"
+  },
+  "PM_STONE_GIANT": {
+    "aliases": [],
+    "name": "stone giant"
+  },
+  "PM_STONE_GOLEM": {
+    "aliases": [],
+    "name": "stone golem"
+  },
+  "PM_STORM_GIANT": {
+    "aliases": [],
+    "name": "storm giant"
+  },
+  "PM_STRAW_GOLEM": {
+    "aliases": [],
+    "name": "straw golem"
+  },
+  "PM_STUDENT": {
+    "aliases": [],
+    "name": "student"
+  },
+  "PM_TENGU": {
+    "aliases": [],
+    "name": "tengu"
+  },
+  "PM_THOTH_AMON": {
+    "aliases": [],
+    "name": "Thoth Amon"
+  },
+  "PM_THUG": {
+    "aliases": [],
+    "name": "thug"
+  },
+  "PM_TIGER": {
+    "aliases": [],
+    "name": "tiger"
+  },
+  "PM_TITAN": {
+    "aliases": [],
+    "name": "titan"
+  },
+  "PM_TITANOTHERE": {
+    "aliases": [],
+    "name": "titanothere"
+  },
+  "PM_TOURIST": {
+    "aliases": [],
+    "name": "tourist"
+  },
+  "PM_TRAPPER": {
+    "aliases": [],
+    "name": "trapper"
+  },
+  "PM_TROLL": {
+    "aliases": [],
+    "name": "troll"
+  },
+  "PM_TWOFLOWER": {
+    "aliases": [],
+    "name": "Twoflower"
+  },
+  "PM_UMBER_HULK": {
+    "aliases": [],
+    "name": "umber hulk"
+  },
+  "PM_URUK_HAI": {
+    "aliases": [],
+    "name": "Uruk-hai"
+  },
+  "PM_VALKYRIE": {
+    "aliases": [],
+    "name": "valkyrie"
+  },
+  "PM_VAMPIRE": {
+    "aliases": [],
+    "name": "vampire"
+  },
+  "PM_VAMPIRE_BAT": {
+    "aliases": [],
+    "name": "vampire bat"
+  },
+  "PM_VAMPIRE_LEADER": {
+    "aliases": [
+      "vampire lord",
+      "vampire lady"
+    ],
+    "name": "vampire leader"
+  },
+  "PM_VIOLET_FUNGUS": {
+    "aliases": [],
+    "name": "violet fungus"
+  },
+  "PM_VLAD_THE_IMPALER": {
+    "aliases": [],
+    "name": "Vlad the Impaler"
+  },
+  "PM_VROCK": {
+    "aliases": [],
+    "name": "vrock"
+  },
+  "PM_WARG": {
+    "aliases": [],
+    "name": "warg"
+  },
+  "PM_WARHORSE": {
+    "aliases": [],
+    "name": "warhorse"
+  },
+  "PM_WARRIOR": {
+    "aliases": [],
+    "name": "warrior"
+  },
+  "PM_WATCHMAN": {
+    "aliases": [],
+    "name": "watchman"
+  },
+  "PM_WATCH_CAPTAIN": {
+    "aliases": [],
+    "name": "watch captain"
+  },
+  "PM_WATER_DEMON": {
+    "aliases": [],
+    "name": "water demon"
+  },
+  "PM_WATER_ELEMENTAL": {
+    "aliases": [],
+    "name": "water elemental"
+  },
+  "PM_WATER_MOCCASIN": {
+    "aliases": [],
+    "name": "water moccasin"
+  },
+  "PM_WATER_NYMPH": {
+    "aliases": [],
+    "name": "water nymph"
+  },
+  "PM_WATER_TROLL": {
+    "aliases": [],
+    "name": "water troll"
+  },
+  "PM_WEREJACKAL": {
+    "aliases": [],
+    "name": "werejackal"
+  },
+  "PM_WERERAT": {
+    "aliases": [],
+    "name": "wererat"
+  },
+  "PM_WEREWOLF": {
+    "aliases": [],
+    "name": "werewolf"
+  },
+  "PM_WHITE_DRAGON": {
+    "aliases": [],
+    "name": "white dragon"
+  },
+  "PM_WHITE_UNICORN": {
+    "aliases": [],
+    "name": "white unicorn"
+  },
+  "PM_WINGED_GARGOYLE": {
+    "aliases": [],
+    "name": "winged gargoyle"
+  },
+  "PM_WINTER_WOLF": {
+    "aliases": [],
+    "name": "winter wolf"
+  },
+  "PM_WINTER_WOLF_CUB": {
+    "aliases": [],
+    "name": "winter wolf cub"
+  },
+  "PM_WIZARD": {
+    "aliases": [],
+    "name": "wizard"
+  },
+  "PM_WIZARD_OF_YENDOR": {
+    "aliases": [],
+    "name": "Wizard of Yendor"
+  },
+  "PM_WOLF": {
+    "aliases": [],
+    "name": "wolf"
+  },
+  "PM_WOODCHUCK": {
+    "aliases": [],
+    "name": "woodchuck"
+  },
+  "PM_WOODLAND_ELF": {
+    "aliases": [],
+    "name": "Woodland-elf"
+  },
+  "PM_WOOD_GOLEM": {
+    "aliases": [],
+    "name": "wood golem"
+  },
+  "PM_WOOD_NYMPH": {
+    "aliases": [],
+    "name": "wood nymph"
+  },
+  "PM_WRAITH": {
+    "aliases": [],
+    "name": "wraith"
+  },
+  "PM_WUMPUS": {
+    "aliases": [],
+    "name": "wumpus"
+  },
+  "PM_XAN": {
+    "aliases": [],
+    "name": "xan"
+  },
+  "PM_XORN": {
+    "aliases": [],
+    "name": "xorn"
+  },
+  "PM_YEENOGHU": {
+    "aliases": [],
+    "name": "Yeenoghu"
+  },
+  "PM_YELLOW_DRAGON": {
+    "aliases": [],
+    "name": "yellow dragon"
+  },
+  "PM_YELLOW_LIGHT": {
+    "aliases": [],
+    "name": "yellow light"
+  },
+  "PM_YELLOW_MOLD": {
+    "aliases": [],
+    "name": "yellow mold"
+  },
+  "PM_YETI": {
+    "aliases": [],
+    "name": "yeti"
+  },
+  "PM_ZRUTY": {
+    "aliases": [],
+    "name": "zruty"
+  }
+}

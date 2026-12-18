@@ -1,14 +1,14 @@
 [
   {
-    "name": "light",
-    "appearance": null,
+    "id": "WAN_LIGHT",
     "class": "wand",
     "symbol": "/",
     "probability": 95,
     "weight": 7,
     "price": 100,
     "material": "glass",
-    "color": "CLR_BRIGHT_CYAN",
+    "color": "bright cyan",
+    "colorCode": 14,
     "flags": [
       "usesKnown",
       "magic",
@@ -17,15 +17,15 @@
     "direction": "Non-directional"
   },
   {
-    "name": "secret door detection",
-    "appearance": null,
+    "id": "WAN_SECRET_DOOR_DETECTION",
     "class": "wand",
     "symbol": "/",
     "probability": 50,
     "weight": 7,
     "price": 150,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "magic",
@@ -34,15 +34,15 @@
     "direction": "Non-directional"
   },
   {
-    "name": "enlightenment",
-    "appearance": null,
+    "id": "WAN_ENLIGHTENMENT",
     "class": "wand",
     "symbol": "/",
     "probability": 15,
     "weight": 7,
     "price": 150,
     "material": "glass",
-    "color": "CLR_BRIGHT_CYAN",
+    "color": "bright cyan",
+    "colorCode": 14,
     "flags": [
       "usesKnown",
       "magic",
@@ -51,15 +51,15 @@
     "direction": "Non-directional"
   },
   {
-    "name": "create monster",
-    "appearance": null,
+    "id": "WAN_CREATE_MONSTER",
     "class": "wand",
     "symbol": "/",
     "probability": 50,
     "weight": 7,
     "price": 200,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "magic",
@@ -68,15 +68,15 @@
     "direction": "Non-directional"
   },
   {
-    "name": "wishing",
-    "appearance": null,
+    "id": "WAN_WISHING",
     "class": "wand",
     "symbol": "/",
     "probability": 5,
     "weight": 7,
     "price": 500,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "magic",
@@ -85,15 +85,15 @@
     "direction": "Non-directional"
   },
   {
-    "name": "stasis",
-    "appearance": null,
+    "id": "WAN_STASIS",
     "class": "wand",
     "symbol": "/",
     "probability": 45,
     "weight": 7,
     "price": 150,
     "material": "wood",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "usesKnown",
       "magic",
@@ -102,15 +102,15 @@
     "direction": "Non-directional"
   },
   {
-    "name": "nothing",
-    "appearance": null,
+    "id": "WAN_NOTHING",
     "class": "wand",
     "symbol": "/",
     "probability": 25,
     "weight": 7,
     "price": 100,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "charged"
@@ -118,15 +118,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "striking",
-    "appearance": null,
+    "id": "WAN_STRIKING",
     "class": "wand",
     "symbol": "/",
     "probability": 30,
     "weight": 7,
     "price": 150,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "magic",
@@ -135,15 +135,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "make invisible",
-    "appearance": null,
+    "id": "WAN_MAKE_INVISIBLE",
     "class": "wand",
     "symbol": "/",
     "probability": 45,
     "weight": 7,
     "price": 150,
     "material": "mineral",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "usesKnown",
       "magic",
@@ -152,15 +152,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "slow monster",
-    "appearance": null,
+    "id": "WAN_SLOW_MONSTER",
     "class": "wand",
     "symbol": "/",
     "probability": 50,
     "weight": 7,
     "price": 150,
     "material": "metal",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",
@@ -169,15 +169,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "speed monster",
-    "appearance": null,
+    "id": "WAN_SPEED_MONSTER",
     "class": "wand",
     "symbol": "/",
     "probability": 50,
     "weight": 7,
     "price": 150,
     "material": "copper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "usesKnown",
       "magic",
@@ -186,15 +186,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "undead turning",
-    "appearance": null,
+    "id": "WAN_UNDEAD_TURNING",
     "class": "wand",
     "symbol": "/",
     "probability": 50,
     "weight": 7,
     "price": 150,
     "material": "copper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "usesKnown",
       "magic",
@@ -203,15 +203,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "polymorph",
-    "appearance": null,
+    "id": "WAN_POLYMORPH",
     "class": "wand",
     "symbol": "/",
     "probability": 45,
     "weight": 7,
     "price": 200,
     "material": "silver",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "usesKnown",
       "magic",
@@ -220,15 +220,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "cancellation",
-    "appearance": null,
+    "id": "WAN_CANCELLATION",
     "class": "wand",
     "symbol": "/",
     "probability": 45,
     "weight": 7,
     "price": 200,
     "material": "platinum",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "usesKnown",
       "magic",
@@ -237,15 +237,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "teleportation",
-    "appearance": null,
+    "id": "WAN_TELEPORTATION",
     "class": "wand",
     "symbol": "/",
     "probability": 45,
     "weight": 7,
     "price": 200,
     "material": "metal",
-    "color": "CLR_BRIGHT_CYAN",
+    "color": "bright cyan",
+    "colorCode": 14,
     "flags": [
       "usesKnown",
       "magic",
@@ -254,15 +254,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "opening",
-    "appearance": null,
+    "id": "WAN_OPENING",
     "class": "wand",
     "symbol": "/",
     "probability": 30,
     "weight": 7,
     "price": 150,
     "material": "metal",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",
@@ -271,15 +271,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "locking",
-    "appearance": null,
+    "id": "WAN_LOCKING",
     "class": "wand",
     "symbol": "/",
     "probability": 30,
     "weight": 7,
     "price": 150,
     "material": "metal",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",
@@ -288,15 +288,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "probing",
-    "appearance": null,
+    "id": "WAN_PROBING",
     "class": "wand",
     "symbol": "/",
     "probability": 30,
     "weight": 7,
     "price": 150,
     "material": "metal",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",
@@ -305,15 +305,15 @@
     "direction": "Immediate"
   },
   {
-    "name": "digging",
-    "appearance": null,
+    "id": "WAN_DIGGING",
     "class": "wand",
     "symbol": "/",
     "probability": 40,
     "weight": 7,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",
@@ -322,15 +322,15 @@
     "direction": "Ray"
   },
   {
-    "name": "magic missile",
-    "appearance": null,
+    "id": "WAN_MAGIC_MISSILE",
     "class": "wand",
     "symbol": "/",
     "probability": 50,
     "weight": 7,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",
@@ -339,15 +339,15 @@
     "direction": "Ray"
   },
   {
-    "name": "fire",
-    "appearance": null,
+    "id": "WAN_FIRE",
     "class": "wand",
     "symbol": "/",
     "probability": 40,
     "weight": 7,
     "price": 175,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",
@@ -356,15 +356,15 @@
     "direction": "Ray"
   },
   {
-    "name": "cold",
-    "appearance": null,
+    "id": "WAN_COLD",
     "class": "wand",
     "symbol": "/",
     "probability": 40,
     "weight": 7,
     "price": 175,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",
@@ -373,15 +373,15 @@
     "direction": "Ray"
   },
   {
-    "name": "sleep",
-    "appearance": null,
+    "id": "WAN_SLEEP",
     "class": "wand",
     "symbol": "/",
     "probability": 50,
     "weight": 7,
     "price": 175,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",
@@ -390,15 +390,15 @@
     "direction": "Ray"
   },
   {
-    "name": "death",
-    "appearance": null,
+    "id": "WAN_DEATH",
     "class": "wand",
     "symbol": "/",
     "probability": 5,
     "weight": 7,
     "price": 500,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",
@@ -407,15 +407,15 @@
     "direction": "Ray"
   },
   {
-    "name": "lightning",
-    "appearance": null,
+    "id": "WAN_LIGHTNING",
     "class": "wand",
     "symbol": "/",
     "probability": 40,
     "weight": 7,
     "price": 175,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "usesKnown",
       "magic",

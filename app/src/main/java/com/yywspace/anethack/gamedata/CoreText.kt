@@ -34,15 +34,15 @@ object CoreText {
 
     fun priceQuoteRegex(): Regex =
         if (isCn)
-            Regex("(?:未付款|出售)\\s*[,，]?\\s*[0-9]+(?:-[0-9]+)?")
+            Regex("(?:购买|售卖)\\s*[0-9]+(?:-[0-9]+)?")
         else
             Regex("(?:buy|sell)\\s*[0-9]+(?:-[0-9]+)?")
 
     fun priceKind(quote: String): PriceKind? {
         val token = quote.substringBefore(' ', quote)
         return when {
-            isCn && token.startsWith("未付款") -> PriceKind.BUY
-            isCn && token.startsWith("出售") -> PriceKind.SELL
+            isCn && token.startsWith("购买") -> PriceKind.BUY
+            isCn && token.startsWith("售卖") -> PriceKind.SELL
             !isCn && token.equals("buy", ignoreCase = true) -> PriceKind.BUY
             !isCn && token.equals("sell", ignoreCase = true) -> PriceKind.SELL
             else -> null

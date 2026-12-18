@@ -1,14 +1,14 @@
 [
   {
-    "name": "adornment",
-    "appearance": null,
+    "id": "RIN_ADORNMENT",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 100,
     "material": "wood",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "usesKnown",
       "magic",
@@ -16,15 +16,15 @@
     ]
   },
   {
-    "name": "gain strength",
-    "appearance": null,
+    "id": "RIN_GAIN_STRENGTH",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 150,
     "material": "mineral",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "usesKnown",
       "magic",
@@ -32,15 +32,15 @@
     ]
   },
   {
-    "name": "gain constitution",
-    "appearance": null,
+    "id": "RIN_GAIN_CONSTITUTION",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 150,
     "material": "mineral",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "usesKnown",
       "magic",
@@ -48,15 +48,15 @@
     ]
   },
   {
-    "name": "increase accuracy",
-    "appearance": null,
+    "id": "RIN_INCREASE_ACCURACY",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 150,
     "material": "mineral",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "usesKnown",
       "magic",
@@ -64,15 +64,15 @@
     ]
   },
   {
-    "name": "increase damage",
-    "appearance": null,
+    "id": "RIN_INCREASE_DAMAGE",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 150,
     "material": "mineral",
-    "color": "CLR_ORANGE",
+    "color": "orange",
+    "colorCode": 9,
     "flags": [
       "usesKnown",
       "magic",
@@ -80,15 +80,15 @@
     ]
   },
   {
-    "name": "protection",
-    "appearance": null,
+    "id": "RIN_PROTECTION",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 100,
     "material": "mineral",
-    "color": "CLR_BLACK",
+    "color": "black",
+    "colorCode": 0,
     "flags": [
       "usesKnown",
       "magic",
@@ -96,315 +96,315 @@
     ]
   },
   {
-    "name": "regeneration",
-    "appearance": null,
+    "id": "RIN_REGENERATION",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 200,
     "material": "mineral",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "searching",
-    "appearance": null,
+    "id": "RIN_SEARCHING",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 200,
     "material": "gemstone",
-    "color": "CLR_BROWN",
+    "color": "brown",
+    "colorCode": 3,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "stealth",
-    "appearance": null,
+    "id": "RIN_STEALTH",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 100,
     "material": "gemstone",
-    "color": "CLR_GREEN",
+    "color": "green",
+    "colorCode": 2,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "sustain ability",
-    "appearance": null,
+    "id": "RIN_SUSTAIN_ABILITY",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 100,
     "material": "copper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "levitation",
-    "appearance": null,
+    "id": "RIN_LEVITATION",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 200,
     "material": "gemstone",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "hunger",
-    "appearance": null,
+    "id": "RIN_HUNGER",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 100,
     "material": "gemstone",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic",
       "tough"
     ]
   },
   {
-    "name": "aggravate monster",
-    "appearance": null,
+    "id": "RIN_AGGRAVATE_MONSTER",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 150,
     "material": "gemstone",
-    "color": "CLR_BLUE",
+    "color": "blue",
+    "colorCode": 4,
     "flags": [
       "magic",
       "tough"
     ]
   },
   {
-    "name": "conflict",
-    "appearance": null,
+    "id": "RIN_CONFLICT",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 300,
     "material": "gemstone",
-    "color": "CLR_RED",
+    "color": "red",
+    "colorCode": 1,
     "flags": [
       "magic",
       "tough"
     ]
   },
   {
-    "name": "warning",
-    "appearance": null,
+    "id": "RIN_WARNING",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 100,
     "material": "gemstone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic",
       "tough"
     ]
   },
   {
-    "name": "poison resistance",
-    "appearance": null,
+    "id": "RIN_POISON_RESISTANCE",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 150,
     "material": "bone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "fire resistance",
-    "appearance": null,
+    "id": "RIN_FIRE_RESISTANCE",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 200,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "cold resistance",
-    "appearance": null,
+    "id": "RIN_COLD_RESISTANCE",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 150,
     "material": "copper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "shock resistance",
-    "appearance": null,
+    "id": "RIN_SHOCK_RESISTANCE",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 150,
     "material": "copper",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "free action",
-    "appearance": null,
+    "id": "RIN_FREE_ACTION",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 200,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "slow digestion",
-    "appearance": null,
+    "id": "RIN_SLOW_DIGESTION",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 200,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic",
       "tough"
     ]
   },
   {
-    "name": "teleportation",
-    "appearance": null,
+    "id": "RIN_TELEPORTATION",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 200,
     "material": "silver",
-    "color": "CLR_GRAY",
+    "color": "gray",
+    "colorCode": 7,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "teleport control",
-    "appearance": null,
+    "id": "RIN_TELEPORT_CONTROL",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 300,
     "material": "gold",
-    "color": "CLR_YELLOW",
+    "color": "yellow",
+    "colorCode": 11,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "polymorph",
-    "appearance": null,
+    "id": "RIN_POLYMORPH",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 300,
     "material": "bone",
-    "color": "CLR_WHITE",
+    "color": "white",
+    "colorCode": 15,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "polymorph control",
-    "appearance": null,
+    "id": "RIN_POLYMORPH_CONTROL",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 300,
     "material": "gemstone",
-    "color": "CLR_BRIGHT_GREEN",
+    "color": "bright green",
+    "colorCode": 10,
     "flags": [
       "magic",
       "tough"
     ]
   },
   {
-    "name": "invisibility",
-    "appearance": null,
+    "id": "RIN_INVISIBILITY",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "see invisible",
-    "appearance": null,
+    "id": "RIN_SEE_INVISIBLE",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 150,
     "material": "iron",
-    "color": "CLR_CYAN",
+    "color": "cyan",
+    "colorCode": 6,
     "flags": [
       "magic"
     ]
   },
   {
-    "name": "protection from shape changers",
-    "appearance": null,
+    "id": "RIN_PROTECTION_FROM_SHAPE_CHAN",
     "class": "ring",
     "symbol": "=",
     "probability": 1,
     "weight": 3,
     "price": 100,
     "material": "iron",
-    "color": "CLR_BRIGHT_CYAN",
+    "color": "bright cyan",
+    "colorCode": 14,
     "flags": [
       "magic"
     ]
