@@ -273,7 +273,9 @@ object GameData {
                 monster.name = translation.name
                 monster.aliases = translation.aliases
             }
-            properties.monsterSizes[monster.size]?.let { monster.size = it }
+            monster.size?.let { size ->
+                properties.monsterSizes[size]?.let { monster.size = it }
+            }
             properties.alignments[monster.alignmentName]?.let { monster.alignmentName = it }
             monster.attacks = monster.attacks.map { localizeAttack(it, properties) }
             monster.resistances = monster.resistances.map { properties.resistances[it] ?: it }

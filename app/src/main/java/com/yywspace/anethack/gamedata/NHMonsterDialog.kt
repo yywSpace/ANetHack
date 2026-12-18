@@ -145,7 +145,10 @@ class NHMonsterDialog(
 
     private fun render(monster: Monster, target: LinearLayout) {
         // 标题区：符号（怪物颜色）+ 名字 + 副标题（体型 · 阵营 · 能否被灭绝）
-        val subtitleParts = mutableListOf(monster.size, monster.alignmentName)
+        val subtitleParts = mutableListOf<String>()
+        monster.size?.takeIf { it.isNotBlank() }?.let(subtitleParts::add)
+        if (monster.alignmentName.isNotBlank())
+            subtitleParts.add(monster.alignmentName)
         if (monster.genocidable)
             subtitleParts.add(context.getString(R.string.monster_genocidable_yes))
         target.addView(ui.header(
@@ -234,4 +237,3 @@ class NHMonsterDialog(
     }
 
 }
-

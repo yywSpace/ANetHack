@@ -39,7 +39,8 @@ data class Monster(
     val genocidable: Boolean = false,
     val weight: Int = 0,
     val nutrition: Int = 0,
-    var size: String = "",
+    /** 当前语言的体型名；源码用全零占位的特殊条目（如长蠕虫尾）为 null */
+    var size: String? = null,
     var resistances: List<String> = emptyList(),
     var resistancesConveyed: List<String> = emptyList(),
     /** 属性标识，如 nohands / animal / hostile */
