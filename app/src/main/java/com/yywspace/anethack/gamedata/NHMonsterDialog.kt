@@ -175,7 +175,8 @@ class NHMonsterDialog(
                 body.addView(TextView(context).apply {
                     // 更小的字号，作为上面这组抗性下面的补充说明
                     text = context.getString(
-                        R.string.monster_conveyed_line, conveyed.joinToString(", ")
+                        R.string.monster_conveyed_line,
+                        conveyed.joinToString(", ") { "${it.type} (${it.chance}%)" }
                     )
                     textSize = 12f
                     setTextColor(ContextCompat.getColor(context, R.color.app_text_secondary))
@@ -226,12 +227,13 @@ class NHMonsterDialog(
 
     /**
      * 把重复的攻击合并成 "2× Claw 1d3 physical" 这种形式：
-     * 同一部位连续攻击多次时，原样列出会得到几个一模一样的 chip。
+     * 相同攻击在多个槽位重复时，原样列出会得到几个一模一样的 chip。
      */
-    private fun groupAttacks(attacks: List<String>): List<String> {
+    private fun groupAttacks(attacks: List<MonsterAttack>): List<String> {
         val counts = LinkedHashMap<String, Int>()
-        attacks.filter { it.isNotBlank() }.forEach { attack ->
-            counts[attack] = (counts[attack] ?: 0) + 1
+        attacks.forEach { attack ->
+            val text = "${attack.type} ${attack.dice}d${attack.sides} ${attack.damageType}"
+            counts[text] = (counts[text] ?: 0) + 1
         }
         return counts.map { (attack, times) -> if (times > 1) "${times}× $attack" else attack }
     }

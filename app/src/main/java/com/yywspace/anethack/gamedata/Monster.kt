@@ -22,8 +22,8 @@ data class Monster(
     /** 同一个 PM ID 的其他显示名称，用于搜索和消息匹配 */
     var aliases: List<String> = emptyList(),
     val difficulty: Int = 0,
-    /** 攻击列表，按源码里的攻击槽顺序，如 ["Bite 1d4 physical", "Claw 1d8 physical"] */
-    var attacks: List<String> = emptyList(),
+    /** 攻击列表，严格按源码里的攻击槽顺序，每个槽位一条记录 */
+    var attacks: List<MonsterAttack> = emptyList(),
     val baseLevel: Int = 0,
     /** 击杀经验（wiki 数据，源码表里没有该字段） */
     val experience: Int? = null,
@@ -42,7 +42,7 @@ data class Monster(
     /** 当前语言的体型名；源码用全零占位的特殊条目（如长蠕虫尾）为 null */
     var size: String? = null,
     var resistances: List<String> = emptyList(),
-    var resistancesConveyed: List<String> = emptyList(),
+    var resistancesConveyed: List<ConveyedResistance> = emptyList(),
     /** 属性标识，如 nohands / animal / hostile */
     val attributes: List<String> = emptyList()
 ) {
@@ -54,3 +54,17 @@ data class Monster(
     val colorValue: Int
         get() = NHColor.fromInt(colorCode).toColor()
 }
+
+/** 一个攻击槽位：攻击类型、伤害骰和伤害类型。 */
+data class MonsterAttack(
+    val type: String = "",
+    val dice: Int = 0,
+    val sides: Int = 0,
+    val damageType: String = ""
+)
+
+/** 吃下怪物尸体后可获得抗性的类型和概率。 */
+data class ConveyedResistance(
+    val type: String = "",
+    val chance: Int = 0
+)

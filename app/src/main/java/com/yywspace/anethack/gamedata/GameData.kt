@@ -280,7 +280,7 @@ object GameData {
             monster.attacks = monster.attacks.map { localizeAttack(it, properties) }
             monster.resistances = monster.resistances.map { properties.resistances[it] ?: it }
             monster.resistancesConveyed = monster.resistancesConveyed.map {
-                localizeConveyed(it, properties)
+                it.copy(type = properties.resistances[it.type] ?: it.type)
             }
         }
     }
@@ -364,30 +364,13 @@ object GameData {
     }
 
     private fun localizeAttack(
-        attack: String,
+        attack: MonsterAttack,
         properties: PropertyTranslations
-    ): String {
-        val parts = attack.trim().split(Regex("\\s+"))
-        if (parts.size < 3) return attack
-        val attackType = properties.attackTypes[parts[0]] ?: parts[0]
-        val damage = parts.drop(2).joinToString(" ")
-        val damageType = properties.damageTypes[damage] ?: damage
-        return "$attackType ${parts[1]} $damageType"
-    }
-
-    private fun localizeConveyed(
-        value: String,
-        properties: PropertyTranslations
-    ): String {
-        val suffixAt = value.lastIndexOf(" (")
-        return if (suffixAt >= 0) {
-            val base = properties.resistances[value.substring(0, suffixAt)]
-                ?: value.substring(0, suffixAt)
-            base + value.substring(suffixAt)
-        } else {
-            properties.resistances[value] ?: value
-        }
-    }
+    ): MonsterAttack =
+        attack.copy(
+            type = properties.attackTypes[attack.type] ?: attack.type,
+            damageType = properties.damageTypes[attack.damageType] ?: attack.damageType
+        )
 
     private fun readAsset(
         context: Context,
