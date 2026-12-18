@@ -150,7 +150,8 @@ class NetHack(
     }
     fun showExtCmdMenu(extCmdList: Array<String>): Int {
         val queued = command.findAnyCommand<NHExtendCommand>()
-        if (queued != null) {
+        // 长按 Meta/Ctrl 发送的是裸 #，解析后的扩展命令没有名称。
+        if (queued != null && queued.name.isNotEmpty()) {
             for (i in extCmdList.indices step 2) {
                 if (i + 1 < extCmdList.size && queued.name == extCmdList[i])
                     return i / 2
