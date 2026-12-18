@@ -114,7 +114,7 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
         NHMapTileActionPopup(
             context = context,
             onLook = { point ->
-                nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
+                lookAt(point)
             },
             onRun = { x, y ->
                 runTo(getTileLocation(x, y))
@@ -128,6 +128,17 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
     /** 供小地图等浮层把点击透传给主地图；坐标是 NHMapView 本地坐标。 */
     fun tapAtScreen(x: Float, y: Float) {
         handleMapTap(PointF(x, y))
+    }
+
+    /**
+     * 长按触发的 Look 只查看目标，不移动视口。
+     *
+     * Look 会让核心把光标移到目标格；[drawFrame] 默认会跟随光标。
+     * 先记录这个光标位置，让下一帧不把它当成需要跟随的移动。
+     */
+    private fun lookAt(point: Point) {
+        lastFollowCursor = Point(point.x, point.y)
+        nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
     }
 
     private fun handleMapTap(e: PointF) {
@@ -170,10 +181,10 @@ class NHMapView : TextureView, TextureView.SurfaceTextureListener {
                     nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_1))
                 nh.prefs.mapLongPressLook && store.getTile(point.x, point.y).isLookTarget ->
                     // 物品/怪物：按设置强制 Look
-                    nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
+                    lookAt(point)
                 !isAdjacent -> when (nh.prefs.mapLongPressFar) {
                     "look" ->
-                        nh.command.sendCommand(NHPosCommand(point.x, point.y, PosMod.CLICK_2))
+                        lookAt(point)
                     "run" -> runTo(point)
                     "travel" -> travelTo(point)
                     else -> {
