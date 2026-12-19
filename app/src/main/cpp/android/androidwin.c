@@ -458,7 +458,7 @@ int and_nhgetch()
             return c;
         LOGD("idle checkpoint: no input for %d ms, saving",
              IDLECHECKPOINT_WAIT_TIME * 1000);
-        save_currentstate();
+        do_idlecheckpoint();
         LOGD("idle checkpoint: save done");
     }
 #endif
@@ -485,7 +485,7 @@ int and_nh_poskey(coordxy *x, coordxy *y, int *mod)
         if (ch == -1) {
             LOGD("idle checkpoint(poskey): no input for %d ms, saving",
                  IDLECHECKPOINT_WAIT_TIME * 1000);
-            save_currentstate();
+            do_idlecheckpoint();
             LOGD("idle checkpoint(poskey): save done");
             ch = JNICallI(jRequirePosKeyCommand, jEvent, -1)
         }
