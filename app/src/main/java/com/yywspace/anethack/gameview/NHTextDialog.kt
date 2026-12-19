@@ -104,6 +104,9 @@ object NHTextDialog {
     }
 
     private fun isPreformatted(line: String): Boolean {
+        // 核心用两个前导空格标记缩进的列表项（例如容器内容物）。
+        if (line.startsWith("  "))
+            return true
         val body = line.trimStart()
         return body.contains('\t') ||
             body.contains("   ") ||
