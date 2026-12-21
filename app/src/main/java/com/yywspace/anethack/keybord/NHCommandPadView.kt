@@ -266,7 +266,9 @@ class NHCommandPadView @JvmOverloads constructor(
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         // 命令面板是 4 行高的滚动视口，与默认键盘等高；不能由全部子内容撑开。
-        val heightSpec = MeasureSpec.makeMeasureSpec(commandPadHeightPx, MeasureSpec.EXACTLY)
+        // 没有可显示的启用分类时高度归零，不留下空白面板。
+        val height = if (categories.isEmpty()) 0 else commandPadHeightPx
+        val heightSpec = MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY)
         super.onMeasure(widthMeasureSpec, heightSpec)
     }
 
