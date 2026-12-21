@@ -27,6 +27,11 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "IS_CN_CORE", isCn.toString())
+        externalNativeBuild {
+            cmake {
+                arguments.add("-DIS_CN_CORE=${if (isCn) "ON" else "OFF"}")
+            }
+        }
     }
 
     signingConfigs {

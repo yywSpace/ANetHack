@@ -16,6 +16,10 @@ add_compile_definitions(
         ZLIB_COMP
         DEFAULT_WINDOW_SYS="and")
 
+if(IS_CN_CORE)
+    add_compile_definitions(ANDROID_CN_CORE)
+endif()
+
 message(WARNING "NetHack_BINARY_DIR: ${NetHack_BINARY_DIR}.")
 
 # Lua bundled with the NetHack core.

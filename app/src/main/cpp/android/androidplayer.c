@@ -5,6 +5,20 @@
 #include "androidwin.h"
 #include "androidentry.h"
 
+#ifdef ANDROID_CN_CORE
+#define PLAYER_CHOICE_RANDOM "随机"
+#define PLAYER_CHOICE_ROLE_TITLE "选择职业"
+#define PLAYER_CHOICE_RACE_TITLE "选择种族"
+#define PLAYER_CHOICE_GENDER_TITLE "选择性别"
+#define PLAYER_CHOICE_ALIGN_TITLE "选择阵营"
+#else
+#define PLAYER_CHOICE_RANDOM "Random"
+#define PLAYER_CHOICE_ROLE_TITLE "Pick a role or profession"
+#define PLAYER_CHOICE_RACE_TITLE "Pick a race or species"
+#define PLAYER_CHOICE_GENDER_TITLE "Pick a gender or sex"
+#define PLAYER_CHOICE_ALIGN_TITLE "Pick an alignment or creed"
+#endif
+
 static int choose_player_field(int field)
 {
     winid win;
@@ -22,7 +36,7 @@ static int choose_player_field(int field)
             any = cg.zeroany;
             any.a_int = randrole(TRUE) + 1;
             add_menu(win, &nul_glyphinfo, &any, '*', 0, ATR_NONE, 0,
-                     "Random", MENU_ITEMFLAGS_SELECTED);
+                     PLAYER_CHOICE_RANDOM, MENU_ITEMFLAGS_SELECTED);
             for (i = 0; roles[i].name.m; i++) {
                 glyph_info role_glyph = nul_glyphinfo;
                 if (!ok_role(i, flags.initrace, flags.initgend, flags.initalign))
@@ -40,13 +54,13 @@ static int choose_player_field(int field)
                          roles[i].name.m, MENU_ITEMFLAGS_NONE);
                 lastch = thisch;
             }
-            end_menu(win, "Pick a role or profession");
+            end_menu(win, PLAYER_CHOICE_ROLE_TITLE);
             break;
 
         case RS_RACE:
             any.a_int = randrace(flags.initrole) + 1;
             add_menu(win, &nul_glyphinfo, &any, '*', 0, ATR_NONE, 0,
-                     "Random", MENU_ITEMFLAGS_SELECTED);
+                     PLAYER_CHOICE_RANDOM, MENU_ITEMFLAGS_SELECTED);
             for (i = 0; races[i].noun; i++) {
                 if (!ok_race(flags.initrole, i, flags.initgend, flags.initalign))
                     continue;
@@ -54,13 +68,13 @@ static int choose_player_field(int field)
                 add_menu(win, &nul_glyphinfo, &any, races[i].noun[0], 0, ATR_NONE,
                          0, races[i].noun, MENU_ITEMFLAGS_NONE);
             }
-            end_menu(win, "Pick a race or species");
+            end_menu(win, PLAYER_CHOICE_RACE_TITLE);
             break;
 
         case RS_GENDER:
             any.a_int = randgend(flags.initrole, flags.initrace) + 1;
             add_menu(win, &nul_glyphinfo, &any, '*', 0, ATR_NONE, 0,
-                     "Random", MENU_ITEMFLAGS_SELECTED);
+                     PLAYER_CHOICE_RANDOM, MENU_ITEMFLAGS_SELECTED);
             for (i = 0; i < ROLE_GENDERS; i++) {
                 if (!ok_gend(flags.initrole, flags.initrace, i, flags.initalign))
                     continue;
@@ -68,13 +82,13 @@ static int choose_player_field(int field)
                 add_menu(win, &nul_glyphinfo, &any, genders[i].adj[0], 0, ATR_NONE,
                          0, genders[i].adj, MENU_ITEMFLAGS_NONE);
             }
-            end_menu(win, "Pick a gender or sex");
+            end_menu(win, PLAYER_CHOICE_GENDER_TITLE);
             break;
 
         case RS_ALGNMNT:
             any.a_int = randalign(flags.initrole, flags.initrace) + 1;
             add_menu(win, &nul_glyphinfo, &any, '*', 0, ATR_NONE, 0,
-                     "Random", MENU_ITEMFLAGS_SELECTED);
+                     PLAYER_CHOICE_RANDOM, MENU_ITEMFLAGS_SELECTED);
             for (i = 0; i < ROLE_ALIGNS; i++) {
                 if (!ok_align(flags.initrole, flags.initrace, flags.initgend, i))
                     continue;
@@ -82,7 +96,7 @@ static int choose_player_field(int field)
                 add_menu(win, &nul_glyphinfo, &any, aligns[i].adj[0], 0, ATR_NONE,
                          0, aligns[i].adj, MENU_ITEMFLAGS_NONE);
             }
-            end_menu(win, "Pick an alignment or creed");
+            end_menu(win, PLAYER_CHOICE_ALIGN_TITLE);
             break;
 
         default:
