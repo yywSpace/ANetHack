@@ -220,8 +220,8 @@
         "command": "I"
       },
       {
-        "label": "Perminv",
-        "command": "#perminv"
+        "label": "Auto pick",
+        "command": "#autopickup"
       },
       {
         "label": "Adjust",
@@ -376,10 +376,6 @@
       {
         "label": "Quit",
         "command": "#quit"
-      },
-      {
-        "label": "Auto pick",
-        "command": "#autopickup"
       }
     ]
   },

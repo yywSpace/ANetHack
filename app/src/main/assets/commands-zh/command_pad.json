@@ -220,8 +220,8 @@
         "command": "I"
       },
       {
-        "label": "永久物品栏",
-        "command": "#perminv"
+        "label": "自动拾取",
+        "command": "#autopickup"
       },
       {
         "label": "调整符号",
@@ -376,10 +376,6 @@
       {
         "label": "退出",
         "command": "#quit"
-      },
-      {
-        "label": "自动拾取",
-        "command": "#autopickup"
       }
     ]
   },
