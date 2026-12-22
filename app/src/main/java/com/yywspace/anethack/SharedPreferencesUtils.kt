@@ -27,6 +27,9 @@ class SharedPreferencesUtils(val context: Context) {
     var playAnimations by SharedPreferenceDelegates.boolean(true)
     var showLastTravelIndicator by SharedPreferenceDelegates.boolean(true)
     var indicatorSymbols by SharedPreferenceDelegates.string("<>")
+    var userMapLegendEntries by SharedPreferenceDelegates.string(
+        context.getString(R.string.default_map_legend_entries)
+    )
     var deadZonePercent by SharedPreferenceDelegates.int(70)
     var smoothCamera by SharedPreferenceDelegates.boolean(false)
     var mapLongPressFar by SharedPreferenceDelegates.string("popup")
@@ -44,6 +47,15 @@ class SharedPreferencesUtils(val context: Context) {
     var internalSound by SharedPreferenceDelegates.boolean(true)
     /** 已安装资源对应的 app versionCode，用于资源更新 */
     var installedAssetVersionCode by SharedPreferenceDelegates.int(-1)
+
+    init {
+        // 第一次进入游戏时，把当前界面语言的默认图例保存成用户可见、可编辑的一份配置。
+        if (!preferences.contains("userMapLegendEntries")) {
+            preferences.edit {
+                putString("userMapLegendEntries", context.getString(R.string.default_map_legend_entries))
+            }
+        }
+    }
 
 
     /** 解析存储条目 "prompt-时间戳"：用最后一个 '-' 分隔，prompt 内含 '-' 也不受影响 */

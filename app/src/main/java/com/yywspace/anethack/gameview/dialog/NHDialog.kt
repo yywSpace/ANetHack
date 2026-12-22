@@ -28,7 +28,9 @@ class NHDialog(
     private val leftButton: NHDialogButton? = null,
     private val middleButton: NHDialogButton? = null,
     private val rightButton: NHDialogButton? = null,
-    private val immersive: Boolean = false
+    private val immersive: Boolean = false,
+    /** 覆盖内容区左右内边距；null 时使用全局 dialog_content_padding。 */
+    private val horizontalContentPadding: Int? = null
 ) : Dialog(context) {
 
     init {
@@ -62,7 +64,8 @@ class NHDialog(
         super.onCreate(savedInstanceState)
         val horizontalMargin = context.resources.getDimensionPixelSize(R.dimen.dialog_horizontal_margin)
         val contentView = content
-        val contentPadding = context.resources.getDimensionPixelSize(R.dimen.dialog_content_padding)
+        val contentPadding = horizontalContentPadding
+            ?: context.resources.getDimensionPixelSize(R.dimen.dialog_content_padding)
         contentView.setPadding(contentPadding, 0, contentPadding, 0)
 
         val container = DialogContentLayout(context).apply {

@@ -101,6 +101,15 @@
             app:defaultValue="&#060;&#062;"
             app:iconSpaceReserved="false"/>
 
+
+        <EditTextPreference
+            app:key="userMapLegendEntries"
+            app:title="@string/pref_map_legend_symbols"
+            app:useSimpleSummaryProvider="true"
+            app:defaultValue="@string/default_map_legend_entries"
+            app:dialogMessage="@string/pref_map_legend_hint"
+            app:iconSpaceReserved="false"/>
+
         <Preference
             app:key="mapOperations"
             app:title="@string/pref_map_operations"

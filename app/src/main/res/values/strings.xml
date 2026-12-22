@@ -12,6 +12,10 @@
     <string name="item_amount_select">Select the amount of %s</string>
     <string name="minimap_desc">Minimap</string>
     <string name="map_title">Map</string>
+    <string name="map_legend_title">Legend</string>
+    <string name="map_legend_position">%1$s (%2$d/%3$d)</string>
+    <string name="map_legend_you">You</string>
+    <string name="default_map_legend_entries">&lt;:Up, &gt;:Down, ^:Trap, _:Altar, \\:Throne, ~:Vib. square</string>
     <string name="number_select">Please input the quantity</string>
     <string name="menu_long_press_amount">Select amount</string>
     <string name="menu_item_count">×%1$d</string>
@@ -204,6 +208,8 @@
     <string name="pref_map_last_travel_indicator">Show last travel indicator</string>
     <string name="pref_map_indicator_desc">Show map symbol indicators.</string>
     <string name="pref_map_indicator_symbols">Indicator symbols</string>
+    <string name="pref_map_legend_symbols">Map legend</string>
+    <string name="pref_map_legend_hint">Enter symbols, optionally with custom text: &lt;:up, &gt;:down</string>
     <string name="map_popup_look">Look</string>
     <string name="map_popup_run">Run</string>
     <string name="map_popup_travel">Travel</string>

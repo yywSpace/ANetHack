@@ -2,8 +2,10 @@ package com.yywspace.anethack.gameview.map
 
 import android.annotation.SuppressLint
 import com.yywspace.anethack.gameapi.map.NHMapStore
+import com.yywspace.anethack.gameapi.map.NHMapTile
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.text.TextPaint
@@ -36,6 +38,8 @@ class NHMapMinimapView @JvmOverloads constructor(
     var onTileClick: ((Int, Int) -> Unit)? = null
     /** 普通小地图单击透传给主地图，参数是屏幕坐标。 */
     var onTapThrough: ((Float, Float) -> Unit)? = null
+    /** 整图模式中当前高亮的格子。 */
+    private var highlightedTile: NHMapTile? = null
     private var lastRawX = 0f
     private var lastRawY = 0f
 
@@ -43,6 +47,11 @@ class NHMapMinimapView @JvmOverloads constructor(
         isAntiAlias = false
         typeface = Typeface.createFromAsset(context.assets, "fonts/monobold.ttf")
         textAlign = Paint.Align.LEFT
+    }
+
+    private val highlightFillPaint = Paint().apply {
+        style = Paint.Style.FILL
+        isAntiAlias = false
     }
 
     /** 与主地图 ASCII 渲染一致：字符宽取“═”的宽度，字符高取字体行高。 */
@@ -62,7 +71,7 @@ class NHMapMinimapView @JvmOverloads constructor(
         if (fullMap) {
             val storeWidth = store?.width ?: 80
             val storeHeight = store?.height ?: 21
-            val cellH = floor(baseHeightPx.toFloat() / VIEW_ROWS).coerceAtLeast(1f)
+            val cellH = floor(fullMapBaseHeightPx.toFloat() / VIEW_ROWS).coerceAtLeast(1f)
             val cellW = floor(baseCharWidth / baseCharHeight * cellH).coerceAtLeast(1f)
             setMeasuredDimension(
                 resolveSize((storeWidth * cellW).roundToInt(), widthMeasureSpec),
@@ -72,8 +81,8 @@ class NHMapMinimapView @JvmOverloads constructor(
         }
         val h = when (MeasureSpec.getMode(heightMeasureSpec)) {
             MeasureSpec.EXACTLY -> MeasureSpec.getSize(heightMeasureSpec)
-            MeasureSpec.AT_MOST -> min(baseHeightPx, MeasureSpec.getSize(heightMeasureSpec))
-            else -> baseHeightPx
+            MeasureSpec.AT_MOST -> min(minimapBaseHeightPx, MeasureSpec.getSize(heightMeasureSpec))
+            else -> minimapBaseHeightPx
         }
         // 与主地图一致：cell 宽高都用整数，避免小数坐标在字符边缘留下缝隙。
         val cellH = floor(h.toFloat() / VIEW_ROWS).coerceAtLeast(1f)
@@ -84,11 +93,23 @@ class NHMapMinimapView @JvmOverloads constructor(
         )
     }
 
-    private val baseHeightPx: Int
-        get() = (100 * resources.displayMetrics.density).roundToInt()
+    private val minimapBaseHeightPx: Int
+        get() = (MINIMAP_BASE_HEIGHT_DP * resources.displayMetrics.density).roundToInt()
+
+    private val fullMapBaseHeightPx: Int
+        get() = (minimapBaseHeightPx * FULL_MAP_HEIGHT_SCALE).roundToInt()
+
+    /** 整图模式中高亮一个格子；传 null 清除高亮。 */
+    fun setHighlightedTile(tile: NHMapTile?) {
+        if (highlightedTile === tile)
+            return
+        highlightedTile = tile
+        invalidate()
+    }
 
     fun bind(store: NHMapStore) {
         this.store = store
+        highlightedTile = null
         post {
             if (fullMap) isClickable = true
             setOnClickListener {
@@ -163,9 +184,21 @@ class NHMapMinimapView @JvmOverloads constructor(
                 val tile = store.getTile(x, y)
                 if (tile.glyph < 0 || tile.overlay and NHTileSet.MG_UNEXPL != 0)
                     continue
-                val ch = tile.ch
+                val isHighlighted = (fullMap && tile === highlightedTile)
+                    || (tile.x == store.player.x && tile.y == store.player.y)
                 val color = tile.color.toColor()
-                textPaint.color = color
+                if (isHighlighted) {
+                    highlightFillPaint.color = color
+                    canvas.drawRect(
+                        (x - startX) * cellW,
+                        (y - startY) * cellH,
+                        (x - startX + 1) * cellW,
+                        (y - startY + 1) * cellH,
+                        highlightFillPaint
+                    )
+                }
+                val ch = tile.ch
+                textPaint.color = if (isHighlighted) Color.BLACK else color
                 canvas.drawText(
                     ch.toString(),
                     (x - startX) * cellW,
@@ -179,5 +212,9 @@ class NHMapMinimapView @JvmOverloads constructor(
     private companion object {
         const val VIEW_COLS = 15
         const val VIEW_ROWS = 7
+        /** 小地图 7 行字符的基准高度。 */
+        const val MINIMAP_BASE_HEIGHT_DP = 100
+        /** 长按整图相对小地图基准高度的缩放比例。 */
+        const val FULL_MAP_HEIGHT_SCALE = 0.75f
     }
 }

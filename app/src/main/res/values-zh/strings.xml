@@ -12,6 +12,10 @@
     <string name="item_amount_select">选择 %s 的数量</string>
     <string name="minimap_desc">小地图</string>
     <string name="map_title">地图</string>
+    <string name="map_legend_title">图例</string>
+    <string name="map_legend_position">%1$s（%2$d/%3$d）</string>
+    <string name="map_legend_you">你</string>
+    <string name="default_map_legend_entries">&lt;:上楼, &gt;:下楼, ^:陷阱, _:祭坛, \\:王座, ~:振动方块</string>
     <string name="number_select">请输入数量</string>
     <string name="menu_long_press_amount">选择数量</string>
     <string name="menu_item_count">×%1$d</string>
@@ -204,6 +208,8 @@
     <string name="pref_map_last_travel_indicator">显示上次旅行目的地指示符</string>
     <string name="pref_map_indicator_desc">显示地图上的符号指示符。</string>
     <string name="pref_map_indicator_symbols">指示符号</string>
+    <string name="pref_map_legend_symbols">地图图例</string>
+    <string name="pref_map_legend_hint">输入图例符号，可自定义文字：&lt;:上楼, &gt;:下楼</string>
     <string name="map_popup_look">查看</string>
     <string name="map_popup_run">奔跑</string>
     <string name="map_popup_travel">旅行</string>
