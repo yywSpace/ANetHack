@@ -39,7 +39,7 @@ class NHWindowManager {
     /** 消息窗口创建后通知 UI，UI 在这里注册消息监听。 */
     var onMessageWindowCreated: ((NHMessageWindow) -> Unit)? = null
 
-    /** 消息窗口 display 时通知 UI，UI 在这里打开历史弹窗。 */
+    /** 消息窗口 display 时通知 UI，阻塞消息会展开顶部消息栏。 */
     var onMessageWindowDisplayed: ((NHMessageWindow, Boolean) -> Unit)? = null
 
     /** 状态窗口创建后通知 UI，UI 在这里绑定状态栏和 store。 */

@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.GestureDetector
 import android.view.MotionEvent
+import android.view.View
 import android.view.animation.DecelerateInterpolator
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -206,8 +207,26 @@ class NHMessageView @JvmOverloads constructor(
             resources.getDimensionPixelSize(R.dimen.message_text_size)
     }
 
-    private fun expandedHeight(): Int =
-        (resources.displayMetrics.heightPixels * 0.25f).toInt()
+    private fun expandedHeight(): Int {
+        val maxHeight = (resources.displayMetrics.heightPixels * 0.25f).toInt()
+        val messageAdapter = adapter as? NHMessageAdapter ?: return maxHeight
+        if (messageAdapter.itemCount == 0) return collapsedHeight()
+
+        val availableWidth = ((if (width > 0) width else resources.displayMetrics.widthPixels) -
+            paddingLeft - paddingRight).coerceAtLeast(0)
+        val widthSpec = MeasureSpec.makeMeasureSpec(availableWidth, MeasureSpec.EXACTLY)
+        var totalHeight = paddingTop + paddingBottom
+        // 只有内容高度达到上限时才需要把后面的条目也量完；从最新的消息往前量足够。
+        for (position in messageAdapter.itemCount - 1 downTo 0) {
+            val holder = messageAdapter.createViewHolder(this, messageAdapter.getItemViewType(position))
+            messageAdapter.onBindViewHolder(holder, position)
+            val item = holder.itemView
+            item.measure(widthSpec, MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+            totalHeight += item.measuredHeight
+            if (totalHeight >= maxHeight) return maxHeight
+        }
+        return totalHeight.coerceAtLeast(collapsedHeight()).coerceAtMost(maxHeight)
+    }
 
     private fun setHeight(value: Int) {
         val target = value.coerceAtLeast(collapsedHeight())

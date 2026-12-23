@@ -255,9 +255,15 @@ class NetHackActivity : AppCompatActivity() {
                 }
             }
         }
-        nethack.session.windows.onMessageWindowDisplayed = { window, blocking ->
-            if (blocking)
-                runOnUiThread { showMessageHistory(window) }
+        nethack.session.windows.onMessageWindowDisplayed = { _, blocking ->
+            if (blocking) {
+                runOnUiThread {
+                    if (isFinishing) return@runOnUiThread
+                    binding.messageView.expand()
+                    // 自动触发的阻塞消息改用展开消息栏展示，并立即解除核心等待。
+                    nethack.command.sendCommand(NHKeyCommand(27.toChar()))
+                }
+            }
         }
     }
 
