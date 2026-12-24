@@ -3,30 +3,19 @@
 ANetHack is a NetHack client for Android. The Android UI is written in Kotlin and
 connects to the NetHack C core through JNI.
 
-## Related projects
-
-- https://github.com/gurrhack/NetHack-Android
-- https://github.com/NetHack/NetHack
-- https://github.com/StackC00ki3/Nethack-cn
-
-## Features
-
-**Main screen:** The main screen centers on a full-screen map and integrates the status display, message bar, command bar, and on-screen keyboard into one game interface.  
-**Themes and display:** The interface supports light, dark, and system themes, immersive mode, customizable message colors, and text reflow.  
-**Map rendering:** The map can be rendered as ASCII or with multiple tilesets, including custom tilesets, and can play simple map animations.  
-**Map controls:** Players can drag and pinch-zoom the map, tap to move, long-press to inspect, and use Travel, Run, and Look.  
-**Camera and map aids:** Camera and map aids include player following, dead-zone following, a smooth camera, map indicators, a minimap, and a full-map dialog.  
-**Status and messages:** The status display shows the current game state, while the message bar can expand into a full message dialog.  
-**Keyboard and commands:** The on-screen keyboard offers a standard layout with customizable keyboard layouts and user-editable command panels.  
-**Information lookups:** Information lookups cover items, monsters, price identification, highlighted names in messages, and configurable menu actions.  
-**Config editor:** A built-in config editor lets players edit `.nethackrc` and the wizard kit.  
-**Logs:** The log interface lets players view, export, and clear dump logs, app logs, and crash logs.
+It provides a full-screen map with ASCII and tile rendering, plus a minimap,
+map indicators, and a full-map dialog. It also includes touch and keyboard
+controls, a customizable command pad, theme and language settings, message
+history, in-game item and monster information, and tools for editing game
+configuration and viewing logs.
 
 ## Screenshots
 
-| ASCII map | Tile map |
-| --- | --- |
-| <img src="docs/screenshots/main-ascii.webp" width="260" alt="ASCII map"> | <img src="docs/screenshots/main-tiles.webp" width="260" alt="Tile map"> |
+| ASCII main screen | Tile main screen |
+| :---: | :---: |
+| <img src="docs/screenshots/main-ascii.webp" width="260" alt="ASCII main screen"> | <img src="docs/screenshots/main-tiles.webp" width="260" alt="Tile main screen"> |
+| **Full-map dialog with legend** | **Command pad editor** |
+| <img src="docs/screenshots/full-map-legend.webp" width="260" alt="Full-map dialog with legend"> | <img src="docs/screenshots/command-pad-editor.webp" width="260" alt="Command pad editor"> |
 
 ## Runtime
 
@@ -231,3 +220,9 @@ The script saves the current core branch, builds `NetHack-5.0-and` and
 `.sha256` file next to each APK, and restores the original core branch. It
 requires a clean core submodule and does not pull or update the core branches;
 update those branches separately before running it.
+
+## Related projects
+
+- https://github.com/gurrhack/NetHack-Android
+- https://github.com/NetHack/NetHack
+- https://github.com/StackC00ki3/Nethack-cn
