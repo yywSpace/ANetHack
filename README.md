@@ -62,6 +62,10 @@ makefile through `sys/windows/GNUmakefile`, packages `dat/` into `nhdat`, and wr
 `app/src/main/assets/nethackdir/nhdat`, and copies `symbols` and `license`
 from the core `dat/` directory before `preBuild`.
 
+It also builds the core's `sys/share/uudecode.c` and runs its
+`sound/wav/uu2wav.cmd` to decode `sound/wav/*.uu` into
+`app/src/main/assets/sound/*.wav`, copying `attributions.txt` alongside them.
+
 The task also runs `tilemap` and writes
 `app/src/main/cpp/tile.c`. It runs `tile2bmp` to create the default
 tile sheet and converts it to
@@ -77,6 +81,8 @@ app/src/main/assets/nethackdir/symbols
 app/src/main/assets/nethackdir/license
 app/src/main/cpp/tile.c
 app/src/main/assets/tiles/default_tiles_16x16.png
+app/src/main/assets/sound/*.wav
+app/src/main/assets/sound/attributions.txt
 ```
 
 Requirements on the build machine:

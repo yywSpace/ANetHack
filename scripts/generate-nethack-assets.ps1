@@ -55,6 +55,45 @@ try {
     Copy-Item -LiteralPath (Join-Path $core "dat\license") `
         -Destination (Join-Path $assetsDir "license") -Force
 
+    # Prepare the generated sound directory, clear stale output, and copy attributions.
+    $soundSource = Join-Path $core "sound\wav"
+    $soundAssets = Join-Path $projectRoot "app\src\main\assets\sound"
+    New-Item -ItemType Directory -Path $soundAssets -Force | Out-Null
+    Get-ChildItem -LiteralPath $soundAssets -File | Where-Object {
+        $_.Extension -eq ".wav" -or $_.Name -eq "attributions.txt"
+    } | Remove-Item -Force
+    Copy-Item -LiteralPath (Join-Path $soundSource "attributions.txt") `
+        -Destination (Join-Path $soundAssets "attributions.txt") -Force
+
+    # Build uudecode.c and run NetHack's uu2wav.cmd to decode the sound effects.
+    $encodedSounds = @(Get-ChildItem -LiteralPath $soundSource -Filter "*.uu" -File)
+    $decoderDir = Join-Path $stage "sound\wav"
+    $decoderUtilDir = Join-Path $stage "util"
+    New-Item -ItemType Directory -Path $decoderDir, $decoderUtilDir -Force | Out-Null
+    Get-ChildItem -LiteralPath $soundSource -Filter "*.uu" -File |
+        Copy-Item -Destination $decoderDir
+    Copy-Item -LiteralPath (Join-Path $soundSource "uu2wav.cmd") `
+        -Destination $decoderDir -Force
+    & $gccExe -O2 -o (Join-Path $decoderUtilDir "uudecode.exe") `
+        (Join-Path $core "sys\share\uudecode.c")
+    if ($LASTEXITCODE -ne 0) {
+        throw "NetHack uudecode build failed with exit code $LASTEXITCODE"
+    }
+    Push-Location -LiteralPath $decoderDir
+    try {
+        & cmd.exe /c "uu2wav.cmd >nul 2>&1"
+        if ($LASTEXITCODE -ne 0) {
+            throw "NetHack sound decoding failed with exit code $LASTEXITCODE"
+        }
+    } finally {
+        Pop-Location
+    }
+    $decodedSounds = @(Get-ChildItem -LiteralPath $decoderDir -Filter "*.wav" -File)
+    if ($decodedSounds.Count -ne $encodedSounds.Count) {
+        throw "NetHack sound decoding produced $($decodedSounds.Count) WAV files, expected $($encodedSounds.Count)"
+    }
+    $decodedSounds | Copy-Item -Destination $soundAssets -Force
+
     # tilemap writes into core src/, which CMake also globs; move it out.
     $sourceTile = Join-Path $core "src\tile.c"
     if (-not (Test-Path -LiteralPath $sourceTile)) {

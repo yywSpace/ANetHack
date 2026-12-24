@@ -20,3 +20,4 @@ app/src/main/assets/nethackdir/symbols
 app/src/main/assets/nethackdir/license
 app/src/main/cpp/tile.c
 app/src/main/assets/tiles/default_tiles_16x16.png
+app/src/main/assets/sound/

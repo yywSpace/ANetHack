@@ -137,6 +137,7 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
     inputs.property("coreRevision", coreRevision)
     inputs.dir(netHackDir.dir("dat"))
     inputs.dir(netHackDir.dir("src"))
+    inputs.dir(netHackDir.dir("sound/wav"))
     inputs.dir(netHackDir.dir("win/share"))
     inputs.file(netHackDir.file("sys/windows/GNUmakefile"))
     outputs.file(netHackAssetsDir.file("nhdat"))
@@ -144,6 +145,7 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
     outputs.file(netHackAssetsDir.file("license"))
     outputs.file(layout.projectDirectory.file("src/main/cpp/tile.c"))
     outputs.file(layout.projectDirectory.file("src/main/assets/tiles/default_tiles_16x16.png"))
+    outputs.dir(layout.projectDirectory.dir("src/main/assets/sound"))
 
     workingDir = rootProject.projectDir
     commandLine(
