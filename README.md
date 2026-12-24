@@ -227,6 +227,13 @@ The script saves the current core branch, builds `NetHack-5.0-and` and
 requires a clean core submodule and does not pull or update the core branches;
 update those branches separately before running it.
 
+## License
+
+ANetHack is distributed under the NetHack General Public License. See
+[LICENSE](LICENSE) for the full license text and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled third-party
+resources and components.
+
 ## Related projects
 
 - https://github.com/gurrhack/NetHack-Android

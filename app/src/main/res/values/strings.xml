@@ -311,6 +311,10 @@
     <!-- App updates -->
     <string name="pref_about_header">About</string>
     <string name="pref_check_updates">Version update</string>
+    <string name="pref_about_license">License</string>
+    <string name="pref_about_license_summary">NetHack General Public License</string>
+    <string name="pref_about_third_party">Third-party notices</string>
+    <string name="pref_about_third_party_summary">Fonts, sound effects, tilesets, and libraries</string>
     <string name="update_checking">Checking for updates…</string>
     <string name="update_latest">You are using the latest version.</string>
     <string name="update_check_failed">Could not check for updates. Please try again later.</string>

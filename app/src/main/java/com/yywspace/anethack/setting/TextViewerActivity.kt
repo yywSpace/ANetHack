@@ -8,7 +8,7 @@ import com.yywspace.anethack.R
 import com.yywspace.anethack.theme.AppTheme
 import java.io.File
 
-/** 在应用内查看文本文件（dump 日志、app 日志、崩溃报告），支持双指缩放 */
+/** 在应用内查看文本文件（dump 日志、app 日志、崩溃报告、许可文本），支持双指缩放 */
 class TextViewerActivity : AppCompatActivity() {
 
     private lateinit var web: WebView
@@ -17,14 +17,13 @@ class TextViewerActivity : AppCompatActivity() {
         AppTheme.applyTheme(this)
         super.onCreate(savedInstanceState)
 
-        val path = intent.getStringExtra(EXTRA_PATH) ?: run {
+        val content = resolveContent() ?: run {
             finish()
             return
         }
-        val file = File(path)
         setContentView(R.layout.activity_text_viewer)
         val toolbar = findViewById<Toolbar>(R.id.viewer_toolbar)
-        toolbar.title = file.name
+        toolbar.title = content.title
         toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material)
         toolbar.setNavigationOnClickListener { finish() }
         web = findViewById(R.id.viewer_web)
@@ -43,7 +42,7 @@ class TextViewerActivity : AppCompatActivity() {
         val background = String.format("#%06X", 0xFFFFFF and getColor(R.color.app_background))
         val color = String.format("#%06X", 0xFFFFFF and getColor(R.color.app_text))
         Thread {
-            val text = runCatching { file.readText() }.getOrNull() ?: ""
+            val text = runCatching { content.read() }.getOrNull() ?: ""
             val html = """
                 <html><head><meta name="viewport" content="width=device-width, initial-scale=1">
                 <style>
@@ -56,10 +55,26 @@ class TextViewerActivity : AppCompatActivity() {
         }.start()
     }
 
+    private fun resolveContent(): ViewerContent? {
+        intent.getStringExtra(EXTRA_PATH)?.let { path ->
+            val file = File(path)
+            return ViewerContent(file.name) { file.readText() }
+        }
+        val assetPath = intent.getStringExtra(EXTRA_ASSET) ?: return null
+        val title = intent.getStringExtra(EXTRA_TITLE) ?: assetPath.substringAfterLast('/')
+        return ViewerContent(title) {
+            assets.open(assetPath).bufferedReader(Charsets.UTF_8).use { it.readText() }
+        }
+    }
+
+    private class ViewerContent(val title: String, val read: () -> String)
+
     private fun escape(text: String): String =
         text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
     companion object {
         const val EXTRA_PATH = "path"
+        const val EXTRA_ASSET = "asset"
+        const val EXTRA_TITLE = "title"
     }
 }

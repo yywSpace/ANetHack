@@ -129,6 +129,13 @@ dependencies {
 val netHackAssetsDir = layout.projectDirectory.dir("src/main/assets/nethackdir")
 val generateAssetsScript = rootProject.file("scripts/generate-nethack-assets.ps1")
 
+val prepareAboutDocuments = tasks.register<Copy>("prepareAboutDocuments") {
+    from(rootProject.file("LICENSE"))
+    from(rootProject.file("THIRD_PARTY_NOTICES.md"))
+    into(layout.projectDirectory.dir("src/main/assets"))
+    rename("THIRD_PARTY_NOTICES.md", "third_party_notices.md")
+}
+
 val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
     group = "build"
     description = "Generate NetHack game data and copy core data files"
@@ -157,5 +164,5 @@ val generateNetHackAssets = tasks.register<Exec>("generateNetHackAssets") {
 }
 
 tasks.named("preBuild") {
-    dependsOn(generateNetHackAssets)
+    dependsOn(generateNetHackAssets, prepareAboutDocuments)
 }

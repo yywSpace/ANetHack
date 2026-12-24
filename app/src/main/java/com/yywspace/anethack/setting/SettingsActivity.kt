@@ -90,6 +90,14 @@ class SettingsActivity : AppCompatActivity() {
                 AppUpdateChecker.checkManually(requireActivity()) { refreshUpdatePreference() }
                 true
             }
+            findPreference<Preference>("license")?.setOnPreferenceClickListener {
+                openAssetViewer("LICENSE", R.string.pref_about_license)
+                true
+            }
+            findPreference<Preference>("thirdPartyNotices")?.setOnPreferenceClickListener {
+                openAssetViewer("third_party_notices.md", R.string.pref_about_third_party)
+                true
+            }
             findPreference<Preference>("infoLookups")?.setOnPreferenceClickListener {
                 parentFragmentManager.beginTransaction()
                     .setCustomAnimations(
@@ -288,6 +296,14 @@ class SettingsActivity : AppCompatActivity() {
             startActivity(
                 Intent(context, TextViewerActivity::class.java)
                     .putExtra(TextViewerActivity.EXTRA_PATH, file.absolutePath)
+            )
+        }
+
+        private fun openAssetViewer(assetPath: String, titleRes: Int) {
+            startActivity(
+                Intent(requireContext(), TextViewerActivity::class.java)
+                    .putExtra(TextViewerActivity.EXTRA_ASSET, assetPath)
+                    .putExtra(TextViewerActivity.EXTRA_TITLE, getString(titleRes))
             )
         }
 
