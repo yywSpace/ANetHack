@@ -980,8 +980,11 @@
     "name": "休特奥特尔的爪牙"
   },
   "PM_MINOTAUR": {
-    "aliases": [],
-    "name": "牛头人"
+    "aliases": [
+      "牛头人",
+      "米诺陶洛斯"
+    ],
+    "name": "弥诺陶洛斯"
   },
   "PM_MONK": {
     "aliases": [],
