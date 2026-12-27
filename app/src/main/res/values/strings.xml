@@ -160,8 +160,10 @@
 
     <!-- Preference Config -->
     <string name="pref_config_header">Config</string>
-    <string name="pref_config_edit">Edit config file</string>
+    <string name="pref_config_edit">Edit NetHack options (.nethackrc)</string>
+    <string name="pref_config_edit_summary">Options that change how NetHack behaves; changes take effect next game.</string>
     <string name="pref_config_wizard_kit">Edit wizard kit</string>
+    <string name="pref_config_wizard_kit_summary">Wizard-mode starting inventory.</string>
 
     <!-- Preference Information lookups -->
     <string name="pref_info_lookups">Information lookups</string>

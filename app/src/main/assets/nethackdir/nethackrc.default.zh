@@ -20,7 +20,7 @@
 #
 # *** 通用选项 ***
 #
-OPTIONS=!tutorial,!legacy
+#OPTIONS=!tutorial,!legacy
 OPTIONS=!cmdassist,!implicit_uncursed,!bones
 OPTIONS=scores:10 top/2 around/own
 

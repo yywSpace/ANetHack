@@ -160,8 +160,10 @@
 
     <!-- Preference Config -->
     <string name="pref_config_header">配置</string>
-    <string name="pref_config_edit">编辑配置文件</string>
+    <string name="pref_config_edit">编辑 NetHack 选项（.nethackrc）</string>
+    <string name="pref_config_edit_summary">用于改变 NetHack 行为表现的选项；下一局游戏生效。</string>
     <string name="pref_config_wizard_kit">编辑巫师装备</string>
+    <string name="pref_config_wizard_kit_summary">巫师模式的初始物品。</string>
 
     <!-- Preference Information lookups -->
     <string name="pref_info_lookups">信息查询</string>

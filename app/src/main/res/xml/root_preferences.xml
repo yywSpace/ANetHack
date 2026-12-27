@@ -137,6 +137,26 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        app:title="@string/pref_config_header"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            app:key="configEdit"
+            app:title="@string/pref_config_edit"
+            app:summary="@string/pref_config_edit_summary"
+            app:useSimpleSummaryProvider="false"
+            app:iconSpaceReserved="false"/>
+
+        <Preference
+            app:key="wizardKit"
+            app:title="@string/pref_config_wizard_kit"
+            app:summary="@string/pref_config_wizard_kit_summary"
+            app:useSimpleSummaryProvider="false"
+            app:iconSpaceReserved="false"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
         app:title="@string/pref_dump_header"
         app:iconSpaceReserved="false">
         <Preference
@@ -150,24 +170,6 @@
             app:title="@string/pref_log_clear"
             app:iconSpaceReserved="false"
             app:summary="@string/pref_log_clear_desc"/>
-
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        app:title="@string/pref_config_header"
-        app:iconSpaceReserved="false">
-
-        <Preference
-            app:key="configEdit"
-            app:title="@string/pref_config_edit"
-            app:useSimpleSummaryProvider="false"
-            app:iconSpaceReserved="false"/>
-
-        <Preference
-            app:key="wizardKit"
-            app:title="@string/pref_config_wizard_kit"
-            app:useSimpleSummaryProvider="false"
-            app:iconSpaceReserved="false"/>
 
     </PreferenceCategory>
 
