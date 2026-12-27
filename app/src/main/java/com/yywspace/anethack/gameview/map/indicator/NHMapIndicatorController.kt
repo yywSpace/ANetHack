@@ -12,8 +12,12 @@ class NHMapIndicatorController(private val mapView: NHMapView, val nh:NetHack, v
     private var indicatorList = mutableListOf<NHMapIndicator>()
     private var onIndicatorClickListener: OnIndicatorClickListener? = null
     fun drawIndicators(canvas:Canvas?) {
-        if (!nh.prefs.showIndicator)
+        if (!nh.prefs.showIndicator) {
+            synchronized(indicatorList) {
+                indicatorList.clear()
+            }
             return
+        }
         synchronized(indicatorList) {
             buildIndicators()
             indicatorList.forEach { it.updateLocation() }
@@ -93,7 +97,9 @@ class NHMapIndicatorController(private val mapView: NHMapView, val nh:NetHack, v
         indicatorList.addAll(tmpIndicators.distinctBy { it.getTile() })
     }
     fun onIndicatorClick(e: PointF):Boolean {
-         synchronized(indicatorList) {
+        if (!nh.prefs.showIndicator)
+            return false
+        synchronized(indicatorList) {
             indicatorList.reversed().forEach { indicator ->
                 if (indicator.isClicked(e.x, e.y)) {
                     onIndicatorClickListener?.onIndicatorClick(e, indicator.getTile())
@@ -105,6 +111,8 @@ class NHMapIndicatorController(private val mapView: NHMapView, val nh:NetHack, v
     }
 
     fun onIndicatorLongPress(e: PointF):Boolean {
+        if (!nh.prefs.showIndicator)
+            return false
         synchronized(indicatorList) {
             indicatorList.forEach { indicator ->
                 if (indicator.isClicked(e.x, e.y)) {
