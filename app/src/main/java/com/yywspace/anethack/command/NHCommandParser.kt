@@ -11,6 +11,7 @@ object NHCommandParser {
     extended command in sequence: #read#
     line command: L"Elbereth"
     menu match command: M"regex"  (e.g. aM"unicorn horn")
+    literal key command: K"123"  (按键按原样发送，不解析为字符编码或数字前缀)
     number prefix: 20s、d20a  (数字绑到它后面那个按键的 numberPrefix 上)
     character code: 23、127  (整串都是数字时按字符编码发送，键盘的 ^W、DEL 等用这种写法)
     */
@@ -50,6 +51,14 @@ object NHCommandParser {
                 }
                 next == 'M' -> {
                     commands.add(parseMenuMatchCommand(reader) ?: NHKeyCommand('M'))
+                    next = readChar(reader)
+                }
+                next == 'K' -> {
+                    val literal = parseLiteralKeyCommand(reader)
+                    if (literal != null)
+                        commands.addAll(literal)
+                    else
+                        commands.add(NHKeyCommand('K'))
                     next = readChar(reader)
                 }
                 else -> {
@@ -162,6 +171,30 @@ object NHCommandParser {
         return NHMenuCommand(27.toChar(), pattern.toString())
     }
 
-    /** 这些字符开启特殊语法（扩展命令、行输入、菜单匹配），数字前缀对它们不适用 */
-    private val SPECIAL_CHARS = listOf('#', 'L', 'M')
+    // literal key command: K"123"
+    private fun parseLiteralKeyCommand(reader:PushbackReader):List<NHKeyCommand>? {
+        var next = readChar(reader)
+        if (next == null || next != '"') {
+            next?.apply {
+                reader.unread(code)
+            }
+            return null
+        }
+        val keys = StringBuilder()
+        next = readChar(reader)
+        while (next != null && next != '"') {
+            keys.append(next)
+            next = readChar(reader)
+        }
+        if (next != '"') {
+            // 不满足格式，回退已读内容（前导的 K 不回退）
+            reader.unread(keys.toString().toCharArray())
+            reader.unread('"'.code)
+            return null
+        }
+        return keys.map { NHKeyCommand(it) }
+    }
+
+    /** 这些字符开启特殊语法（扩展命令、行输入、菜单匹配、字面按键），数字前缀对它们不适用 */
+    private val SPECIAL_CHARS = listOf('#', 'L', 'M', 'K')
 }

@@ -4,61 +4,61 @@
     "key": [
       {
         "label": "",
-        "command": "1",
+        "command": "K\"1\"",
         "row": 0,
         "column": 0
       },
       {
         "label": "",
-        "command": "2",
+        "command": "K\"2\"",
         "row": 0,
         "column": 1
       },
       {
         "label": "",
-        "command": "3",
+        "command": "K\"3\"",
         "row": 0,
         "column": 2
       },
       {
         "label": "",
-        "command": "4",
+        "command": "K\"4\"",
         "row": 0,
         "column": 3
       },
       {
         "label": "",
-        "command": "5",
+        "command": "K\"5\"",
         "row": 0,
         "column": 4
       },
       {
         "label": "",
-        "command": "6",
+        "command": "K\"6\"",
         "row": 0,
         "column": 5
       },
       {
         "label": "",
-        "command": "7",
+        "command": "K\"7\"",
         "row": 0,
         "column": 6
       },
       {
         "label": "",
-        "command": "8",
+        "command": "K\"8\"",
         "row": 0,
         "column": 7
       },
       {
         "label": "",
-        "command": "9",
+        "command": "K\"9\"",
         "row": 0,
         "column": 8
       },
       {
         "label": "",
-        "command": "0",
+        "command": "K\"0\"",
         "row": 0,
         "column": 9
       }
