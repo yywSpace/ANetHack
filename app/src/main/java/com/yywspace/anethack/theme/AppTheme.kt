@@ -27,7 +27,7 @@ object AppTheme {
     private const val KEY_THEME_MODE = "themeMode"
 
     /**
-     * 应用主题模式（light / dark / system）。
+     * 应用主题模式（light / dark / system），默认 dark。
      *
      * @param mode 显式传入的模式；切换偏好的回调里偏好尚未落盘，先把新值写进内存再应用，
      *             这样随后重建的 Activity 读到的就是新值
@@ -36,7 +36,7 @@ object AppTheme {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
         if (mode != null)
             prefs.edit { putString(KEY_THEME_MODE, mode) }
-        val value = mode ?: prefs.getString(KEY_THEME_MODE, "system")
+        val value = mode ?: prefs.getString(KEY_THEME_MODE, "dark")
         // 游戏调色板（NHColor）在深色模式下用柔和的一套
         NHColor.applyDarkPalette(isDark(context, value))
         AppCompatDelegate.setDefaultNightMode(
@@ -53,7 +53,7 @@ object AppTheme {
 
     private fun isDark(context: Context, mode: String?): Boolean {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-        val value = mode ?: prefs.getString(KEY_THEME_MODE, "system")
+        val value = mode ?: prefs.getString(KEY_THEME_MODE, "dark")
         return when (value) {
             "dark" -> true
             "light" -> false
