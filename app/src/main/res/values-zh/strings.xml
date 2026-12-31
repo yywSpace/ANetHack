@@ -276,6 +276,13 @@
     <string name="command_editor_reset_defaults">恢复默认</string>
     <string name="command_editor_reset_defaults_message">用当前界面语言的默认值替换命令栏和命令面板？</string>
     <string name="command_editor_reset_done">命令已恢复默认</string>
+    <string name="command_help_title">命令示例</string>
+    <string name="command_help_combined_title">组合示例</string>
+    <string name="command_help_combined_example">#engrave#-nL\"Elbereth\":</string>
+    <string name="command_help_combined_description">执行拓展指令（#engrave），选择用手指从头刻写（-n），输入刻写文本（L\"Elbereth\"），并查看（:）。</string>
+    <string name="command_help_menu_title">菜单示例</string>
+    <string name="command_help_menu_example">aM\"烛|灯\"</string>
+    <string name="command_help_menu_description">先按 a，再用 M 后面的正则表达式匹配菜单条目；例如“烛|灯”匹配“烛”或“灯”。</string>
     <string name="unsaved_changes">保存更改？</string>
     <string name="unsaved_changes_message">未保存的更改会丢失。保存的更改将在下一局游戏中生效。</string>
     <string name="unsaved_changes_discard">放弃</string>

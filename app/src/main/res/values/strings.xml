@@ -276,6 +276,13 @@
     <string name="command_editor_reset_defaults">Reset to defaults</string>
     <string name="command_editor_reset_defaults_message">Replace the command bar and command pad with the defaults for the current UI language?</string>
     <string name="command_editor_reset_done">Commands reset to defaults</string>
+    <string name="command_help_title">Command examples</string>
+    <string name="command_help_combined_title">Combined example</string>
+    <string name="command_help_combined_example">#engrave#-nL\"Elbereth\":</string>
+    <string name="command_help_combined_description">Run the extended command (#engrave), choose to engrave from scratch with a finger (-n), enter the engraving text (L\"Elbereth\"), and view it (:).</string>
+    <string name="command_help_menu_title">Menu example</string>
+    <string name="command_help_menu_example">aM\"candle|lantern|lamp\"</string>
+    <string name="command_help_menu_description">Press a, then pick a menu entry using the regular expression after M (for example, candle|lantern|lamp).</string>
     <string name="unsaved_changes">Save changes?</string>
     <string name="unsaved_changes_message">Unsaved changes will be lost. Saved changes will take effect in the next game.</string>
     <string name="unsaved_changes_discard">Discard</string>
