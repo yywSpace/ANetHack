@@ -2,7 +2,6 @@ package com.yywspace.anethack.gameview.question
 
 import android.content.Context
 import android.view.View
-import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.ScrollView
 import android.widget.TextView
@@ -63,10 +62,7 @@ class NHQuestion(
             view.findViewById<AppCompatAutoCompleteTextView>(R.id.dialog_question_input).apply {
                 hint = hintStr
                 setText(input)
-                val adapter = ArrayAdapter(
-                    context, R.layout.item_input_history,
-                    nh.prefs.getInputPrompts()
-                )
+                val adapter = NHInputHistoryAdapter(context, nh.prefs.getInputPrompts())
                 adapter.setDropDownViewResource(R.layout.item_input_history)
                 threshold = 1
                 setAdapter(adapter)
