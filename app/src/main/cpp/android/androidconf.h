@@ -31,6 +31,8 @@
 #define NOCWD_ASSUMPTIONS
 /* Android has no Unix uid; report a non-root user. */
 #define getuid() 1
+/* Android apps do not switch Unix credentials; use direct file access. */
+#define OS_HAS_NO_CREDENTIALS
 
 /* Input routing. */
 /* Route NetHack's blocking character input to the Android window port. */
